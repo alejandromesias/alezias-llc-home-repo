@@ -54,6 +54,7 @@ Add one line here for every environment or framework surprise that cost more tha
 
 - **Two `tsc` binaries.** `typescript` (6, pinned: the API the tooling uses) and `typescript-native` (7) both install `tsc`, and which one `node_modules/.bin/tsc` points to is not defined. The scripts call each one by path: `typecheck` runs 6, `type-check:ts` runs 7.
 - **Site search found docs only.** Starlight marks its pages with `data-pagefind-body`; Pagefind then indexes only marked pages. `BaseLayout`'s `<main>` carries the mark (`searchable={false}` opts a page out); `src/test/search.spec.ts` guards it.
+- **CI installs Chromium only when `playwright` resolves.** With pnpm, `@playwright/test` alone does not make `playwright` resolvable from the root, so the e2e job ran with no browser. `playwright` is a direct dev dependency (same range as `@playwright/test`); keep the two in step.
 - **Content dates are UTC midnight.** Format them with `timeZone: 'UTC'` (`formatDate` in `src/lib/utils.ts`), or a build west of UTC shows the day before. Never set `TZ` to hide a date bug.
 
 ## Worktrees
