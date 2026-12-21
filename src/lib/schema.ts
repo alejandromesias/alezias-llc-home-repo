@@ -1,29 +1,29 @@
 import type {
-  BreadcrumbList,
   BlogPosting,
+  BreadcrumbList,
   FAQPage,
   Organization,
   Person,
   Service,
   WebSite,
   WithContext,
-} from "schema-dts";
+} from 'schema-dts';
 import {
   siteConfig as defaultSiteConfig,
   type SiteConfig,
-} from "../config/site.config";
+} from '../config/site.config';
 
 export function buildWebSiteSchema(
-  site: Pick<SiteConfig, "name" | "url" | "description"> = defaultSiteConfig,
+  site: Pick<SiteConfig, 'name' | 'url' | 'description'> = defaultSiteConfig,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
     name: site.name,
     url: site.url,
     description: site.description,
     potentialAction: {
-      "@type": "SearchAction",
+      '@type': 'SearchAction',
       target: `${site.url}/search?query={search_term_string}`,
     },
   } satisfies WithContext<WebSite>;
@@ -31,8 +31,8 @@ export function buildWebSiteSchema(
 
 export function buildOrganizationSchema(site: SiteConfig = defaultSiteConfig) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
     name: site.name,
     url: site.url,
     description: site.description,
@@ -40,9 +40,9 @@ export function buildOrganizationSchema(site: SiteConfig = defaultSiteConfig) {
     contactPoint: site.email
       ? [
           {
-            "@type": "ContactPoint",
+            '@type': 'ContactPoint',
             email: site.email,
-            contactType: "customer support",
+            contactType: 'customer support',
           },
         ]
       : undefined,
@@ -60,8 +60,8 @@ export function buildPersonSchema(
   site: SiteConfig = defaultSiteConfig,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Person",
+    '@context': 'https://schema.org',
+    '@type': 'Person',
     name: author.name,
     url: site.url,
     image: author.avatar,
@@ -89,18 +89,18 @@ export function buildBlogPostingSchema(
   site: SiteConfig = defaultSiteConfig,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
     headline: post.data.title,
     description: post.data.description,
     datePublished: post.data.publishDate.toISOString(),
     dateModified: (post.data.updatedAt ?? post.data.publishDate).toISOString(),
     author: post.data.author
-      ? { "@type": "Person", name: post.data.author }
+      ? { '@type': 'Person', name: post.data.author }
       : undefined,
     mainEntityOfPage: `${site.url}/blog/${post.id}`,
     image: post.data.image ? [post.data.image] : undefined,
-    keywords: post.data.tags?.join(", "),
+    keywords: post.data.tags?.join(', '),
     inLanguage: post.data.locale,
   } satisfies WithContext<BlogPosting>;
 }
@@ -109,13 +109,13 @@ export function buildFAQSchema(
   faqs: Array<{ question: string; answer: string }>,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
     mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
+      '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
-        "@type": "Answer",
+        '@type': 'Answer',
         text: faq.answer,
       },
     })),
@@ -126,10 +126,10 @@ export function buildBreadcrumbSchema(
   crumbs: Array<{ label: string; href: string }>,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((crumb, index) => ({
-      "@type": "ListItem",
+      '@type': 'ListItem',
       position: index + 1,
       name: crumb.label,
       item: crumb.href,
@@ -151,13 +151,13 @@ export function buildServiceSchema(
   site: SiteConfig = defaultSiteConfig,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
+    '@context': 'https://schema.org',
+    '@type': 'Service',
     name: service.data.title,
     description: service.data.description,
     url: `${site.url}/services/${service.data.slug}`,
     provider: {
-      "@type": "Organization",
+      '@type': 'Organization',
       name: site.name,
       url: site.url,
     },

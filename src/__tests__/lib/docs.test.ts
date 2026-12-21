@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { docsHref, docsLocaleOf, groupIdOfPath, stripLocale, tabOfPath } from '../../lib/docs';
+import {
+  docsHref,
+  docsLocaleOf,
+  groupIdOfPath,
+  stripLocale,
+  tabOfPath,
+} from '../../lib/docs';
 
 describe('docs helpers', () => {
   it('detects the locale from the path (default locale has no prefix)', () => {
@@ -14,7 +20,9 @@ describe('docs helpers', () => {
   });
 
   it('finds the group and tab of a path', () => {
-    expect(groupIdOfPath('/docs/deployment/cloudflare-pages/')).toBe('deployment');
+    expect(groupIdOfPath('/docs/deployment/cloudflare-pages/')).toBe(
+      'deployment',
+    );
     expect(tabOfPath('/docs/deployment/cloudflare-pages/').id).toBe('guide');
     expect(tabOfPath('/docs/').id).toBe('guide');
   });

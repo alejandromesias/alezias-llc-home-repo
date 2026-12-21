@@ -30,12 +30,19 @@ interface CleanupEnv {
   CLEANUP_SECRET?: string;
 }
 
-type Mode = "dry-run" | "quarantine" | "delete";
+type Mode = 'dry-run' | 'quarantine' | 'delete';
 
-const MANIFEST_PATH = "/media-manifest.json";
+const MANIFEST_PATH = '/media-manifest.json';
 /** The endpoint has no rate limiting, so require a secret that can't be guessed. */
 const MIN_SECRET_LENGTH = 32;
-const PROTECTED_PREFIXES = ["og/", "logos/", "favicon/", "uploads/", "quarantine/", "reports/"];
+const PROTECTED_PREFIXES = [
+  'og/',
+  'logos/',
+  'favicon/',
+  'uploads/',
+  'quarantine/',
+  'reports/',
+];
 
 interface CleanupReport {
   timestamp: string;
@@ -54,13 +61,17 @@ interface CleanupReport {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body, null, 2), {
     status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+    },
   });
 
 /** Constant-time comparison of the bearer token and the configured secret. */
 function isAuthorized(request: Request, secret: string | undefined): boolean {
   if (!secret || secret.length < MIN_SECRET_LENGTH) return false;
-  const provided = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+  const provided =
+    request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? '';
   const encoder = new TextEncoder();
   const a = encoder.encode(provided);
   const b = encoder.encode(secret);
@@ -69,25 +80,37 @@ function isAuthorized(request: Request, secret: string | undefined): boolean {
 }
 
 function parseMode(value: string | undefined): Mode {
-  return value === "quarantine" || value === "delete" ? value : "dry-run";
+  return value === 'quarantine' || value === 'delete' ? value : 'dry-run';
 }
 
-async function loadManifest(env: CleanupEnv, request: Request): Promise<Set<string>> {
+async function loadManifest(
+  env: CleanupEnv,
+  request: Request,
+): Promise<Set<string>> {
   const response = await env.ASSETS.fetch(new URL(MANIFEST_PATH, request.url));
-  if (!response.ok) throw new Error(`manifest request failed (${response.status})`);
+  if (!response.ok)
+    throw new Error(`manifest request failed (${response.status})`);
   const entries: unknown = await response.json();
-  if (!Array.isArray(entries)) throw new Error("manifest is not an array");
-  return new Set(entries.filter((entry): entry is string => typeof entry === "string"));
+  if (!Array.isArray(entries)) throw new Error('manifest is not an array');
+  return new Set(
+    entries.filter((entry): entry is string => typeof entry === 'string'),
+  );
 }
 
-export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request }) => {
+export const onRequestPost: PagesFunction<CleanupEnv> = async ({
+  env,
+  request,
+}) => {
   // This endpoint can quarantine/delete R2 objects, so it must never be public.
   if (!isAuthorized(request, env.CLEANUP_SECRET)) {
-    return json({ error: "Unauthorized" }, 401);
+    return json({ error: 'Unauthorized' }, 401);
   }
 
   const mode = parseMode(env.CLEANUP_MODE);
-  const graceDays = Math.max(0, Number.parseInt(env.CLEANUP_GRACE_DAYS || "30", 10) || 30);
+  const graceDays = Math.max(
+    0,
+    Number.parseInt(env.CLEANUP_GRACE_DAYS || '30', 10) || 30,
+  );
   const now = new Date();
   const cutoff = new Date(now.getTime() - graceDays * 24 * 60 * 60 * 1000);
   const datePrefix = now.toISOString().slice(0, 10);
@@ -111,7 +134,9 @@ export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request })
     manifest = await loadManifest(env, request);
     report.manifestEntries = manifest.size;
   } catch (err) {
-    report.errors.push(`Could not load ${MANIFEST_PATH}: ${err}. Aborting — nothing was changed.`);
+    report.errors.push(
+      `Could not load ${MANIFEST_PATH}: ${err}. Aborting — nothing was changed.`,
+    );
     return json(report, 503);
   }
 
@@ -127,7 +152,8 @@ export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request })
       for (const object of listing.objects) {
         report.objectsScanned++;
 
-        if (PROTECTED_PREFIXES.some((prefix) => object.key.startsWith(prefix))) continue;
+        if (PROTECTED_PREFIXES.some((prefix) => object.key.startsWith(prefix)))
+          continue;
         if (manifest.has(object.key)) continue;
         if (object.uploaded > cutoff) continue;
 
@@ -139,20 +165,24 @@ export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request })
         });
 
         try {
-          if (mode === "quarantine") {
+          if (mode === 'quarantine') {
             const original = await env.R2_MEDIA.get(object.key);
             if (!original) continue;
-            await env.R2_MEDIA.put(`quarantine/${datePrefix}/${object.key}`, original.body, {
-              httpMetadata: original.httpMetadata,
-              customMetadata: {
-                ...original.customMetadata,
-                quarantinedAt: now.toISOString(),
-                originalKey: object.key,
+            await env.R2_MEDIA.put(
+              `quarantine/${datePrefix}/${object.key}`,
+              original.body,
+              {
+                httpMetadata: original.httpMetadata,
+                customMetadata: {
+                  ...original.customMetadata,
+                  quarantinedAt: now.toISOString(),
+                  originalKey: object.key,
+                },
               },
-            });
+            );
             await env.R2_MEDIA.delete(object.key);
             report.objectsQuarantined++;
-          } else if (mode === "delete") {
+          } else if (mode === 'delete') {
             await env.R2_MEDIA.delete(object.key);
             report.objectsDeleted++;
           }
@@ -162,9 +192,13 @@ export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request })
       }
     }
 
-    await env.R2_MEDIA.put(`reports/cleanup-${datePrefix}.json`, JSON.stringify(report, null, 2), {
-      httpMetadata: { contentType: "application/json" },
-    });
+    await env.R2_MEDIA.put(
+      `reports/cleanup-${datePrefix}.json`,
+      JSON.stringify(report, null, 2),
+      {
+        httpMetadata: { contentType: 'application/json' },
+      },
+    );
     return json(report);
   } catch (err) {
     report.errors.push(`Unexpected error: ${err}`);
@@ -174,4 +208,7 @@ export const onRequestPost: PagesFunction<CleanupEnv> = async ({ env, request })
 
 /** Any other method: tell callers to POST (and never run the cleanup). */
 export const onRequest: PagesFunction<CleanupEnv> = async () =>
-  new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+  new Response('Method Not Allowed', {
+    status: 405,
+    headers: { Allow: 'POST' },
+  });

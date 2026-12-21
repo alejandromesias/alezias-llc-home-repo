@@ -14,9 +14,18 @@ export interface Env {
 }
 
 const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
+export async function onRequestPost({
+  request,
+  env,
+}: {
+  request: Request;
+  env: Env;
+}): Promise<Response> {
   let data: Record<string, unknown>;
   try {
     data = await request.json();
@@ -27,7 +36,11 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   const path = typeof data.path === 'string' ? data.path : '';
   const comment = typeof data.comment === 'string' ? data.comment.trim() : '';
   // /docs/... or /<locale>/docs/...
-  if (!/^(\/[a-z]{2}(-[a-z]{2})?)?\/docs\/[a-z0-9\-/]*$/.test(path) || path.length > 200 || typeof data.helpful !== 'boolean') {
+  if (
+    !/^(\/[a-z]{2}(-[a-z]{2})?)?\/docs\/[a-z0-9\-/]*$/.test(path) ||
+    path.length > 200 ||
+    typeof data.helpful !== 'boolean'
+  ) {
     return json(400, { error: 'invalid_fields' });
   }
   if (comment.length > 1000) return json(400, { error: 'comment_too_long' });
@@ -40,9 +53,14 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
-        from: env.FEEDBACK_FROM ?? `Docs feedback <noreply@${new URL(request.url).hostname}>`,
+        from:
+          env.FEEDBACK_FROM ??
+          `Docs feedback <noreply@${new URL(request.url).hostname}>`,
         to: [env.FEEDBACK_TO],
         subject: `[docs] ${data.helpful ? 'helpful' : 'NOT helpful'}: ${path}`,
         text: `page: ${path}\nhelpful: ${data.helpful}\ncomment: ${comment || '-'}`,

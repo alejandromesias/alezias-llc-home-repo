@@ -1,5 +1,5 @@
-import type { Locale } from "../lib/site-config";
-import en from "./en.json";
+import type { Locale } from '../lib/site-config';
+import en from './en.json';
 
 export type TranslationDict = Record<string, string>;
 

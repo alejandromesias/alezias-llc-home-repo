@@ -11,38 +11,38 @@
  *   node scripts/check-kpis.mjs --quiet    # only print the summary
  */
 
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative, extname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SRC = join(ROOT, "src");
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SRC = join(ROOT, 'src');
 
 const args = process.argv.slice(2);
-const QUIET = args.includes("--quiet");
-const fileArgs = args.filter((a) => !a.startsWith("--"));
+const QUIET = args.includes('--quiet');
+const fileArgs = args.filter((a) => !a.startsWith('--'));
 
-const SCAN_EXT = new Set([".astro", ".tsx", ".ts", ".jsx", ".js", ".css"]);
+const SCAN_EXT = new Set(['.astro', '.tsx', '.ts', '.jsx', '.js', '.css']);
 
 // Files allowed to contain otherwise-flagged patterns (config, generators, SVG).
 const ALLOWLIST = [
-  "src/config/site.config.ts", // brand color hex source-of-truth
-  "src/lib/og.ts", // OG image SVG generation needs literal colors
-  "src/pages/og/", // OG endpoints render literal SVG
-  "src/styles/tokens/", // token definitions
+  'src/config/site.config.ts', // brand color hex source-of-truth
+  'src/lib/og.ts', // OG image SVG generation needs literal colors
+  'src/pages/og/', // OG endpoints render literal SVG
+  'src/styles/tokens/', // token definitions
 ];
 
 const TAILWIND_PALETTE =
-  "(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)";
+  '(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)';
 // e.g. bg-blue-500, text-red-600, hover:border-emerald-400/50
 const HARDCODED_TW_COLOR = new RegExp(
   `(?:^|[\\s"'\`:({\\[])(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|decoration|shadow|accent|caret|ring-offset)-${TAILWIND_PALETTE}-(?:50|100|200|300|400|500|600|700|800|900|950)\\b`,
 );
 const DEPRECATED_IMPORTS = [
-  { pattern: /ViewTransitions/, label: "ViewTransitions (use ClientRouter)" },
+  { pattern: /ViewTransitions/, label: 'ViewTransitions (use ClientRouter)' },
   {
     pattern: /from\s+["']astro\/components\/ViewTransitions/,
-    label: "astro ViewTransitions import (deprecated)",
+    label: 'astro ViewTransitions import (deprecated)',
   },
 ];
 
@@ -50,7 +50,7 @@ const errors = [];
 const warnings = [];
 
 function isAllowlisted(relPath) {
-  const norm = relPath.split("\\").join("/");
+  const norm = relPath.split('\\').join('/');
   return ALLOWLIST.some((entry) => norm.startsWith(entry) || norm === entry);
 }
 
@@ -59,7 +59,7 @@ function walk(dir, out = []) {
     const full = join(dir, name);
     const st = statSync(full);
     if (st.isDirectory()) {
-      if (name === "node_modules" || name === "dist" || name === ".astro")
+      if (name === 'node_modules' || name === 'dist' || name === '.astro')
         continue;
       walk(full, out);
     } else if (SCAN_EXT.has(extname(name))) {
@@ -78,18 +78,18 @@ function getStyleBlocks(content) {
 }
 
 function lineOf(content, index) {
-  return content.slice(0, index).split("\n").length;
+  return content.slice(0, index).split('\n').length;
 }
 
 function checkFile(full) {
-  const relPath = relative(ROOT, full).split("\\").join("/");
+  const relPath = relative(ROOT, full).split('\\').join('/');
   const ext = extname(full);
-  const content = readFileSync(full, "utf8");
+  const content = readFileSync(full, 'utf8');
   const allowed = isAllowlisted(relPath);
 
   // 1. Hardcoded Tailwind palette utilities (ERROR) — off the token system.
-  if (!allowed && (ext === ".astro" || ext === ".tsx" || ext === ".jsx")) {
-    content.split("\n").forEach((line, i) => {
+  if (!allowed && (ext === '.astro' || ext === '.tsx' || ext === '.jsx')) {
+    content.split('\n').forEach((line, i) => {
       if (HARDCODED_TW_COLOR.test(line)) {
         errors.push({
           rel: relPath,
@@ -113,7 +113,7 @@ function checkFile(full) {
   }
 
   // 3. Non-token hex colors inside <style> blocks (WARN) — prefer var(--token).
-  if (!allowed && ext === ".astro") {
+  if (!allowed && ext === '.astro') {
     for (const block of getStyleBlocks(content)) {
       const hexRe = /#[0-9a-fA-F]{3,8}\b/g;
       let m;
@@ -132,7 +132,7 @@ function checkFile(full) {
 
   // 4. Inline style= attributes (WARN). Setting only CSS custom properties is
   // allowed (`style={{ "--x": value }}`) — the actual styling stays in <style>.
-  if (!allowed && (ext === ".astro" || ext === ".tsx")) {
+  if (!allowed && (ext === '.astro' || ext === '.tsx')) {
     const re = /\sstyle=("|'|\{)/g;
     const customPropsOnly = /^\{\s*(?:\w+\s*\?\s*)?\{\s*["']--[\w-]+["']\s*:/;
     let m;
@@ -148,7 +148,7 @@ function checkFile(full) {
   }
 
   // 5. Images without alt (WARN).
-  if (ext === ".astro") {
+  if (ext === '.astro') {
     const re = /<(?:img|Image|Picture)\b[^>]*>/g;
     let m;
     while ((m = re.exec(content))) {
@@ -165,10 +165,10 @@ function checkFile(full) {
 
 // 6. Tailwind v4: no tailwind.config.* file should exist (ERROR).
 for (const cfg of [
-  "tailwind.config.js",
-  "tailwind.config.cjs",
-  "tailwind.config.mjs",
-  "tailwind.config.ts",
+  'tailwind.config.js',
+  'tailwind.config.cjs',
+  'tailwind.config.mjs',
+  'tailwind.config.ts',
 ]) {
   if (existsSync(join(ROOT, cfg))) {
     errors.push({
@@ -202,7 +202,7 @@ if (!QUIET && warnings.length) {
   for (const [file, items] of group(warnings)) {
     console.log(`  ${file}`);
     for (const it of items)
-      console.log(`    ${it.line ? `:${it.line} ` : ""}${it.msg}`);
+      console.log(`    ${it.line ? `:${it.line} ` : ''}${it.msg}`);
   }
 }
 
@@ -211,7 +211,7 @@ if (errors.length) {
   for (const [file, items] of group(errors)) {
     console.log(`  ${file}`);
     for (const it of items)
-      console.log(`    ${it.line ? `:${it.line} ` : ""}${it.msg}`);
+      console.log(`    ${it.line ? `:${it.line} ` : ''}${it.msg}`);
   }
   console.log(
     `\ncheck:kpis failed — ${errors.length} error(s), ${warnings.length} warning(s).`,

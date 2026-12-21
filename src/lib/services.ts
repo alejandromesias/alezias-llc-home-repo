@@ -1,10 +1,10 @@
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-import { siteConfig } from "../config/site.config";
-import { countTags, filterByTag, sortTagsByCount } from "./tags";
-import type { Locale } from "./site-config";
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../config/site.config';
+import type { Locale } from './site-config';
+import { countTags, filterByTag, sortTagsByCount } from './tags';
 
-export type ServiceEntry = CollectionEntry<"services">;
+export type ServiceEntry = CollectionEntry<'services'>;
 
 function sortServices(services: ServiceEntry[]) {
   return services.toSorted(
@@ -14,7 +14,7 @@ function sortServices(services: ServiceEntry[]) {
 }
 
 export async function getAllServices(locale?: Locale) {
-  const services = await getCollection("services");
+  const services = await getCollection('services');
   return sortServices(
     services.filter((service: ServiceEntry) =>
       locale ? service.data.locale === locale : true,

@@ -4,6 +4,7 @@
 // Writes reports/mutation-diff/summary.json and, in CI, the table to the job summary. Exits 1 on a failure.
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loadProjectConfig } from './lib/project-config.ts';
 import {
   judgeRun,
   publish,
@@ -12,7 +13,6 @@ import {
   readWaivers,
   WAIVERS_FILE,
 } from './lib/stryker-reports.ts';
-import { loadProjectConfig } from './lib/project-config.ts';
 
 export async function main(args: readonly string[]): Promise<number> {
   const full = args.includes('--full');

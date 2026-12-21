@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash } from 'node:crypto';
 
 /**
  * A script that must stay inline (e.g. it has to run before first paint) plus
@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
  * `<script is:inline set:html={code} />` so the bytes match the hash exactly.
  */
 export function inlineScript(code: string) {
-  const hash = `sha256-${createHash("sha256").update(code).digest("base64")}` as const;
+  const hash =
+    `sha256-${createHash('sha256').update(code).digest('base64')}` as const;
   return { code, hash };
 }

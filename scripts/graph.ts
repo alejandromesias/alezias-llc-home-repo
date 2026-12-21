@@ -8,8 +8,8 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { REPO_ROOT } from './lib/project-config.ts';
 import { workspaceDirs } from './lib/link-modules.ts';
+import { REPO_ROOT } from './lib/project-config.ts';
 
 const OUT = 'reports/graph';
 const ROOTS = [

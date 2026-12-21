@@ -1,4 +1,4 @@
-import { slugify } from "./utils";
+import { slugify } from './utils';
 
 type TagList = string[] | null | undefined;
 
@@ -6,7 +6,7 @@ type TagList = string[] | null | undefined;
 export type Taggable = { tags?: TagList } | { data: { tags?: TagList } };
 
 export function getTags(entry: Taggable): string[] {
-  const tags = "data" in entry ? entry.data.tags : entry.tags;
+  const tags = 'data' in entry ? entry.data.tags : entry.tags;
   return tags ?? [];
 }
 
@@ -29,13 +29,8 @@ export function slugifyTag(tag: string) {
   return slugify(tag);
 }
 
-export function filterByTag<T extends Taggable>(
-  entries: T[],
-  tag: string,
-) {
+export function filterByTag<T extends Taggable>(entries: T[], tag: string) {
   return entries.filter((entry) =>
-    getTags(entry).some(
-      (entryTag) => slugifyTag(entryTag) === slugifyTag(tag),
-    ),
+    getTags(entry).some((entryTag) => slugifyTag(entryTag) === slugifyTag(tag)),
   );
 }

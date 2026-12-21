@@ -12,11 +12,11 @@
  * See the "Internationalization" guide in the docs for the full walkthrough.
  */
 
-export const locales = ["en"] as const;
+export const locales = ['en'] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = 'en';
 
 export interface I18nConfig {
   /** Master switch to enable/disable i18n routing */
@@ -41,10 +41,10 @@ export const i18nConfig: I18nConfig = {
   locales,
   defaultLocale,
   localeLabels: {
-    en: "English",
+    en: 'English',
   },
   localeTags: {
-    en: "en-US",
+    en: 'en-US',
   },
   routing: {
     prefixDefaultLocale: false,

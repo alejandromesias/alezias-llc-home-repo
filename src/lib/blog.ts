@@ -1,12 +1,12 @@
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-import { siteConfig } from "../config/site.config";
-import { resolveRoute } from "../i18n/routes";
-import { countTags, slugifyTag, sortTagsByCount } from "./tags";
-import { calcReadingTime, slugify } from "./utils";
-import type { Locale } from "./site-config";
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../config/site.config';
+import { resolveRoute } from '../i18n/routes';
+import type { Locale } from './site-config';
+import { countTags, slugifyTag, sortTagsByCount } from './tags';
+import { calcReadingTime, slugify } from './utils';
 
-export type BlogPost = CollectionEntry<"blog">;
+export type BlogPost = CollectionEntry<'blog'>;
 
 function isDraft(post: BlogPost) {
   return Boolean(post.data.draft);
@@ -25,7 +25,7 @@ function sortPosts(posts: BlogPost[]) {
 }
 
 export async function getAllPosts(locale?: Locale) {
-  const posts = await getCollection("blog");
+  const posts = await getCollection('blog');
   return sortPosts(
     posts.filter(
       (post: BlogPost) =>
@@ -172,7 +172,7 @@ export function blogListPath(
   locale: Locale,
   { tag, page = 1 }: { tag?: string; page?: number } = {},
 ) {
-  const base = tag ? `/blog/tag/${slugifyTag(tag)}` : "/blog";
+  const base = tag ? `/blog/tag/${slugifyTag(tag)}` : '/blog';
   return resolveRoute(locale, page > 1 ? `${base}/page/${page}` : base);
 }
 

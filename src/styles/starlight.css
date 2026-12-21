@@ -13,8 +13,11 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 :root {
-  --sl-font: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, blinkmacsystemfont, sans-serif;
-  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+  --sl-font:
+    "Manrope Variable", ui-sans-serif, system-ui, -apple-system,
+    blinkmacsystemfont, sans-serif;
+  --sl-font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 }
 
 /* ── Accent color (monochrome, matches the frontend) ─────────────────── */
@@ -92,14 +95,11 @@
 }
 
 /* Headings get clear, consistent breathing room — more above, tight below. */
-.sl-markdown-content
-  :is(h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+.sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.not-content *)) {
   margin-top: 1.75rem;
 }
 
-.sl-markdown-content
-  :is(h2, h3, h4, h5, h6):not(:where(.not-content *))
-  + * {
+.sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.not-content *)) + * {
   margin-top: 0.5rem;
 }
 

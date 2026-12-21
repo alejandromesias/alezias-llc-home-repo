@@ -9,28 +9,28 @@
  * The manifest is an array of R2 object keys referenced by published content.
  */
 
-const fs = require("fs");
-const path = require("path");
+const fs = require('fs');
+const path = require('path');
 
-const CONTENT_DIR = path.join(__dirname, "..", "src", "content");
-const OUTPUT_DIR = path.join(__dirname, "..", "dist");
-const MANIFEST_FILE = "media-manifest.json";
+const CONTENT_DIR = path.join(__dirname, '..', 'src', 'content');
+const OUTPUT_DIR = path.join(__dirname, '..', 'dist');
+const MANIFEST_FILE = 'media-manifest.json';
 
 // File extensions to scan for media references
-const MEDIA_EXTENSIONS = [".md", ".yml", ".yaml", ".json"];
+const MEDIA_EXTENSIONS = ['.md', '.yml', '.yaml', '.json'];
 
 // Field names that may contain media references
 const MEDIA_FIELDS = [
-  "mediaReferences",
-  "image",
-  "ogImage",
-  "logo",
-  "favicon",
-  "icon",
-  "avatar",
-  "heroImage",
-  "cardImage",
-  "thumbnail",
+  'mediaReferences',
+  'image',
+  'ogImage',
+  'logo',
+  'favicon',
+  'icon',
+  'avatar',
+  'heroImage',
+  'cardImage',
+  'thumbnail',
 ];
 
 function walkDir(dir) {
@@ -54,31 +54,40 @@ function walkDir(dir) {
 function extractMediaReferences(filePath) {
   const references = [];
   try {
-    const content = fs.readFileSync(filePath, "utf-8");
+    const content = fs.readFileSync(filePath, 'utf-8');
 
     // For markdown files, extract frontmatter
-    if (filePath.endsWith(".md")) {
+    if (filePath.endsWith('.md')) {
       const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
       if (frontmatterMatch) {
         // Simple YAML field extraction for known media fields
         for (const field of MEDIA_FIELDS) {
-          const regex = new RegExp(`^${field}[\\s:]+["']?(.+?)["']?$`, "gm");
+          const regex = new RegExp(`^${field}[\\s:]+["']?(.+?)["']?$`, 'gm');
           let match;
           while ((match = regex.exec(frontmatterMatch[1])) !== null) {
             const value = match[1].trim();
-            if (value && !value.startsWith("http") && value !== "null" && value !== "''") {
+            if (
+              value &&
+              !value.startsWith('http') &&
+              value !== 'null' &&
+              value !== "''"
+            ) {
               references.push(value);
             }
           }
         }
 
         // Also check for mediaReferences array in frontmatter
-        const arrayMatch = frontmatterMatch[1].match(/mediaReferences:\s*\n((?:\s+-\s+.+\n?)*)/);
+        const arrayMatch = frontmatterMatch[1].match(
+          /mediaReferences:\s*\n((?:\s+-\s+.+\n?)*)/,
+        );
         if (arrayMatch) {
           const items = arrayMatch[1].match(/-\s+["']?(.+?)["']?$/gm);
           if (items) {
             for (const item of items) {
-              references.push(item.replace(/^-\s+/, "").replace(/["']/g, "").trim());
+              references.push(
+                item.replace(/^-\s+/, '').replace(/["']/g, '').trim(),
+              );
             }
           }
         }
@@ -86,13 +95,18 @@ function extractMediaReferences(filePath) {
     }
 
     // Check YAML files for direct field references
-    if (filePath.endsWith(".yml") || filePath.endsWith(".yaml")) {
+    if (filePath.endsWith('.yml') || filePath.endsWith('.yaml')) {
       for (const field of MEDIA_FIELDS) {
-        const regex = new RegExp(`^${field}[\\s:]+["']?(.+?)["']?$`, "gm");
+        const regex = new RegExp(`^${field}[\\s:]+["']?(.+?)["']?$`, 'gm');
         let match;
         while ((match = regex.exec(content)) !== null) {
           const value = match[1].trim();
-          if (value && !value.startsWith("http") && value !== "null" && value !== "''") {
+          if (
+            value &&
+            !value.startsWith('http') &&
+            value !== 'null' &&
+            value !== "''"
+          ) {
             references.push(value);
           }
         }
@@ -105,7 +119,7 @@ function extractMediaReferences(filePath) {
 }
 
 function main() {
-  console.log("Generating media manifest...");
+  console.log('Generating media manifest...');
 
   const contentFiles = walkDir(CONTENT_DIR);
   const allReferences = new Set();
@@ -113,7 +127,7 @@ function main() {
   for (const file of contentFiles) {
     const refs = extractMediaReferences(file);
     for (const ref of refs) {
-      if (ref.startsWith("uploads/")) {
+      if (ref.startsWith('uploads/')) {
         allReferences.add(ref);
       }
     }

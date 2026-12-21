@@ -1,6 +1,6 @@
-import { siteConfig } from "../config/site.config";
-import type { Locale } from "./site-config";
-import { localePrefix, stripLocale } from "../i18n/routes";
+import { siteConfig } from '../config/site.config';
+import { localePrefix, stripLocale } from '../i18n/routes';
+import type { Locale } from './site-config';
 
 export interface SeoMeta {
   title: string;
@@ -16,8 +16,8 @@ export interface SeoMeta {
  */
 export function canonicalUrl(locale: Locale, path: string): string {
   const prefix = localePrefix(locale);
-  const normalized = path.replace(/\/$/, "");
-  return `${siteConfig.url}${prefix}${normalized || ""}`;
+  const normalized = path.replace(/\/$/, '');
+  return `${siteConfig.url}${prefix}${normalized || ''}`;
 }
 
 /**
@@ -33,7 +33,7 @@ export function hreflangLinks(path: string): Array<{
   const contentPath = stripLocale(path);
 
   return siteConfig.i18n.locales.map((loc) => ({
-    rel: "alternate",
+    rel: 'alternate',
     href: canonicalUrl(loc as Locale, contentPath),
     hreflang: loc,
   }));
@@ -44,8 +44,8 @@ export function hreflangLinks(path: string): Array<{
  */
 export function jsonLdWebSite(meta: SeoMeta) {
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
@@ -63,29 +63,29 @@ export function ogMeta(meta: SeoMeta) {
   const imageUrl =
     meta.image ||
     (meta.path
-      ? canonicalUrl(meta.locale, meta.path.replace(/^\//, "/"))
+      ? canonicalUrl(meta.locale, meta.path.replace(/^\//, '/'))
       : undefined);
 
   const base: Record<string, string> = {
-    "og:title": meta.title,
-    "og:description": meta.description,
-    "og:url": url,
-    "og:locale": meta.locale,
-    "og:site_name": siteConfig.name,
-    "og:type": "website",
-    "twitter:card": "summary_large_image",
-    "twitter:title": meta.title,
-    "twitter:description": meta.description,
+    'og:title': meta.title,
+    'og:description': meta.description,
+    'og:url': url,
+    'og:locale': meta.locale,
+    'og:site_name': siteConfig.name,
+    'og:type': 'website',
+    'twitter:card': 'summary_large_image',
+    'twitter:title': meta.title,
+    'twitter:description': meta.description,
   };
 
   if (imageUrl) {
     // For CloudFlare Pages, og:image is the transformed URL from the R2 bucket.
     // og:image:secure_url = same as og:url (canonical) when accessible over HTTPS.
     // og:image:width/height come from the preset.
-    base["og:image"] = imageUrl;
-    base["og:image:secure_url"] = imageUrl;
-    base["og:image:width"] = "1200"; // Default to hero preset size
-    base["og:image:height"] = "630";
+    base['og:image'] = imageUrl;
+    base['og:image:secure_url'] = imageUrl;
+    base['og:image:width'] = '1200'; // Default to hero preset size
+    base['og:image:height'] = '630';
   }
 
   return base;
@@ -96,8 +96,8 @@ export function ogMeta(meta: SeoMeta) {
  */
 export function jsonLdOrganization() {
   return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
@@ -114,14 +114,14 @@ export function jsonLdService(service: {
   url: string;
 }) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
+    '@context': 'https://schema.org',
+    '@type': 'Service',
     name: service.name,
     description: service.description,
     url: service.url,
     inLanguage: service.locale,
     provider: {
-      "@type": "Organization",
+      '@type': 'Organization',
       name: siteConfig.name,
     },
   };
@@ -134,13 +134,13 @@ export function jsonLdFAQ(
   questions: Array<{ question: string; answer: string }>,
 ) {
   return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
     mainEntity: questions.map((q) => ({
-      "@type": "Question",
+      '@type': 'Question',
       name: q.question,
       acceptedAnswer: {
-        "@type": "Answer",
+        '@type': 'Answer',
         text: q.answer,
       },
     })),
@@ -152,10 +152,10 @@ export function jsonLdFAQ(
  */
 export function jsonLdBreadcrumb(items: Array<{ name: string; url: string }>) {
   return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
+      '@type': 'ListItem',
       position: index + 1,
       name: item.name,
       item: item.url,

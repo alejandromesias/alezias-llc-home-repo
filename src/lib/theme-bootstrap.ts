@@ -1,4 +1,4 @@
-import { inlineScript } from "./csp";
+import { inlineScript } from './csp';
 
 /**
  * Applies the dark class before first paint (prevents a light flash).

@@ -2,10 +2,10 @@
 
 /**
  * Secret Hygiene Validation Script
- * 
+ *
  * Scans the repository for accidentally committed secrets.
  * Run via: node scripts/validate-secrets.cjs
- * 
+ *
  * Exit codes:
  *   0 — No secrets found
  *   1 — Secrets detected (commit blocked)
@@ -23,12 +23,14 @@ const SENSITIVE_PATTERNS = [
   },
   {
     name: 'AWS Access Key ID',
-    pattern: /(?:A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}/,
+    pattern:
+      /(?:A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}/,
     severity: 'high',
   },
   {
     name: 'AWS Secret Access Key',
-    pattern: /(?:aws_secret_access_key|aws_secret_key)\s*[=:]\s*['"]?[A-Za-z0-9/+=]{40}['"]?/i,
+    pattern:
+      /(?:aws_secret_access_key|aws_secret_key)\s*[=:]\s*['"]?[A-Za-z0-9/+=]{40}['"]?/i,
     severity: 'high',
   },
   {
@@ -85,7 +87,8 @@ const SENSITIVE_PATTERNS = [
   },
   {
     name: 'Generic Secret Pattern',
-    pattern: /(?:secret|password|passwd|pwd|token|api_key|apikey|api-key)\s*[=:]\s*['"]?[^\s'"]{16,}['"]?/i,
+    pattern:
+      /(?:secret|password|passwd|pwd|token|api_key|apikey|api-key)\s*[=:]\s*['"]?[^\s'"]{16,}['"]?/i,
     severity: 'medium',
   },
 ];
@@ -119,13 +122,20 @@ function scanFile(filePath) {
       const line = lines[i];
       // Skip comments and markdown links
       const trimmed = line.trim();
-      if (trimmed.startsWith('#') || trimmed.startsWith('<!--') || trimmed.startsWith('*')) {
+      if (
+        trimmed.startsWith('#') ||
+        trimmed.startsWith('<!--') ||
+        trimmed.startsWith('*')
+      ) {
         continue;
       }
 
       for (const rule of SENSITIVE_PATTERNS) {
         // Skip the generic Cloudflare pattern unless we have a strong match
-        if (rule.name === 'Cloudflare API Token' && (!rule.minMatch || line.length < rule.minMatch)) {
+        if (
+          rule.name === 'Cloudflare API Token' &&
+          (!rule.minMatch || line.length < rule.minMatch)
+        ) {
           continue;
         }
 
@@ -193,7 +203,8 @@ function main() {
   console.log(`⚠️  Found ${allFindings.length} potential secret(s):\n`);
 
   for (const f of allFindings) {
-    const icon = f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';
+    const icon =
+      f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';
     console.log(`  ${icon} [${f.severity.toUpperCase()}] ${f.rule}`);
     console.log(`     ${f.file}:${f.line}`);
     console.log(`     ${f.content}`);
@@ -201,14 +212,20 @@ function main() {
   }
 
   if (critical.length > 0 || high.length > 0) {
-    console.log(`❌ ${critical.length} critical + ${high.length} high severity findings — commit blocked.\n`);
+    console.log(
+      `❌ ${critical.length} critical + ${high.length} high severity findings — commit blocked.\n`,
+    );
     console.log('Fix by:');
     console.log('  1. Remove the secret from the file');
-    console.log('  2. Add it to .dev.vars (local) or Cloudflare Pages secrets (production)');
+    console.log(
+      '  2. Add it to .dev.vars (local) or Cloudflare Pages secrets (production)',
+    );
     console.log('  3. If it was committed, rotate the secret immediately');
     process.exit(1);
   } else {
-    console.log(`⚠️  ${medium.length} medium severity findings — review recommended.\n`);
+    console.log(
+      `⚠️  ${medium.length} medium severity findings — review recommended.\n`,
+    );
     process.exit(0);
   }
 }

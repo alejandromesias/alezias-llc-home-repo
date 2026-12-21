@@ -1,22 +1,22 @@
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-import { siteConfig } from "../../config/site.config";
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../config/site.config';
 
 type OgKind =
-  | "home"
-  | "page"
-  | "blog"
-  | "service"
-  | "blog-list"
-  | "services-list";
+  | 'home'
+  | 'page'
+  | 'blog'
+  | 'service'
+  | 'blog-list'
+  | 'services-list';
 
 function escapeXml(value: string) {
   return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 function truncate(value: string, limit = 110) {
@@ -37,7 +37,7 @@ function svgTemplate({
   accent: string;
 }) {
   const altAccent =
-    kind === "home"
+    kind === 'home'
       ? siteConfig.branding.colors.secondary
       : siteConfig.branding.colors.accent;
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -55,12 +55,12 @@ function svgTemplate({
   <text x="80" y="92" fill="rgba(255,255,255,0.82)" font-size="28" font-family="Inter, Arial, sans-serif" font-weight="700">${escapeXml(siteConfig.name)}</text>
   <text x="80" y="270" fill="#ffffff" font-size="64" font-family="Inter, Arial, sans-serif" font-weight="800">${escapeXml(title)}</text>
   <text x="80" y="350" fill="rgba(255,255,255,0.9)" font-size="30" font-family="Inter, Arial, sans-serif" font-weight="500">${escapeXml(truncate(description, 120))}</text>
-  <text x="80" y="560" fill="rgba(255,255,255,0.72)" font-size="22" font-family="Inter, Arial, sans-serif">${escapeXml(siteConfig.url.replace(/^https?:\/\//, ""))}</text>
+  <text x="80" y="560" fill="rgba(255,255,255,0.72)" font-size="22" font-family="Inter, Arial, sans-serif">${escapeXml(siteConfig.url.replace(/^https?:\/\//, ''))}</text>
 </svg>`;
 }
 
 function resolveMeta(kind: OgKind, slug: string[]) {
-  if (kind === "home") {
+  if (kind === 'home') {
     return {
       title: siteConfig.name,
       description: siteConfig.description,
@@ -68,25 +68,24 @@ function resolveMeta(kind: OgKind, slug: string[]) {
     };
   }
 
-  if (kind === "blog-list") {
+  if (kind === 'blog-list') {
     return {
-      title: "Blog",
-      description:
-        "Articles about web development and the modern stack.",
+      title: 'Blog',
+      description: 'Articles about web development and the modern stack.',
       accent: siteConfig.branding.colors.primary,
     };
   }
 
-  if (kind === "services-list") {
+  if (kind === 'services-list') {
     return {
-      title: "Services",
-      description: "Modern website development services.",
+      title: 'Services',
+      description: 'Modern website development services.',
       accent: siteConfig.branding.colors.secondary,
     };
   }
 
-  if (kind === "blog") {
-    const post = BLOG_BY_ID[slug[1] ?? ""];
+  if (kind === 'blog') {
+    const post = BLOG_BY_ID[slug[1] ?? ''];
     return {
       title: post?.title ?? siteConfig.name,
       description: post?.description ?? siteConfig.description,
@@ -94,8 +93,8 @@ function resolveMeta(kind: OgKind, slug: string[]) {
     };
   }
 
-  if (kind === "service") {
-    const service = SERVICE_BY_SLUG[slug[1] ?? ""];
+  if (kind === 'service') {
+    const service = SERVICE_BY_SLUG[slug[1] ?? ''];
     return {
       title: service?.title ?? siteConfig.name,
       description: service?.description ?? siteConfig.description,
@@ -103,8 +102,8 @@ function resolveMeta(kind: OgKind, slug: string[]) {
     };
   }
 
-  if (kind === "page") {
-    const page = PAGE_BY_LOCALE_AND_SLUG[`${slug[0] ?? ""}/${slug[1] ?? ""}`];
+  if (kind === 'page') {
+    const page = PAGE_BY_LOCALE_AND_SLUG[`${slug[0] ?? ''}/${slug[1] ?? ''}`];
     return {
       title: page?.title ?? siteConfig.name,
       description: page?.description ?? siteConfig.description,
@@ -120,19 +119,19 @@ function resolveMeta(kind: OgKind, slug: string[]) {
 }
 
 const [BLOG, SERVICES, PAGES] = (await Promise.all([
-  getCollection("blog"),
-  getCollection("services"),
-  getCollection("pages"),
+  getCollection('blog'),
+  getCollection('services'),
+  getCollection('pages'),
 ])) as [
-  CollectionEntry<"blog">[],
-  CollectionEntry<"services">[],
-  CollectionEntry<"pages">[],
+  CollectionEntry<'blog'>[],
+  CollectionEntry<'services'>[],
+  CollectionEntry<'pages'>[],
 ];
 
 const BLOG_BY_ID: Record<string, { title: string; description: string }> =
   Object.fromEntries(
-    BLOG.filter((entry: CollectionEntry<"blog">) => !entry.data.draft).map(
-      (entry: CollectionEntry<"blog">) => [
+    BLOG.filter((entry: CollectionEntry<'blog'>) => !entry.data.draft).map(
+      (entry: CollectionEntry<'blog'>) => [
         entry.id,
         { title: entry.data.title, description: entry.data.description },
       ],
@@ -141,7 +140,7 @@ const BLOG_BY_ID: Record<string, { title: string; description: string }> =
 
 const SERVICE_BY_SLUG: Record<string, { title: string; description: string }> =
   Object.fromEntries(
-    SERVICES.map((entry: CollectionEntry<"services">) => [
+    SERVICES.map((entry: CollectionEntry<'services'>) => [
       entry.data.slug,
       { title: entry.data.title, description: entry.data.description },
     ]),
@@ -151,7 +150,7 @@ const PAGE_BY_LOCALE_AND_SLUG: Record<
   string,
   { title: string; description: string }
 > = Object.fromEntries(
-  PAGES.map((entry: CollectionEntry<"pages">) => [
+  PAGES.map((entry: CollectionEntry<'pages'>) => [
     `${entry.data.locale}/${entry.data.slug}`,
     { title: entry.data.title, description: entry.data.description },
   ]),
@@ -163,7 +162,7 @@ export async function getStaticPaths() {
     props: { kind: OgKind; locale: string; slug: string[] };
   }> = [];
 
-  const listKinds: OgKind[] = ["home", "blog-list", "services-list"];
+  const listKinds: OgKind[] = ['home', 'blog-list', 'services-list'];
   for (const locale of siteConfig.i18n.locales) {
     for (const kind of listKinds) {
       paths.push({
@@ -174,12 +173,12 @@ export async function getStaticPaths() {
   }
 
   for (const entry of BLOG.filter(
-    (blog: CollectionEntry<"blog">) => !blog.data.draft,
+    (blog: CollectionEntry<'blog'>) => !blog.data.draft,
   )) {
     paths.push({
       params: { slug: `blog/${entry.data.locale}/${entry.id}` },
       props: {
-        kind: "blog",
+        kind: 'blog',
         locale: entry.data.locale,
         slug: [entry.data.locale, entry.id],
       },
@@ -190,7 +189,7 @@ export async function getStaticPaths() {
     paths.push({
       params: { slug: `service/${entry.data.locale}/${entry.data.slug}` },
       props: {
-        kind: "service",
+        kind: 'service',
         locale: entry.data.locale,
         slug: [entry.data.locale, entry.data.slug],
       },
@@ -201,7 +200,7 @@ export async function getStaticPaths() {
     paths.push({
       params: { slug: `page/${entry.data.locale}/${entry.data.slug}` },
       props: {
-        kind: "page",
+        kind: 'page',
         locale: entry.data.locale,
         slug: [entry.data.locale, entry.data.slug],
       },
@@ -226,8 +225,8 @@ export async function GET({
     }),
     {
       headers: {
-        "Content-Type": "image/svg+xml; charset=utf-8",
-        "Cache-Control": "public, max-age=31536000, immutable",
+        'Content-Type': 'image/svg+xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=31536000, immutable',
       },
     },
   );

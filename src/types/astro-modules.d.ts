@@ -4,7 +4,7 @@
  * (`astro check`, editors) resolves real component types and ignores this
  * wildcard, so it never weakens `.astro` type-checking.
  */
-declare module "*.astro" {
+declare module '*.astro' {
   const Component: (props: Record<string, unknown>) => unknown;
   export default Component;
 }

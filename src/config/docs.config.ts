@@ -13,11 +13,17 @@
  *
  * Keep this file erasable TypeScript (no enums): scripts/validate-docs.mjs imports it.
  */
-import type { Locale } from "./i18n.config";
+import type { Locale } from './i18n.config';
 
 export type Localized = Record<Locale, string>;
 
-export const docTypes = ["overview", "quickstart", "how-to", "tutorial", "reference"] as const;
+export const docTypes = [
+  'overview',
+  'quickstart',
+  'how-to',
+  'tutorial',
+  'reference',
+] as const;
 export type DocType = (typeof docTypes)[number];
 
 export interface DocsGroup {
@@ -48,81 +54,105 @@ export interface DocsLink {
 
 export const docsConfig = {
   /** Small badge next to the logo in the sidebar */
-  badge: "Docs",
+  badge: 'Docs',
   tabs: [
     {
-      id: "guide",
-      label: { en: "Guide" },
-      groups: ["getting-started", "guides", "deployment"],
+      id: 'guide',
+      label: { en: 'Guide' },
+      groups: ['getting-started', 'guides', 'deployment'],
     },
   ] as DocsTab[],
   groups: [
     {
-      id: "getting-started",
-      title: { en: "Get started" },
-      description: { en: "What this starter provides and how to run your first build." },
-      icon: "rocket",
+      id: 'getting-started',
+      title: { en: 'Get started' },
+      description: {
+        en: 'What this starter provides and how to run your first build.',
+      },
+      icon: 'rocket',
       popular: [
-        { label: { en: "Overview" }, href: "/docs/getting-started/overview/" },
-        { label: { en: "Quick start" }, href: "/docs/getting-started/quick-start/" },
-        { label: { en: "Project structure" }, href: "/docs/getting-started/project-structure/" },
+        { label: { en: 'Overview' }, href: '/docs/getting-started/overview/' },
+        {
+          label: { en: 'Quick start' },
+          href: '/docs/getting-started/quick-start/',
+        },
+        {
+          label: { en: 'Project structure' },
+          href: '/docs/getting-started/project-structure/',
+        },
       ],
     },
     {
-      id: "guides",
-      title: { en: "Guides" },
-      description: { en: "Manage content, add languages and make the site yours." },
-      icon: "book-open",
+      id: 'guides',
+      title: { en: 'Guides' },
+      description: {
+        en: 'Manage content, add languages and make the site yours.',
+      },
+      icon: 'book-open',
       popular: [
-        { label: { en: "Content management" }, href: "/docs/guides/content-management/" },
-        { label: { en: "Internationalization" }, href: "/docs/guides/internationalization/" },
-        { label: { en: "Customization" }, href: "/docs/guides/customization/" },
+        {
+          label: { en: 'Content management' },
+          href: '/docs/guides/content-management/',
+        },
+        {
+          label: { en: 'Internationalization' },
+          href: '/docs/guides/internationalization/',
+        },
+        { label: { en: 'Customization' }, href: '/docs/guides/customization/' },
       ],
     },
     {
-      id: "deployment",
-      title: { en: "Deployment" },
-      description: { en: "Ship to Cloudflare Pages and configure environment variables." },
-      icon: "cloud",
+      id: 'deployment',
+      title: { en: 'Deployment' },
+      description: {
+        en: 'Ship to Cloudflare Pages and configure environment variables.',
+      },
+      icon: 'cloud',
       popular: [
-        { label: { en: "Cloudflare Pages" }, href: "/docs/deployment/cloudflare-pages/" },
-        { label: { en: "Environment variables" }, href: "/docs/deployment/environment-variables/" },
+        {
+          label: { en: 'Cloudflare Pages' },
+          href: '/docs/deployment/cloudflare-pages/',
+        },
+        {
+          label: { en: 'Environment variables' },
+          href: '/docs/deployment/environment-variables/',
+        },
       ],
     },
   ] satisfies DocsGroup[],
   links: [
-    { icon: "globe", label: { en: "Website" }, href: "/" },
+    { icon: 'globe', label: { en: 'Website' }, href: '/' },
   ] satisfies DocsLink[],
   ui: {
     en: {
-      docs: "Docs",
-      homeTitle: "Documentation",
-      homeTagline: "Guides for building, customizing and shipping your site.",
-      search: "Search the docs",
-      helpful: "Was this helpful?",
-      yes: "Yes",
-      no: "No",
-      needHelp: "Still need help? Contact us",
-      missing: "What was missing or wrong? (optional)",
-      send: "Send",
-      thanks: "Thanks for your feedback.",
-      failed: "Could not send feedback. Please try again later.",
-      all: "All",
-      article: "Article",
-      filterBy: "Filter by type",
-      language: "Language",
-      sections: "Sections",
+      docs: 'Docs',
+      homeTitle: 'Documentation',
+      homeTagline: 'Guides for building, customizing and shipping your site.',
+      search: 'Search the docs',
+      helpful: 'Was this helpful?',
+      yes: 'Yes',
+      no: 'No',
+      needHelp: 'Still need help? Contact us',
+      missing: 'What was missing or wrong? (optional)',
+      send: 'Send',
+      thanks: 'Thanks for your feedback.',
+      failed: 'Could not send feedback. Please try again later.',
+      all: 'All',
+      article: 'Article',
+      filterBy: 'Filter by type',
+      language: 'Language',
+      sections: 'Sections',
       types: {
-        overview: "Overview",
-        quickstart: "Quickstart",
-        "how-to": "How-to",
-        tutorial: "Tutorial",
-        reference: "Reference",
+        overview: 'Overview',
+        quickstart: 'Quickstart',
+        'how-to': 'How-to',
+        tutorial: 'Tutorial',
+        reference: 'Reference',
       },
     },
   } satisfies Record<Locale, DocsUi>,
   /** Where "Still need help?" and the feedback widget point */
-  helpHref: "/contact/",
+  helpHref: '/contact/',
 };
 
 export interface DocsUi {

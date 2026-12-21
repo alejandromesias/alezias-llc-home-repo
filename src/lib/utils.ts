@@ -1,34 +1,34 @@
 export function formatDate(date: Date, locale: string) {
   return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
 }
 
 export function formatDateShort(date: Date, locale: string) {
   return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
   }).format(date);
 }
 
 export function slugify(str: string) {
   return str
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim()
-    .replace(/['"]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/['"]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
-export function truncate(str: string, n: number, ellipsis = "…") {
+export function truncate(str: string, n: number, ellipsis = '…') {
   if (str.length <= n) return str;
   const cut = str.slice(0, n).trimEnd();
-  const lastSpace = cut.lastIndexOf(" ");
+  const lastSpace = cut.lastIndexOf(' ');
   return `${(lastSpace > Math.max(0, n - 20) ? cut.slice(0, lastSpace) : cut).trimEnd()}${ellipsis}`;
 }
 

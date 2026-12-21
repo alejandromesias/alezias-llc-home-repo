@@ -1,19 +1,19 @@
-import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
-import { docsLoader, i18nLoader } from "@astrojs/starlight/loaders";
-import { docsSchema, i18nSchema } from "@astrojs/starlight/schema";
-import { glob } from "astro/loaders";
-import { i18nConfig } from "./config/i18n.config";
-import { docTypes } from "./config/docs.config";
+import { defineCollection } from 'astro:content';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { docTypes } from './config/docs.config';
+import { i18nConfig } from './config/i18n.config';
 
 // Locale codes come from src/config/i18n.config.ts.
 const localeSchema = z.enum(i18nConfig.locales);
 
 const blog = defineCollection({
   loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/blog",
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ""),
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/blog',
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
     title: z.string(),
@@ -24,7 +24,7 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-    author: z.string().default("Admin"),
+    author: z.string().default('Admin'),
     authorId: z.string().optional(),
     uid: z
       .string()
@@ -57,7 +57,7 @@ const i18n = defineCollection({
 });
 
 const pageSectionSchema = z.object({
-  type: z.enum(["hero", "cta", "features", "faq", "trust"]),
+  type: z.enum(['hero', 'cta', 'features', 'faq', 'trust']),
   title: z.string().optional(),
   content: z.string().optional(),
   ctaText: z.string().optional(),
@@ -75,9 +75,9 @@ const pageSectionSchema = z.object({
 
 const pages = defineCollection({
   loader: glob({
-    pattern: "**/*.md",
-    base: "./src/content/pages",
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ""),
+    pattern: '**/*.md',
+    base: './src/content/pages',
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
     locale: localeSchema,
@@ -93,9 +93,9 @@ const pages = defineCollection({
 
 const services = defineCollection({
   loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/services",
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ""),
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/services',
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
     locale: localeSchema,
@@ -114,9 +114,9 @@ const services = defineCollection({
 
 const authors = defineCollection({
   loader: glob({
-    pattern: "**/*.json",
-    base: "./src/content/authors",
-    generateId: ({ entry }) => entry.replace(/\.json$/, ""),
+    pattern: '**/*.json',
+    base: './src/content/authors',
+    generateId: ({ entry }) => entry.replace(/\.json$/, ''),
   }),
   schema: z.object({
     name: z.string(),
@@ -135,9 +135,9 @@ const authors = defineCollection({
 
 const faqs = defineCollection({
   loader: glob({
-    pattern: "**/*.json",
-    base: "./src/content/faqs",
-    generateId: ({ entry }) => entry.replace(/\.json$/, ""),
+    pattern: '**/*.json',
+    base: './src/content/faqs',
+    generateId: ({ entry }) => entry.replace(/\.json$/, ''),
   }),
   schema: z.object({
     question: z.string(),
@@ -150,9 +150,9 @@ const faqs = defineCollection({
 
 const stack = defineCollection({
   loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/stack",
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ""),
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/stack',
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
     name: z.string(),
@@ -167,16 +167,16 @@ const stack = defineCollection({
 
 const settings = defineCollection({
   loader: glob({
-    pattern: "settings.yml",
-    base: "./src/content",
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ""),
+    pattern: 'settings.yml',
+    base: './src/content',
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
     url: z.string().optional(),
-    defaultLocale: localeSchema.default("en"),
-    analyticsProvider: z.enum(["none", "gtm", "umami"]).default("none"),
+    defaultLocale: localeSchema.default('en'),
+    analyticsProvider: z.enum(['none', 'gtm', 'umami']).default('none'),
     gtmId: z.string().optional(),
     umamiUrl: z.string().optional(),
     umamiId: z.string().optional(),

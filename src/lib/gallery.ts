@@ -6,11 +6,11 @@ export interface GallerySlide {
 }
 
 export function isVideoSlide(slide: GallerySlide) {
-  return typeof slide.video === "string" && slide.video.length > 0;
+  return typeof slide.video === 'string' && slide.video.length > 0;
 }
 
 export function isImageSlide(slide: GallerySlide) {
-  return typeof slide.src === "string" && slide.src.length > 0;
+  return typeof slide.src === 'string' && slide.src.length > 0;
 }
 
 export function getGalleryItems(entry: {

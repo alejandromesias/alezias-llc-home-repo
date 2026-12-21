@@ -1,1 +1,1 @@
-export { default as ServiceCard } from "./ServiceCard.astro";
+export { default as ServiceCard } from './ServiceCard.astro';

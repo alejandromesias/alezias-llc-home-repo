@@ -1,5 +1,5 @@
-import type { Locale } from "../lib/site-config";
-import { SITE_CONFIG } from "../lib/site-config";
+import type { Locale } from '../lib/site-config';
+import { SITE_CONFIG } from '../lib/site-config';
 
 /**
  * Get the URL prefix for a given locale.
@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "../lib/site-config";
  */
 export function localePrefix(locale: Locale): string {
   // When prefixDefaultLocale is false, the default locale has no prefix
-  if (locale === SITE_CONFIG.defaultLocale) return "";
+  if (locale === SITE_CONFIG.defaultLocale) return '';
   return `/${locale}`;
 }
 
@@ -18,7 +18,7 @@ export function localePrefix(locale: Locale): string {
  */
 export function resolveRoute(locale: Locale, path: string): string {
   const prefix = localePrefix(locale);
-  const normalized = path.startsWith("/") ? path : `/${path}`;
+  const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${prefix}${normalized}`;
 }
 
@@ -29,9 +29,9 @@ export function resolveRoute(locale: Locale, path: string): string {
 export function stripLocale(path: string): string {
   for (const loc of SITE_CONFIG.locales) {
     const prefix = localePrefix(loc);
-    if (path === prefix || path === `${prefix}/`) return "/";
+    if (path === prefix || path === `${prefix}/`) return '/';
     if (path.startsWith(`${prefix}/`)) {
-      return path.slice(prefix.length) || "/";
+      return path.slice(prefix.length) || '/';
     }
   }
   return path;

@@ -1,5 +1,5 @@
-import type { Locale } from "../lib/site-config";
-import { stripLocale, localePrefix } from "./routes";
+import type { Locale } from '../lib/site-config';
+import { localePrefix, stripLocale } from './routes';
 
 /**
  * Known route map for equivalent content across locales.
@@ -7,14 +7,14 @@ import { stripLocale, localePrefix } from "./routes";
  * Add entries here as new pages are created.
  */
 const EQUIVALENT_ROUTES: Record<string, boolean> = {
-  "/": true,
-  "/about": true,
-  "/services": true,
-  "/pricing": true,
-  "/blog": true,
-  "/contact": true,
-  "/privacy": true,
-  "/terms": true,
+  '/': true,
+  '/about': true,
+  '/services': true,
+  '/pricing': true,
+  '/blog': true,
+  '/contact': true,
+  '/privacy': true,
+  '/terms': true,
 };
 
 /**
@@ -33,7 +33,7 @@ export function getEquivalentPath(
 
   // If the route is known to have an equivalent, map it
   if (EQUIVALENT_ROUTES[contentPath]) {
-    return `${prefix}${contentPath === "/" ? "" : contentPath}`;
+    return `${prefix}${contentPath === '/' ? '' : contentPath}`;
   }
 
   // For blog posts and docs, try the content path directly

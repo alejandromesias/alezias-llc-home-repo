@@ -3,13 +3,13 @@
  * validate-registry.mjs — ensures src/registry.json stays in sync with the code:
  * every section/page path must exist and carry the required fields.
  */
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const registry = JSON.parse(
-  readFileSync(join(ROOT, "src/registry.json"), "utf8"),
+  readFileSync(join(ROOT, 'src/registry.json'), 'utf8'),
 );
 
 const errors = [];
@@ -17,7 +17,7 @@ const errors = [];
 function checkEntry(entry, kind, requiredFields) {
   for (const field of requiredFields) {
     if (entry[field] === undefined)
-      errors.push(`${kind} "${entry.name ?? "?"}" missing field "${field}"`);
+      errors.push(`${kind} "${entry.name ?? '?'}" missing field "${field}"`);
   }
   if (entry.path && !existsSync(join(ROOT, entry.path))) {
     errors.push(`${kind} "${entry.name}" path not found: ${entry.path}`);
@@ -25,13 +25,13 @@ function checkEntry(entry, kind, requiredFields) {
 }
 
 for (const component of registry.components ?? [])
-  checkEntry(component, "component", ["name", "tier", "path"]);
+  checkEntry(component, 'component', ['name', 'tier', 'path']);
 for (const section of registry.sections ?? [])
-  checkEntry(section, "section", ["name", "tier", "path", "props"]);
+  checkEntry(section, 'section', ['name', 'tier', 'path', 'props']);
 for (const page of registry.pages ?? [])
-  checkEntry(page, "page", ["name", "path"]);
+  checkEntry(page, 'page', ['name', 'path']);
 
-for (const kind of ["components", "sections", "pages"]) {
+for (const kind of ['components', 'sections', 'pages']) {
   const seen = new Set();
   for (const { name } of registry[kind] ?? []) {
     if (seen.has(name)) errors.push(`duplicate ${kind} name "${name}"`);
@@ -40,7 +40,7 @@ for (const kind of ["components", "sections", "pages"]) {
 }
 
 if (errors.length) {
-  console.log(`\u2716 registry.json invalid:\n  ${errors.join("\n  ")}`);
+  console.log(`\u2716 registry.json invalid:\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
 

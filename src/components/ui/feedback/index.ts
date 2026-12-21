@@ -1,1 +1,1 @@
-export { default as Alert } from "./Alert/Alert.astro";
+export { default as Alert } from './Alert/Alert.astro';

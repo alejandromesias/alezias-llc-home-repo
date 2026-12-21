@@ -4,7 +4,7 @@
  * It mirrors current SITE_CONFIG but with additional fields for future enhancements
  */
 
-import { i18nConfig, type I18nConfig } from "./i18n.config";
+import { type I18nConfig, i18nConfig } from './i18n.config';
 
 /** Site configuration interface */
 export interface SiteConfig {
@@ -55,8 +55,8 @@ export interface SiteConfig {
   articleFeatures: {
     toc: {
       enabled: boolean;
-      layout: "sidebar" | "inline" | "none";
-      sidebarPosition: "left" | "right";
+      layout: 'sidebar' | 'inline' | 'none';
+      sidebarPosition: 'left' | 'right';
       minHeadings: number;
       maxDepth: number;
     };
@@ -88,27 +88,27 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   /* Core configuration — single source of truth for canonical/OG/sitemap/llms.txt.
    * Replace with your production domain when forking this template. */
-  url: "https://astro-cloudflare-starter.pages.dev",
-  name: "Astro Cloudflare",
+  url: 'https://astro-cloudflare-starter.pages.dev',
+  name: 'Astro Cloudflare',
   description:
-    "Marketing, blog, and docs starter built with Astro and Cloudflare Pages — multilanguage-ready",
-  author: "Milzam",
-  email: "milzamsz@gmail.com",
-  authorImage: "/images/author.jpg",
+    'Marketing, blog, and docs starter built with Astro and Cloudflare Pages — multilanguage-ready',
+  author: 'Milzam',
+  email: 'milzamsz@gmail.com',
+  authorImage: '/images/author.jpg',
 
   /* Social links */
   socialLinks: [
     {
-      platform: "github",
-      url: "https://github.com/milzamsz/astro-cloudflare-starter",
-      label: "GitHub",
+      platform: 'github',
+      url: 'https://github.com/milzamsz/astro-cloudflare-starter',
+      label: 'GitHub',
     },
     {
-      platform: "linkedin",
-      url: "https://www.linkedin.com/in/milzamsz/",
-      label: "LinkedIn",
+      platform: 'linkedin',
+      url: 'https://www.linkedin.com/in/milzamsz/',
+      label: 'LinkedIn',
     },
-    { platform: "email", url: "mailto:milzamsz@gmail.com", label: "Email" },
+    { platform: 'email', url: 'mailto:milzamsz@gmail.com', label: 'Email' },
   ],
 
   /* Header settings */
@@ -118,12 +118,12 @@ export const siteConfig: SiteConfig = {
 
   /* Search engine verification */
   verification: {
-    google: "",
-    bing: "",
+    google: '',
+    bing: '',
   },
 
   /* Social image */
-  ogImage: "/images/og-default.jpg",
+  ogImage: '/images/og-default.jpg',
 
   /* Blog configuration */
   blog: {
@@ -141,8 +141,8 @@ export const siteConfig: SiteConfig = {
   articleFeatures: {
     toc: {
       enabled: true,
-      layout: "sidebar",
-      sidebarPosition: "right",
+      layout: 'sidebar',
+      sidebarPosition: 'right',
       minHeadings: 2,
       maxDepth: 3,
     },
@@ -155,19 +155,19 @@ export const siteConfig: SiteConfig = {
   /* Branding */
   branding: {
     colors: {
-      primary: "#171717",
-      secondary: "#737373",
-      accent: "#404040",
-      background: "#ffffff",
-      foreground: "#171717",
-      border: "#e5e5e5",
-      ring: "#171717",
+      primary: '#171717',
+      secondary: '#737373',
+      accent: '#404040',
+      background: '#ffffff',
+      foreground: '#171717',
+      border: '#e5e5e5',
+      ring: '#171717',
     },
     logo: {
-      light: "/logos/logo-light.svg",
-      dark: "/logos/logo-dark.svg",
+      light: '/logos/logo-light.svg',
+      dark: '/logos/logo-dark.svg',
     },
-    favicon: "/favicon.svg",
+    favicon: '/favicon.svg',
   },
 
   /* i18n configuration — edit src/config/i18n.config.ts */
