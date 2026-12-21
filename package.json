@@ -106,11 +106,5 @@
     "knip": "6.50.0",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint-plugin-jsx-a11y-x": "^0.2.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "qs": "~6.16.2",
-      "css-what": "^8.1.0"
-    }
   }
 }
