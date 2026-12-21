@@ -1,35 +1,11 @@
-/**
- * ESLint — only for `.astro` files.
- *
- * JS/TS linting is done by Oxlint (`.oxlintrc.json`), which is much faster.
- * ESLint stays for the Astro-specific rules (eslint-plugin-astro), and
- * eslint-plugin-oxlint turns off every rule Oxlint already checks so the two
- * never report the same problem twice.
- */
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import { configs as astroConfigs } from "eslint-plugin-astro";
-import oxlint from "eslint-plugin-oxlint";
-import globals from "globals";
-import prettier from "eslint-config-prettier";
+// ESLint here lints the .astro files and nothing else. Biome reads only the script (frontmatter)
+// of an .astro file; it does not check the template markup. eslint-plugin-astro does, including
+// the accessibility rules. Biome owns every .ts, .js and .css file, so no JS or TS rule set is
+// loaded here: the two tools never report the same problem twice.
+import astro from 'eslint-plugin-astro';
 
 export default [
-  { ignores: ["dist/", ".astro/", ".wrangler/", "node_modules/"] },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...astroConfigs.recommended,
-  {
-    files: ["**/*.astro"],
-    languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
-    },
-    rules: {
-      "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
-      "no-console": "warn",
-      "prefer-const": "error",
-    },
-  },
-  ...oxlint.buildFromOxlintConfigFile("./.oxlintrc.json"),
-  prettier,
+  { ignores: ['dist/', '.astro/', '.wrangler/', 'node_modules/', 'internal/'] },
+  ...astro.configs['flat/recommended'],
+  ...astro.configs['flat/jsx-a11y-recommended'],
 ];

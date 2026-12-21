@@ -1,27 +1,14 @@
-<!-- Thanks for contributing! Keep PRs focused and follow Conventional Commits. -->
+## What and why
 
-## Summary
+<!-- One or two sentences. Link the issue this closes, if there is one. -->
 
-<!-- What does this PR do and why? -->
+## How it was checked
 
-## Type of change
-
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor / chore
-- [ ] Documentation
-- [ ] Other
+<!-- The tests you ran for the code you changed. -->
 
 ## Checklist
 
-- [ ] `pnpm lint` passes
-- [ ] `pnpm build` succeeds
-- [ ] `pnpm test` passes
-- [ ] `pnpm test:e2e` passes (UI changes; includes the CSP checks)
-- [ ] Verified in every configured locale (`src/config/i18n.config.ts`) and in dark mode
-- [ ] No hardcoded colors — design tokens only
+- [ ] Tests added or updated for the change
+- [ ] `npm run lint` passes
+- [ ] The type check of the changed package passes
 - [ ] Docs updated if behavior changed
-
-## Screenshots / notes
-
-<!-- Optional: before/after screenshots, context for reviewers. -->

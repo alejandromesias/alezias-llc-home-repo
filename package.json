@@ -15,7 +15,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "pnpm run lint:js && pnpm run lint:css && pnpm run type-check && pnpm run check:kpis && pnpm run validate:i18n && pnpm run validate:registry && pnpm run validate:docs && pnpm run validate:secrets",
+    "lint": "biome lint",
     "lint:js": "oxlint && eslint \"src/**/*.astro\"",
     "lint:css": "stylelint src/styles/",
     "type-check": "pnpm run type-check:ts && pnpm run type-check:astro && pnpm run type-check:functions",
@@ -28,7 +28,7 @@
     "validate:docs": "node scripts/validate-docs.mjs",
     "validate:secrets": "node scripts/validate-secrets.cjs",
     "format": "prettier --write 'src/**/*.{astro,ts,tsx,css}'",
-    "format:check": "prettier --check 'src/**/*.{astro,ts,tsx,css}'",
+    "format:check": "biome format",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -37,7 +37,20 @@
     "cf:dev": "wrangler pages dev dist",
     "cf:deploy": "wrangler pages deploy dist",
     "cf:types": "wrangler types functions/worker-configuration.d.ts",
-    "postbuild": "node scripts/generate-media-manifest.cjs"
+    "postbuild": "node scripts/generate-media-manifest.cjs",
+    "check:astro": "astro check",
+    "lint:astro": "eslint --no-error-on-unmatched-pattern \"src/**/*.astro\"",
+    "check": "node scripts/check.ts",
+    "coverage": "vitest run --coverage",
+    "knip": "knip",
+    "depcruise": "depcruise src --config tooling/dependency-cruiser/dependency-cruiser.cjs",
+    "check:comments": "node scripts/check-comment-ids.ts",
+    "audit": "osv-scanner scan source -L pnpm-lock.yaml --config tooling/security/osv-scanner.toml",
+    "graph": "node scripts/graph.ts",
+    "worktree": "node scripts/worktree.ts",
+    "preinstall": "node scripts/worktree.ts guard",
+    "typecheck:scripts": "tsc -p tooling/tsconfig.scripts.json",
+    "typecheck": "astro sync && tsc --noEmit && tsc -p tooling/tsconfig.scripts.json"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -78,10 +91,26 @@
     "schema-dts": "^2.1.0",
     "stylelint": "^18.0.0",
     "stylelint-config-standard": "^41.0.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "typescript-native": "npm:typescript@^7.0.2",
     "vitest": "^5.1.0",
-    "wrangler": "^4.163.0"
+    "wrangler": "^4.163.0",
+    "@biomejs/biome": "2.6.9",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@swc/core": "1.16.22",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "18.9.0",
+    "happy-dom": "^21.0.4",
+    "knip": "6.50.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "qs": "~6.16.2",
+      "css-what": "^8.1.0"
+    }
   }
 }
