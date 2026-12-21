@@ -12,7 +12,7 @@
  * See the "Internationalization" guide in the docs for the full walkthrough.
  */
 
-export const locales = ['en'] as const;
+const locales = ['en'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -50,5 +50,3 @@ export const i18nConfig: I18nConfig = {
     prefixDefaultLocale: false,
   },
 };
-
-export default i18nConfig;

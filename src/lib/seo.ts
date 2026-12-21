@@ -92,19 +92,6 @@ export function ogMeta(meta: SeoMeta) {
 }
 
 /**
- * JSON-LD Organization schema (site-wide).
- */
-export function jsonLdOrganization() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description: siteConfig.description,
-  };
-}
-
-/**
  * JSON-LD Service schema (service detail pages).
  */
 export function jsonLdService(service: {
@@ -145,42 +132,4 @@ export function jsonLdFAQ(
       },
     })),
   };
-}
-
-/**
- * JSON-LD Breadcrumb schema.
- */
-export function jsonLdBreadcrumb(items: Array<{ name: string; url: string }>) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
-export function buildPageTitle(
-  title: string,
-  siteName: string = siteConfig.name,
-) {
-  const suffix = ` | ${siteName}`;
-  const limit = 60;
-  const trimmed = title.trim();
-  if (`${trimmed}${suffix}`.length <= limit) {
-    return `${trimmed}${suffix}`;
-  }
-
-  const maxTitleLength = Math.max(1, limit - suffix.length);
-  return `${trimmed.slice(0, maxTitleLength - 1).trimEnd()}…${suffix}`;
-}
-
-export function buildOpenGraphMeta(meta: SeoMeta) {
-  return ogMeta({
-    ...meta,
-    title: buildPageTitle(meta.title),
-  });
 }

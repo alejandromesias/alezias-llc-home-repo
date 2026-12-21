@@ -5,7 +5,7 @@ type TagList = string[] | null | undefined;
 /** A plain `{ tags }` object or a content-collection entry (`{ data: { tags } }`). */
 export type Taggable = { tags?: TagList } | { data: { tags?: TagList } };
 
-export function getTags(entry: Taggable): string[] {
+function getTags(entry: Taggable): string[] {
   const tags = 'data' in entry ? entry.data.tags : entry.tags;
   return tags ?? [];
 }

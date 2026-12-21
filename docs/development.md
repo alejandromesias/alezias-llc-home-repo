@@ -52,6 +52,10 @@ When you change code, run the tests for that code, not the whole suite.
 
 Add one line here for every environment or framework surprise that cost more than a few minutes, with the fix.
 
+- **Two `tsc` binaries.** `typescript` (6, pinned: the API the tooling uses) and `typescript-native` (7) both install `tsc`, and which one `node_modules/.bin/tsc` points to is not defined. The scripts call each one by path: `typecheck` runs 6, `type-check:ts` runs 7.
+- **Site search found docs only.** Starlight marks its pages with `data-pagefind-body`; Pagefind then indexes only marked pages. `BaseLayout`'s `<main>` carries the mark (`searchable={false}` opts a page out); `src/test/search.spec.ts` guards it.
+- **Content dates are UTC midnight.** Format them with `timeZone: 'UTC'` (`formatDate` in `src/lib/utils.ts`), or a build west of UTC shows the day before. Never set `TZ` to hide a date bug.
+
 ## Worktrees
 
 One task, one branch `task/<id>-<slug>`, one worktree next to the repo (`../alezias-home-wt/<id>`), sharing the main checkout's packages through links. The main checkout stays on `main`.

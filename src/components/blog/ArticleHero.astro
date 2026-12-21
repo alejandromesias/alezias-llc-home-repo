@@ -4,6 +4,7 @@ import TagList from "./TagList.astro";
 import BlogImageSVG from "./BlogImageSVG.astro";
 import { type Locale } from "../../lib/site-config";
 import { t } from "../../i18n/ui";
+import { calcReadingTime } from "../../lib/utils";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -12,10 +13,7 @@ export interface Props {
 
 const { post, locale = post.data.locale } = Astro.props as Props;
 const publishDate = new Date(post.data.publishDate);
-const readingTime = Math.max(
-  1,
-  Math.ceil((post.body ?? "").trim().split(/\s+/).filter(Boolean).length / 200),
-);
+const readingTime = calcReadingTime(post.body ?? "").minutes;
 const dateLabel = publishDate.toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",

@@ -165,5 +165,3 @@ export const siteConfig: SiteConfig = {
   /* i18n configuration — edit src/config/i18n.config.ts */
   i18n: i18nConfig,
 };
-
-export default siteConfig;

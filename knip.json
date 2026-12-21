@@ -1,14 +1,22 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["osv-scanner", "playwright"],
+  "ignoreBinaries": ["osv-scanner"],
   "entry": [
     "scripts/*.{ts,mjs}",
     "scripts/**/*.test.ts",
     "tooling/**/*.{ts,mjs,cjs}",
-    "vitest.*.ts"
+    "vitest.*.ts",
+    "src/components/**/index.ts"
   ],
-  "ignoreDependencies": ["@swc/core"],
+  "ignoreDependencies": [
+    "@swc/core",
+    "@iconify-json/lucide",
+    "@iconify-json/simple-icons",
+    "astro-eslint-parser",
+    "pagefind"
+  ],
   "stryker": {
     "config": ["tooling/stryker/stryker.*.{json,mjs}"]
-  }
+  },
+  "ignoreExportsUsedInFile": true
 }

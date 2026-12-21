@@ -1,10 +1,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
-import { siteConfig } from '../config/site.config';
 import { resolveRoute } from '../i18n/routes';
 import type { Locale } from './site-config';
 import { countTags, slugifyTag, sortTagsByCount } from './tags';
-import { calcReadingTime, slugify } from './utils';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
@@ -24,7 +22,7 @@ function sortPosts(posts: BlogPost[]) {
   );
 }
 
-export async function getAllPosts(locale?: Locale) {
+async function getAllPosts(locale?: Locale) {
   const posts = await getCollection('blog');
   return sortPosts(
     posts.filter(
@@ -35,13 +33,8 @@ export async function getAllPosts(locale?: Locale) {
   );
 }
 
-export async function getFeaturedPosts(limit = 3, locale?: Locale) {
-  const posts = await getAllPosts(locale);
-  return posts.filter((post) => post.data.featured).slice(0, limit);
-}
-
 /** Posts whose tags match `tag` (compared by slug, so "Cloud Flare" ≡ "cloud-flare"). */
-export async function getPostsByTag(tag: string, locale?: Locale) {
+async function getPostsByTag(tag: string, locale?: Locale) {
   const posts = await getAllPosts(locale);
   const target = slugifyTag(tag);
   return posts.filter((post) =>
@@ -51,64 +44,12 @@ export async function getPostsByTag(tag: string, locale?: Locale) {
   );
 }
 
-export async function getRelatedPosts(
-  currentId: string,
-  tags: string[],
-  limit = 3,
-  locale?: Locale,
-) {
-  const posts = await getAllPosts(locale);
-  const normalizedTags = new Set(tags.map((tag) => slugify(tag)));
-
-  return posts
-    .filter((post) => post.id !== currentId)
-    .map((post) => {
-      const postTags = new Set(
-        (post.data.tags ?? []).map((tag: string) => slugify(tag)),
-      );
-      const shared = [...normalizedTags].filter((tag) =>
-        postTags.has(tag),
-      ).length;
-      return { post, shared };
-    })
-    .filter(({ shared }) => shared > 0)
-    .toSorted(
-      (a, b) =>
-        b.shared - a.shared ||
-        new Date(b.post.data.publishDate).getTime() -
-          new Date(a.post.data.publishDate).getTime(),
-    )
-    .slice(0, limit)
-    .map(({ post }) => post);
-}
-
 /** Every tag used by a (non-draft) post, most-used first. Not capped: each one gets a route. */
-export async function getAllTags(locale?: Locale) {
+async function getAllTags(locale?: Locale) {
   const posts = await getAllPosts(locale);
   return sortTagsByCount(
     countTags(posts.map((post) => ({ tags: post.data.tags }))),
   );
-}
-
-export async function getTopTags(
-  limit = siteConfig.blog.tagCloudLimit,
-  locale?: Locale,
-) {
-  return (await getAllTags(locale)).slice(0, limit);
-}
-
-export async function getPostsByLocale(locale: Locale) {
-  return getAllPosts(locale);
-}
-
-export async function getPostBySlug(slug: string) {
-  const posts = await getAllPosts();
-  return posts.find((post) => post.id === slug);
-}
-
-export async function getPostByUid(uid: string) {
-  const posts = await getAllPosts();
-  return posts.find((post) => post.data.uid === uid || post.id === uid);
 }
 
 export function paginate<T>(posts: T[], page: number, perPage: number) {
@@ -130,7 +71,7 @@ export function paginate<T>(posts: T[], page: number, perPage: number) {
  * Split a listing into the featured post (shown on page 1 only) and the rest,
  * which is what the grid paginates over.
  */
-export function splitFeatured(posts: BlogPost[]) {
+function splitFeatured(posts: BlogPost[]) {
   const featured = posts.find((post) => post.data.featured) ?? posts[0];
   const rest = featured ? posts.filter((post) => post.id !== featured.id) : [];
   return { featured, rest };
@@ -175,5 +116,3 @@ export function blogListPath(
   const base = tag ? `/blog/tag/${slugifyTag(tag)}` : '/blog';
   return resolveRoute(locale, page > 1 ? `${base}/page/${page}` : base);
 }
-
-export { calcReadingTime };

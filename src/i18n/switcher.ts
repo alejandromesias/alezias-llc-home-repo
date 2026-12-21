@@ -40,11 +40,3 @@ export function getEquivalentPath(
   // (translation key in frontmatter handles pairing)
   return `${prefix}${contentPath}`;
 }
-
-/**
- * Check if a route has equivalent content in both locales.
- */
-export function hasEquivalent(path: string): boolean {
-  const contentPath = stripLocale(path);
-  return contentPath in EQUIVALENT_ROUTES;
-}

@@ -47,8 +47,3 @@ export const footerNav = {
     },
   ] as const,
 } as const;
-
-/** Helper function to get navigation items by section */
-export function getFooterNav(section: keyof typeof footerNav): NavItem[] {
-  return footerNav[section] as unknown as NavItem[];
-}

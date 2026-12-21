@@ -56,6 +56,10 @@ npx vitest run <file>         # one test file: what an agent runs
 - **Tests:** on a failure read the one assertion line (expected against received), not the stack trace.
 - **osv-scanner, a vulnerability:** upgrade the dependency, or add an `[[IgnoredVulns]]` entry with `id`, `ignoreUntil` (at most three months out) and a `reason`. When an entry expires, re-check it before renewing: never renew blindly.
 - **Knip:** a finding is either dead code (delete it) or a file used in a way Knip cannot see (declare it in `knip.json`). Check a flagged item before deleting it.
+  This project's `knip.json` (JSON holds no comments, so the reasons are here):
+  - `src/components/**/index.ts` are entries: the component barrels are a library the site grows into, so a component no page uses yet is not dead code.
+  - `ignoreDependencies`: `@iconify-json/lucide` and `@iconify-json/simple-icons` are icon sets astro-icon loads by name at build (`lucide:check`); `pagefind` builds the search index and its UI is loaded from `dist/pagefind`; `astro-eslint-parser` is the parser eslint-plugin-astro uses for `.astro` files; `@swc/core` is optional for dependency-cruiser.
+  - `ignoreExportsUsedInFile`: an Astro component exports its `Props` interface by convention and uses it in the same file.
 - **dependency-cruiser:** a violation names the rule and the `from → to` edge. Fix the import, not the config. A `no-circular` violation is a real cycle: move the shared piece to a third file. Orphan warnings print but never fail.
 - **Comment ids:** say the reason in words instead of the task or document name.
 - **Budget or timing tests:** re-run once on a busy machine. A real regression repeats.
