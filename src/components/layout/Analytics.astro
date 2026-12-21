@@ -80,7 +80,6 @@ const privacyHref = PUBLIC_PRIVACY_POLICY_URL || resolveRoute(locale, "/privacy"
 
       // gtag.js only accepts the real `arguments` object, not an array.
       function gtag() {
-        // eslint-disable-next-line prefer-rest-params
         window.dataLayer!.push(arguments);
       }
 
