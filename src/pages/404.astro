@@ -11,6 +11,7 @@ const locale = (Astro.currentLocale || "en") as "en";
   description={t(locale, "notFound.description")}
   locale={locale}
   path="/404"
+  searchable={false}
 >
   <meta slot="head" name="robots" content="noindex" />
   <section class="not-found container">

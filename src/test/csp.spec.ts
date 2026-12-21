@@ -17,7 +17,7 @@ const PAGES = [
   '/sections/',
   '/pages/',
   '/docs/',
-  '/docs/getting-started/quick-start/',
+  '/docs/getting-started/overview/',
   '/docs/guides/',
   '/404.html',
 ];
@@ -73,7 +73,7 @@ test.describe('content security policy', () => {
     await page.locator('button[data-open-modal]').first().click();
     const input = page.locator('site-search dialog input').first();
     await expect(input).toBeVisible();
-    await input.fill('deploy');
+    await input.fill('guide');
     await expect(
       page.locator('site-search .pagefind-ui__result').first(),
     ).toBeVisible();

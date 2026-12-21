@@ -22,6 +22,8 @@ export interface Props {
   showHeader?: boolean;
   showFooter?: boolean;
   showThemeToggle?: boolean;
+  /** Index this page's main content for site search (Pagefind). Off for pages such as the 404. */
+  searchable?: boolean;
 }
 
 // For i18n routing, prefer path from Astro.currentRoute
@@ -38,6 +40,7 @@ const {
   showHeader = true,
   showFooter = true,
   showThemeToggle = true,
+  searchable = true,
 } = restProps;
 
 function defaultOgImage(routePath: string) {
@@ -117,7 +120,9 @@ Astro.csp?.insertScriptHash(themeBootstrap.hash);
 
     <SearchModal locale={locale} />
 
-    <main id="main-content" class="flex-1">
+    <!-- Starlight marks the docs pages with data-pagefind-body, and Pagefind then indexes only marked pages:
+         every other page must carry the mark too, or site search finds docs alone. -->
+    <main id="main-content" class="flex-1" data-pagefind-body={searchable ? "" : undefined}>
       <slot />
     </main>
 

@@ -59,64 +59,27 @@ export const docsConfig = {
     {
       id: 'guide',
       label: { en: 'Guide' },
-      groups: ['getting-started', 'guides', 'deployment'],
+      groups: ['getting-started', 'guides'],
     },
   ] as DocsTab[],
+  // Placeholder docs: two groups with one stub each, until the real docs are written.
   groups: [
     {
       id: 'getting-started',
       title: { en: 'Get started' },
-      description: {
-        en: 'What this starter provides and how to run your first build.',
-      },
+      description: { en: 'Placeholder: what Alezias is and where to begin.' },
       icon: 'rocket',
       popular: [
         { label: { en: 'Overview' }, href: '/docs/getting-started/overview/' },
-        {
-          label: { en: 'Quick start' },
-          href: '/docs/getting-started/quick-start/',
-        },
-        {
-          label: { en: 'Project structure' },
-          href: '/docs/getting-started/project-structure/',
-        },
       ],
     },
     {
       id: 'guides',
       title: { en: 'Guides' },
-      description: {
-        en: 'Manage content, add languages and make the site yours.',
-      },
+      description: { en: 'Placeholder: step-by-step guides.' },
       icon: 'book-open',
       popular: [
-        {
-          label: { en: 'Content management' },
-          href: '/docs/guides/content-management/',
-        },
-        {
-          label: { en: 'Internationalization' },
-          href: '/docs/guides/internationalization/',
-        },
-        { label: { en: 'Customization' }, href: '/docs/guides/customization/' },
-      ],
-    },
-    {
-      id: 'deployment',
-      title: { en: 'Deployment' },
-      description: {
-        en: 'Ship to Cloudflare Pages and configure environment variables.',
-      },
-      icon: 'cloud',
-      popular: [
-        {
-          label: { en: 'Cloudflare Pages' },
-          href: '/docs/deployment/cloudflare-pages/',
-        },
-        {
-          label: { en: 'Environment variables' },
-          href: '/docs/deployment/environment-variables/',
-        },
+        { label: { en: 'First guide' }, href: '/docs/guides/first-guide/' },
       ],
     },
   ] satisfies DocsGroup[],
@@ -127,7 +90,7 @@ export const docsConfig = {
     en: {
       docs: 'Docs',
       homeTitle: 'Documentation',
-      homeTagline: 'Guides for building, customizing and shipping your site.',
+      homeTagline: 'Placeholder: guides and reference for Alezias.',
       search: 'Search the docs',
       helpful: 'Was this helpful?',
       yes: 'Yes',
