@@ -79,9 +79,7 @@ export function ogMeta(meta: SeoMeta) {
   };
 
   if (imageUrl) {
-    // For CloudFlare Pages, og:image is the transformed URL from the R2 bucket.
-    // og:image:secure_url = same as og:url (canonical) when accessible over HTTPS.
-    // og:image:width/height come from the preset.
+    // The site is served over HTTPS, so the secure URL is the image URL. The size is the OG image size (1200x630).
     base['og:image'] = imageUrl;
     base['og:image:secure_url'] = imageUrl;
     base['og:image:width'] = '1200'; // Default to hero preset size

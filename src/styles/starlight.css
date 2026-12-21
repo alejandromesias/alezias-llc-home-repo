@@ -39,7 +39,7 @@
   --sl-color-text-accent: #171717;
 }
 
-/* ── Type scale (GitHub Docs scale: 32/24/20/16, weight 600, 1.5 line) ── */
+/* ── Type scale (GitHub Docs scale: 32/24/20/16 px, weight 600, line height 150%) ── */
 :root {
   --sl-text-h1: 2rem;
   --sl-text-h2: 1.5rem;
