@@ -151,6 +151,7 @@
 /* ── Small polish ────────────────────────────────────────────────────── */
 
 /* Accent-tinted links and inline code in body content. */
+/* biome-ignore lint/style/noDescendingSpecificity: false positive, the pagination links rules above target other elements (the pager sits outside the markdown body and the sidebar). */
 .sl-markdown-content a:not(:where(.not-content *)) {
   color: var(--sl-color-text-accent);
   text-underline-offset: 0.2em;
@@ -218,6 +219,7 @@ header.header {
 }
 
 /* Sidebar: regular weight everywhere, current page = soft fill + green bar. */
+/* biome-ignore lint/style/noDescendingSpecificity: false positive, the pagination links rules above target other elements (the pager sits outside the markdown body and the sidebar). */
 .sidebar-content a,
 .sidebar-content summary,
 .sidebar-content .large {

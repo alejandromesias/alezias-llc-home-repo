@@ -71,9 +71,8 @@ function walk(dir, out = []) {
 
 function getStyleBlocks(content) {
   const blocks = [];
-  const re = /<style[^>]*>([\s\S]*?)<\/style>/gi;
-  let m;
-  while ((m = re.exec(content))) blocks.push(m[1]);
+  for (const m of content.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi))
+    blocks.push(m[1]);
   return blocks;
 }
 
@@ -115,9 +114,7 @@ function checkFile(full) {
   // 3. Non-token hex colors inside <style> blocks (WARN) — prefer var(--token).
   if (!allowed && ext === '.astro') {
     for (const block of getStyleBlocks(content)) {
-      const hexRe = /#[0-9a-fA-F]{3,8}\b/g;
-      let m;
-      while ((m = hexRe.exec(block))) {
+      for (const m of block.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
         // ignore hex used only as a var() fallback: var(--x, #fff)
         const before = block.slice(Math.max(0, m.index - 40), m.index);
         if (/var\([^)]*,\s*$/.test(before)) continue;
@@ -133,10 +130,8 @@ function checkFile(full) {
   // 4. Inline style= attributes (WARN). Setting only CSS custom properties is
   // allowed (`style={{ "--x": value }}`) — the actual styling stays in <style>.
   if (!allowed && (ext === '.astro' || ext === '.tsx')) {
-    const re = /\sstyle=("|'|\{)/g;
     const customPropsOnly = /^\{\s*(?:\w+\s*\?\s*)?\{\s*["']--[\w-]+["']\s*:/;
-    let m;
-    while ((m = re.exec(content))) {
+    for (const m of content.matchAll(/\sstyle=("|'|\{)/g)) {
       const rest = content.slice(m.index + m[0].length - 1, m.index + 200);
       if (customPropsOnly.test(rest)) continue;
       warnings.push({
@@ -149,9 +144,7 @@ function checkFile(full) {
 
   // 5. Images without alt (WARN).
   if (ext === '.astro') {
-    const re = /<(?:img|Image|Picture)\b[^>]*>/g;
-    let m;
-    while ((m = re.exec(content))) {
+    for (const m of content.matchAll(/<(?:img|Image|Picture)\b[^>]*>/g)) {
       if (!/\balt\s*=/.test(m[0])) {
         warnings.push({
           rel: relPath,

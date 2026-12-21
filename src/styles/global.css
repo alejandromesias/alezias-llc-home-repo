@@ -240,11 +240,6 @@ pre {
   border: 1px solid var(--border);
 }
 
-pre code {
-  font-family: var(--font-mono);
-  font-size: inherit;
-}
-
 code {
   font-family: var(--font-mono);
   font-size: var(--text-code-sm);
@@ -252,6 +247,11 @@ code {
   padding: 0.15em 0.35em;
   border-radius: var(--radius-sm);
   font-weight: var(--font-weight-normal);
+}
+
+pre code {
+  font-family: var(--font-mono);
+  font-size: inherit;
 }
 
 /* Inline code in prose (inside paragraphs) */

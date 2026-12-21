@@ -40,7 +40,9 @@ export function capitalize(str: string) {
 export function groupBy<T>(arr: T[], key: keyof T) {
   return arr.reduce<Record<string, T[]>>((acc, item) => {
     const groupKey = String(item[key]);
-    (acc[groupKey] ||= []).push(item);
+    const group = acc[groupKey] ?? [];
+    group.push(item);
+    acc[groupKey] = group;
     return acc;
   }, {});
 }

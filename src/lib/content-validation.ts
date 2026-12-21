@@ -92,7 +92,7 @@ export function parseFrontmatter(source: string): Record<string, string> {
   const data: Record<string, string> = {};
   for (const line of match[1].split(/\r?\n/)) {
     const pair = line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
-    if (pair && pair[2]) data[pair[1]] = pair[2].replace(/^["']|["']$/g, '');
+    if (pair?.[2]) data[pair[1]] = pair[2].replace(/^["']|["']$/g, '');
   }
   return data;
 }

@@ -1,14 +1,14 @@
 {
-	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "alezias-home",
-	"compatibility_date": "2026-11-01",
-	"compatibility_flags": ["nodejs_compat"],
-	"pages_build_output_dir": "./dist",
-	// With a Wrangler config, Pages manages the project's environment variables
-	// from this file (the dashboard only allows secrets). The build image reads
-	// PNPM_VERSION to pick pnpm, so keep it in sync with "packageManager".
-	// Pages uses the production branch's copy, so a change applies once merged.
-	"vars": {
-		"PNPM_VERSION": "12.21.0"
-	}
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "alezias-home",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+  // With a Wrangler config, Pages manages the project's environment variables
+  // from this file (the dashboard only allows secrets). The build image reads
+  // PNPM_VERSION to pick pnpm, so keep it in sync with "packageManager".
+  // Pages uses the production branch's copy, so a change applies once merged.
+  "vars": {
+    "PNPM_VERSION": "12.21.0"
+  }
 }
