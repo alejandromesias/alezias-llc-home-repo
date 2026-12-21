@@ -13,14 +13,18 @@ const corePages: LlmLink[] = [
   {
     label: 'Home',
     path: '/',
-    description: 'Production-ready marketing homepage.',
+    description: 'What Alezias does.',
   },
   {
     label: 'About',
     path: '/about',
-    description: 'Project background and overview.',
+    description: 'About Alezias LLC.',
   },
-  { label: 'Services', path: '/services', description: 'Service offerings.' },
+  {
+    label: 'Services',
+    path: '/services',
+    description: 'The Alezias products and lines.',
+  },
   {
     label: 'Pricing',
     path: '/pricing',
@@ -31,25 +35,7 @@ const corePages: LlmLink[] = [
   {
     label: 'Documentation',
     path: '/docs',
-    description: 'Setup and usage guides.',
-  },
-];
-
-const stack: LlmLink[] = [
-  {
-    label: 'Astro',
-    path: 'https://astro.build',
-    description: 'Static site generator for fast content sites.',
-  },
-  {
-    label: 'Starlight',
-    path: 'https://starlight.astro.build',
-    description: 'Documentation framework for Astro.',
-  },
-  {
-    label: 'Cloudflare Pages',
-    path: 'https://pages.cloudflare.com',
-    description: 'Edge deployment with optional R2 storage.',
+    description: 'Guides and reference.',
   },
 ];
 
@@ -64,15 +50,11 @@ export const GET: APIRoute = () => {
 
   const body = `# ${siteConfig.name}
 
-> ${siteConfig.description}. Ships with light/dark theming, a multilanguage-ready i18n engine (English by default), blog, documentation, and SEO defaults.
+> ${siteConfig.description}
 
 ## Core Pages
 
 ${section(corePages)}
-
-## Stack
-
-${section(stack)}
 `;
 
   return new Response(body, {

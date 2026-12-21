@@ -1,9 +1,6 @@
 {
-  "name": "Admin",
-  "bio": "Site administrator and content editor for the Astro Cloudflare starter.",
+  "name": "Alezias",
+  "bio": "Placeholder: the Alezias team.",
   "avatar": "/images/author.jpg",
-  "social": {
-    "github": "milzamsz",
-    "linkedin": "milzamsz"
-  }
+  "social": {}
 }

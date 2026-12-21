@@ -1,8 +1,8 @@
 {
-  "name": "astro-cloudflare",
-  "version": "1.0.0",
+  "name": "alezias-home",
+  "version": "0.1.0",
   "private": true,
-  "description": "Multilingual marketing + blog + docs starter with Astro and Cloudflare Pages",
+  "description": "Alezias. Where online brands are built, housed and scaled.",
   "license": "MIT",
   "packageManager": "pnpm@12.21.0",
   "type": "module",

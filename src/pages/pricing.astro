@@ -33,45 +33,29 @@ interface Plan {
   popular?: boolean;
 }
 
+// Placeholder plans: Alezias has not set its plans or prices yet. Replace before launch.
 const plans: Plan[] = [
   {
-    name: "Starter",
-    price: "$0",
-    period: "/ forever",
-    description: "Everything you need to launch a personal site.",
-    features: [
-      "Static site generation",
-      "Blog & docs collections",
-      "SEO, sitemap & RSS",
-      "Community support",
-    ],
-    cta: { label: "Get started", href: "/contact" },
+    name: "Plan one",
+    price: "TBD",
+    description: "Placeholder: who this plan is for.",
+    features: ["Placeholder feature", "Placeholder feature"],
+    cta: { label: "Contact us", href: "/contact" },
   },
   {
-    name: "Professional",
-    price: "$29",
-    period: "/ month",
-    description: "For teams that need performance and reliability.",
-    features: [
-      "Everything in Starter",
-      "Cloudflare edge deployment",
-      "R2 media integration",
-      "Priority email support",
-    ],
-    cta: { label: "Start free trial", href: "/contact" },
+    name: "Plan two",
+    price: "TBD",
+    description: "Placeholder: who this plan is for.",
+    features: ["Placeholder feature", "Placeholder feature"],
+    cta: { label: "Contact us", href: "/contact" },
     popular: true,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    description: "Dedicated infrastructure, SLAs, and onboarding.",
-    features: [
-      "Everything in Professional",
-      "Dedicated infrastructure",
-      "99.9% uptime SLA",
-      "Solutions engineering",
-    ],
-    cta: { label: "Contact sales", href: "/contact" },
+    name: "Plan three",
+    price: "TBD",
+    description: "Placeholder: who this plan is for.",
+    features: ["Placeholder feature", "Placeholder feature"],
+    cta: { label: "Contact us", href: "/contact" },
   },
 ];
 ---
@@ -136,7 +120,7 @@ const plans: Plan[] = [
 
   <CTA
     title="Questions about pricing?"
-    content="Talk to our team and we'll help you choose the right plan."
+    content="Placeholder: an invitation to ask about plans."
     ctaText="Contact us"
     ctaHref="/contact"
     locale={locale}

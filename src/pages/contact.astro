@@ -24,8 +24,9 @@ const settings = allSettings[0]?.data as
     }
   | undefined;
 
-const lat = settings?.mapLatitude || "-6.2088";
-const lng = settings?.mapLongitude || "106.8456";
+// No default location: the map shows only once real coordinates are set in settings.yml.
+const lat = settings?.mapLatitude || "";
+const lng = settings?.mapLongitude || "";
 const hasMap = Boolean(lat && lng);
 const contactEmail = settings?.orgEmail || siteConfig.email;
 

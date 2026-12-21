@@ -2,11 +2,11 @@
 locale: en
 slug: pricing
 title: Pricing
-description: Choose the plan that fits your marketing website needs.
+description: "Placeholder: Alezias plans and prices. Replace before launch."
 sections:
   - type: hero
-    title: Simple, transparent pricing
-    content: Start free and scale as you grow. No hidden fees, cancel anytime.
+    title: Pricing
+    content: "Placeholder: plans and prices are not set yet."
 isLegal: false
 order: 3
 translationKey: pricing

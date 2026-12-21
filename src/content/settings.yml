@@ -1,15 +1,16 @@
 # Site Settings
 # Edit this file in Git.
-name: "Astro Cloudflare"
-description: "Marketing, blog, and docs starter — multilanguage-ready."
-url: "https://astro-cloudflare-starter.pages.dev"
+name: "Alezias"
+description: "Alezias. Where online brands are built, housed and scaled."
+url: "https://alezias.com"
 defaultLocale: en
 analyticsProvider: none
 gtmId: ""
 umamiUrl: ""
 umamiId: ""
-mapLatitude: "-7.4941954"
-mapLongitude: "110.8065028"
-orgName: ""
+# The contact page map stays off until real coordinates are set.
+mapLatitude: ""
+mapLongitude: ""
+orgName: "Alezias LLC"
 orgEmail: ""
 socialLinks: []

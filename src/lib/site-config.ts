@@ -1,10 +1,12 @@
 import { i18nConfig, type Locale } from '../config/i18n.config';
+import { siteConfig } from '../config/site.config';
 
 // Locales are defined once in src/config/i18n.config.ts.
 export type { Locale };
 
 export const SITE_CONFIG = {
-  url: 'https://astro-cloudflare-starter.pages.dev',
+  // Name, URL and description come from src/config/site.config.ts, the one source of truth.
+  url: siteConfig.url,
   /** Default locale for fallback. */
   defaultLocale: i18nConfig.defaultLocale,
   /** Supported locales. */
@@ -16,7 +18,7 @@ export const SITE_CONFIG = {
     i18nConfig.locales.map((locale) => [locale, locale]),
   ) as Record<Locale, string>,
   /** Site name for metadata and JSON-LD. */
-  name: 'Astro Cloudflare',
+  name: siteConfig.name,
   /** Short description for metadata. */
-  description: 'Marketing, blog, and docs starter — multilanguage-ready.',
+  description: siteConfig.description,
 } as const;

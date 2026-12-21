@@ -42,12 +42,8 @@ export const footerNav = {
   /** Social media and contact links */
   social: [
     {
-      href: 'https://github.com/milzamsz/astro-cloudflare-starter',
+      href: 'https://github.com/alejandromesias/alezias-llc-home-repo',
       labelKey: 'footer.github',
-    },
-    {
-      href: 'https://www.linkedin.com/in/milzamsz/',
-      labelKey: 'footer.linkedin',
     },
   ] as const,
 } as const;

@@ -2,38 +2,31 @@
 translationKey: about
 locale: en
 slug: about
-title: About Us
-description: Meet the team and vision behind the modern marketing website boilerplate.
+title: About Alezias
+description: "Placeholder: who Alezias is and what it does. Replace before launch."
 sections:
   - type: hero
-    title: A foundation built for modern marketing sites
-    content: This starter gives you a fast, accessible, and SEO-ready base — English-first and wired for more languages from day one.
+    title: Where online brands are built, housed and scaled
+    content: "Placeholder copy: a short paragraph about Alezias LLC goes here."
   - type: features
-    title: What we care about
+    title: What we do
     items:
-      - title: Developer Experience
-        description: Modern tooling, end-to-end type safety, and a layout you can actually navigate.
+      - title: Build
+        description: "Placeholder: how Alezias builds online brands."
         icon: code
-      - title: Performance First
-        description: Static-first and edge-ready, with strong Core Web Vitals out of the box.
+      - title: House
+        description: "Placeholder: how Alezias hosts and runs them."
         icon: rocket
-      - title: Multilanguage Ready
-        description: An i18n engine and localized content, structured for global reach.
+      - title: Scale
+        description: "Placeholder: how Alezias helps them grow."
         icon: globe
-      - title: Git-Based Content
-        description: Markdown collections that are versioned, reviewable, and easy to own.
-        icon: git-branch
   - type: cta
-    title: Ready to build?
-    content: Explore the services or browse the docs to get started.
-    ctaText: View services
-    ctaHref: /services
+    title: Want to know more?
+    content: "Placeholder: a one-line invitation to get in touch."
+    ctaText: Contact us
+    ctaHref: /contact
 isLegal: false
 order: 1
 ---
 
-Marketing sites shouldn't be complicated. With Astro and Cloudflare, you get a foundation that is:
-
-- **Fast** — static generation paired with edge delivery
-- **Scalable** — an architecture ready for growing teams
-- **Modern** — TypeScript, i18n, and design tokens built in
+_Placeholder text: replace this page with the real story of Alezias LLC before launch._

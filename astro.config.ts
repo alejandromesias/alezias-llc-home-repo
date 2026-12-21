@@ -38,13 +38,13 @@ export default defineConfig({
       },
       editLink: {
         baseUrl:
-          'https://github.com/milzamsz/astro-cloudflare-starter/edit/main',
+          'https://github.com/alejandromesias/alezias-llc-home-repo/edit/main',
       },
       social: [
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/milzamsz/astro-cloudflare-starter',
+          href: 'https://github.com/alejandromesias/alezias-llc-home-repo',
         },
       ],
       // One section per docs group (src/config/docs.config.ts); the Sidebar override

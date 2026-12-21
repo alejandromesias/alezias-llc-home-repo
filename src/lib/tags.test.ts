@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  countTags,
-  filterByTag,
-  slugifyTag,
-  sortTagsByCount,
-} from './tags';
+import { countTags, filterByTag, slugifyTag, sortTagsByCount } from './tags';
 
 const entries = [
   { tags: ['astro', 'cloudflare'] },

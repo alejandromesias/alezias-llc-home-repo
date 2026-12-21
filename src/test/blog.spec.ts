@@ -33,9 +33,9 @@ test.describe('blog listing + detail', () => {
 test.describe('blog tag + pagination routes', () => {
   test('tag page only lists posts carrying that tag', async ({ page }) => {
     test.setTimeout(60_000);
-    // seo-multilingual is the only post tagged "seo"; welcome and
-    // getting-started are not, so they must be absent.
-    const response = await page.goto('/blog/tag/seo', {
+    // Every card on a tag page carries the tag. The placeholder content has one post (welcome, tagged "news");
+    // add a negative case (a post without the tag must be absent) once there is a second post.
+    const response = await page.goto('/blog/tag/news', {
       waitUntil: 'domcontentloaded',
     });
     expect(response?.status()).toBe(200);
@@ -47,28 +47,22 @@ test.describe('blog tag + pagination routes', () => {
 
     for (let i = 0; i < count; i++) {
       const tagLinks = cards.nth(i).locator('.blog-tags a');
-      await expect(tagLinks.filter({ hasText: /^seo$/i })).toHaveCount(1);
+      await expect(tagLinks.filter({ hasText: /^news$/i })).toHaveCount(1);
     }
 
     await expect(
-      page.locator('.blog-card__title a[href="/blog/seo-multilingual"]'),
-    ).toHaveCount(1);
-    await expect(
       page.locator('.blog-card__title a[href="/blog/welcome"]'),
-    ).toHaveCount(0);
-    await expect(
-      page.locator('.blog-card__title a[href="/blog/getting-started"]'),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
 
     await expect(page.locator('.blog-list__count')).toContainText(
       `${count} article`,
     );
     await expect(
       page.locator('.blog-list__tags a[aria-current="page"]'),
-    ).toHaveText(/seo/i);
+    ).toHaveText(/news/i);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      /\/blog\/tag\/seo$/,
+      /\/blog\/tag\/news$/,
     );
   });
 

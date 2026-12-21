@@ -1,23 +1,15 @@
 ---
-title: "Welcome to the Blog"
-description: "First post about the Astro + Cloudflare starter."
+title: "Welcome to Alezias"
+description: "Placeholder: the first post on the Alezias blog."
 locale: "en"
-publishDate: 2026-06-24
+publishDate: 2026-12-21
 draft: false
 tags:
-  - astro
-  - cloudflare
-author: "Admin"
+  - news
+author: "Alezias"
 translationKey: "welcome-post"
 ---
 
-# Welcome to the Blog
+_Placeholder text: replace this post with the first real announcement before launch._
 
-This is the first blog post using **Astro + Cloudflare**.
-
-Key features:
-
-- English-first, multilanguage-ready
-- Git-based content management
-- Pagefind search
-- Cloudflare Pages deployment
+Alezias is where online brands are built, housed and scaled.
