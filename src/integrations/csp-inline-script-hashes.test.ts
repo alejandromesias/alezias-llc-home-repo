@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { addInlineScriptHashes } from '../../integrations/csp-inline-script-hashes';
+import { addInlineScriptHashes } from './csp-inline-script-hashes';
 
 const hash = (code: string) =>
   `'sha256-${createHash('sha256').update(code).digest('base64')}'`;

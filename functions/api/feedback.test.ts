@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { onRequestPost } from '../../../functions/api/feedback';
+import { onRequestPost } from './feedback';
 
 const env = { RESEND_API_KEY: 'test-key', FEEDBACK_TO: 'docs@example.com' };
 

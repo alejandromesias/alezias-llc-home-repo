@@ -4,7 +4,7 @@ import {
   filterByTag,
   slugifyTag,
   sortTagsByCount,
-} from '../../lib/tags';
+} from './tags';
 
 const entries = [
   { tags: ['astro', 'cloudflare'] },

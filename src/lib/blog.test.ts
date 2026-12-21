@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paginate } from '../../lib/blog';
+import { paginate } from './blog';
 
 describe('paginate', () => {
   const items = [1, 2, 3, 4, 5, 6, 7];

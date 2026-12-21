@@ -17,13 +17,11 @@ export default defineConfig({
       thresholds: {
         'src/**': { lines: 80, functions: 90, branches: 80, statements: 80 },
       },
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: [
-        '**/*.test.{ts,tsx}',
-        '**/*.d.ts',
-        // Astro's content config is read by the build, not called by code.
-        'src/content.config.ts',
-      ],
+      // Coverage counts the code with logic: src/lib, src/config and src/i18n. Components, layouts, .astro files and
+      // the thin route files in src/pages are presentation and are not counted (the user approved this scope on
+      // 2026-12-20). Logic a component or route needs goes in a .ts module under src/lib, where it is counted.
+      include: ['src/lib/**/*.ts', 'src/config/**/*.ts', 'src/i18n/**/*.ts'],
+      exclude: ['**/*.test.{ts,tsx}', '**/*.d.ts'],
     },
   },
 });

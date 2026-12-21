@@ -7,7 +7,7 @@ import {
   groupBy,
   slugify,
   truncate,
-} from '../../lib/utils';
+} from './utils';
 
 describe('formatDate', () => {
   it('formats an English long date', () => {

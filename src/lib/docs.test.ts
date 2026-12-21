@@ -5,7 +5,7 @@ import {
   groupIdOfPath,
   stripLocale,
   tabOfPath,
-} from '../../lib/docs';
+} from './docs';
 
 describe('docs helpers', () => {
   it('detects the locale from the path (default locale has no prefix)', () => {

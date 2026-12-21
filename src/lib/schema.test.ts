@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { siteConfig } from '../../config/site.config';
+import { siteConfig } from '../config/site.config';
 import {
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
@@ -8,7 +8,7 @@ import {
   buildPersonSchema,
   buildServiceSchema,
   buildWebSiteSchema,
-} from '../../lib/schema';
+} from './schema';
 
 describe('buildWebSiteSchema', () => {
   it('builds a WebSite schema with required fields', () => {

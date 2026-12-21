@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { consentAction, parseConsent } from '../../lib/consent';
+import { consentAction, parseConsent } from './consent';
 
 describe('parseConsent', () => {
   it('accepts only known values', () => {

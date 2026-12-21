@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { t, translations } from '../../i18n/ui';
+import { t, translations } from './ui';
 
 describe('t()', () => {
   it('returns the English string for a known key', () => {

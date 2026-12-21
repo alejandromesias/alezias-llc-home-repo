@@ -6,9 +6,9 @@ import {
   loadCollection,
   parseFrontmatter,
   validateCollection,
-} from '../../lib/content-validation';
+} from './content-validation';
 
-const CONTENT_DIR = fileURLToPath(new URL('../../content/', import.meta.url));
+const CONTENT_DIR = fileURLToPath(new URL('../content/', import.meta.url));
 const COLLECTIONS = ['blog', 'services', 'pages', 'faqs', 'stack'];
 
 describe('parseFrontmatter', () => {
