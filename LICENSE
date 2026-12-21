@@ -1,22 +1,19 @@
-MIT License
+Copyright (c) 2026 Alezias LLC. All rights reserved.
 
-Copyright (c) 2026 Milzam Shidqi Z
-Copyright (c) 2026 Alezias LLC
+This repository holds two kinds of material, under different terms.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Alezias LLC's own work: the site's content and copy, names, logos and
+   branding, and the changes and additions Alezias LLC made to the starter
+   below. No permission is granted to use, copy, modify, merge, publish,
+   distribute, sublicense or sell this material without the prior written
+   permission of Alezias LLC. Making this repository visible to the public
+   does not grant any such permission.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Third-party material: the code this site started from, the
+   astro-cloudflare-starter (https://github.com/milzamsz/astro-cloudflare-starter),
+   Copyright (c) 2026 Milzam Shidqi Z, is licensed under the MIT License. Its
+   full text is in LICENSE-MIT-STARTER. Nothing in this file removes or limits
+   the rights that license grants for that material.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Packages installed from npm are not part of this repository and keep their own
+licenses.

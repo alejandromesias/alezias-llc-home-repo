@@ -45,8 +45,8 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 
 ## Credits
 
-Built from the [astro-cloudflare-starter](https://github.com/milzamsz/astro-cloudflare-starter) by Milzam Shidqi Z (MIT). Its design system, components, i18n engine and docs setup are the starter's work.
+Built from the [astro-cloudflare-starter](https://github.com/milzamsz/astro-cloudflare-starter) by Milzam Shidqi Z (MIT, see [LICENSE-MIT-STARTER](LICENSE-MIT-STARTER)). Its design system, components, i18n engine and docs setup are the starter's work.
 
 ## License
 
-[MIT](LICENSE). © 2026 Alezias LLC.
+© 2026 Alezias LLC. All rights reserved: see [LICENSE](LICENSE). The starter this site is built from stays under the MIT License: see [LICENSE-MIT-STARTER](LICENSE-MIT-STARTER).
