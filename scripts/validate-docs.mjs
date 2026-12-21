@@ -7,12 +7,16 @@
  * (Imports the TypeScript config directly; needs Node >= 22.18 type stripping.)
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative as relativeNative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const { docsConfig, docTypes } = await import('../src/config/docs.config.ts');
 const { i18nConfig } = await import('../src/config/i18n.config.ts');
+
+// Forward slashes on every OS, so the URL and folder logic below holds on Windows too.
+const relative = (from, to) => relativeNative(from, to).split(sep).join('/');
+const posix = (p) => p.split(sep).join('/');
 
 const groups = docsConfig.groups.map((g) => g.id);
 const errors = [];
@@ -20,7 +24,7 @@ const errors = [];
 const walk = (dir) =>
   existsSync(dir)
     ? readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-        e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+        e.isDirectory() ? walk(join(dir, e.name)) : [posix(join(dir, e.name))],
       )
     : [];
 

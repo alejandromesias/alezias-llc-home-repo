@@ -17,7 +17,7 @@
     "astro": "astro",
     "lint": "biome lint",
     "type-check:ts": "node node_modules/typescript-native/bin/tsc --noEmit -p tsconfig.json",
-    "type-check:functions": "pnpm run cf:types >/dev/null && node node_modules/typescript/bin/tsc --noEmit -p functions/tsconfig.json",
+    "type-check:functions": "pnpm run cf:types && node node_modules/typescript/bin/tsc --noEmit -p functions/tsconfig.json",
     "check:kpis": "node scripts/check-kpis.mjs",
     "validate:i18n": "node scripts/validate-i18n.js",
     "validate:registry": "node scripts/validate-registry.mjs",
