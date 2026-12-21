@@ -36,6 +36,8 @@ const dateLabel = publishDate.toLocaleDateString("en-US", {
   year: "numeric",
   month: "short",
   day: "numeric",
+  // Content dates are UTC midnight; formatting in local time would print the day before west of UTC.
+  timeZone: "UTC",
 });
 ---
 

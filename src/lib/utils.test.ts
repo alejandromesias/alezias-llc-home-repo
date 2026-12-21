@@ -17,11 +17,27 @@ describe('formatDate', () => {
   it('formats an Indonesian long date', () => {
     expect(formatDate(new Date('2025-01-15'), 'id-ID')).toBe('15 Januari 2025');
   });
+
+  // Formats in UTC whatever the machine's time zone: the first and last minute of a UTC day give the same date.
+  it('keeps the UTC calendar day at both ends of the day', () => {
+    expect(formatDate(new Date('2025-01-15T00:00:00Z'), 'en')).toBe(
+      'January 15, 2025',
+    );
+    expect(formatDate(new Date('2025-01-15T23:59:00Z'), 'en')).toBe(
+      'January 15, 2025',
+    );
+  });
 });
 
 describe('formatDateShort', () => {
   it('formats a short English date', () => {
     expect(formatDateShort(new Date('2025-01-15'), 'en')).toBe('Jan 15, 2025');
+  });
+
+  it('pads the day and keeps the UTC calendar day', () => {
+    expect(formatDateShort(new Date('2025-01-05T23:59:00Z'), 'en')).toBe(
+      'Jan 05, 2025',
+    );
   });
 });
 
