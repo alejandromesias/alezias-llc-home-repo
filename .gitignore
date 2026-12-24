@@ -16,8 +16,8 @@ reports/
 .env.*
 !.env.example
 
-# the private internal record (a separate repo cloned here; a worktree gets a link to it). No trailing slash: it
-# matches the link too.
+# the private internal record (a separate repo cloned here, in the main checkout only). No trailing slash: it matches a
+# link too.
 /internal
 # local agent settings
 /.claude/settings.local.json

@@ -99,7 +99,9 @@ jobs:
 
   e2e:
     name: e2e and browser
-    # Pinned: `playwright install --with-deps` could not find its font packages on ubuntu 26.04 (2026-12).
+    # Pinned: this image already has the system libraries Chromium needs, so the install below skips `--with-deps` (an apt
+    # run of about 15 s). On ubuntu 26.04 `--with-deps` could not find its font packages (2026-12). Changing the image?
+    # Check that Chromium still starts.
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -114,7 +116,7 @@ jobs:
       - name: Install Chromium, when the project uses Playwright
         run: |
           if node -e "require.resolve('playwright')" 2>/dev/null; then
-            pnpm exec playwright install --with-deps chromium
+            pnpm exec playwright install chromium
             echo "CHROME_PATH=$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
           fi
       # The output of every suite goes to e2e-output/ (the failure diagnostics). shell: bash sets pipefail.
@@ -133,7 +135,8 @@ jobs:
           if-no-files-found: warn
 
   mutation-diff:
-    # Stryker on the source files this branch changed (against origin/main). Fails when the changed set scores under 75,
+    # Stryker on the source files this branch changed (against the pull request's own base
+    # branch, or main for a run by hand). Fails when the changed set scores under 75,
     # or a file under 80 unless tooling/mutation-waivers.json lowers its floor. Advisory, not a required check: read it
     # before hand-over. Not on a push to main: the pull request already scored the same files; start it by hand (this
     # workflow, or mutation-branch.yml) when you want a run on main. The `no-mutation` label skips it (docs/development/ci-pipeline.md says when that is allowed).
@@ -165,7 +168,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Stryker on the changed files
         if: steps.level.outputs.level != 'off'
-        run: node scripts/stryker-changed.ts --run
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/stryker-changed.ts --run --base "origin/${BASE_REF:-main}"
       - name: Upload the Stryker reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

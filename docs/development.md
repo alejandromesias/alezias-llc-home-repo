@@ -42,6 +42,7 @@ When you change code, run the tests for that code, not the whole suite.
 - **Windows 11 is the dev machine; CI is Linux.** Linux runs on every change; Windows and macOS get a weekly unit run.
 - **Astro detects AI agents** and backgrounds `astro` commands. From an agent, unset the markers: `env -u AI_AGENT -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_CHILD_SESSION -u CLAUDE_AGENT_SDK_VERSION <cmd>`. A person in a terminal does not need it.
 - **The build folder must be inside the workspace.** Prerendering resolves packages from `node_modules`; a build in the OS temp folder fails.
+- **A host may restore a build cache.** Cloudflare keeps Astro's content cache between builds, so an entry can come back without a field you just added to its schema, and the build fails or renders wrong there only. Read a new field with a fallback (`entry.data.tags ?? []`), or clear the build cache once after the change.
 - **Memory can be tight.** Avoid parallel installs and builds. Measure private memory, not working set, because Windows trims the latter.
 - **npm 11 blocks install scripts** unless approved (`npm install-scripts approve <pkg>`).
 - **`localhost` may resolve to IPv6** for servers started without `HOST=127.0.0.1`. Use matching hosts when polling.
@@ -59,17 +60,17 @@ Add one line here for every environment or framework surprise that cost more tha
 
 ## Worktrees
 
-One task, one branch `task/<id>-<slug>`, one worktree next to the repo (`../alezias-home-wt/<id>`), sharing the main checkout's packages through links. The main checkout stays on `main`.
+One task, one branch `task/<id>-<slug>`, one worktree next to the repo (`../alezias-home-wt/<id>`), with its own packages. The main checkout stays on `main`.
 
 ```sh
-pnpm run worktree -- new 1.2a my-change                # branch from main, worktree, shared node_modules
-pnpm run worktree -- new 1.2a my-change --own-install  # for a task that changes package.json or the lockfile
-pnpm run worktree -- link <dir> [--replace]            # refresh the links in <dir> (the folder is required); --replace first removes <dir>'s node_modules, if it has the marker
-pnpm run worktree -- remove <dir> [--force]            # unlink, check that no link is left, delete the folder, prune git's record; keeps the branch
+pnpm run worktree -- new 1.2a my-change      # branch from main, worktree, clean install
+pnpm run worktree -- install <dir>           # install the packages of an existing worktree (the folder is required)
+pnpm run worktree -- remove <dir> [--force]  # unlink, delete the folder, prune git's record; keeps the branch
 ```
 
-- **Do not install inside a shared worktree.** On npm 11 the `preinstall` guard runs too late to stop it. An installed `node_modules` has no marker, so `link` and `link --replace` refuse it. `remove` deletes it only once no link is left in the folder.
-- **A dependency change gets `--own-install`.** `link` refuses when a worktree's dependencies differ from main's.
-- **Remove a worktree with `remove`,** never with `git worktree remove`, with or without `--force`: git deletes through a junction it meets, which can delete the main checkout's packages. `remove` refuses the main checkout and any folder that git does not list as a worktree of this checkout. It unlinks the packages, refuses if a link is still in the folder, deletes the folder with `fs.rmSync`, and then runs `git worktree prune`. `--force` skips only the uncommitted-changes check.
-- A `node_modules` without the marker is never unlinked by the script. A worktree made with `--own-install` has such a `node_modules`: `remove` deletes it with the rest of the folder once its scan finds no link, and refuses, listing the links, if it finds any. If `remove` stops on a locked file, close what holds it and run `remove --force` again: the partly deleted folder counts as uncommitted changes, and links are still refused.
-- A checkout with a git-ignored `internal/` folder (a private internal repo) gets a link to it in each worktree.
+- **Every worktree has its own install** (`pnpm install --frozen-lockfile --prefer-offline`): one to three minutes and a few hundred MB, mostly from the local cache. Nothing in it links to another checkout, so no install or deletion there can reach the main checkout's packages. Remove a worktree when its branch is merged, to get the space back.
+- **A dependency change needs nothing special:** change `package.json` in the worktree and run `pnpm install` there.
+- **A worktree from before this rule** has links into the main checkout. `install <dir>` removes the links, without following them, and then installs.
+- **Remove a worktree with `remove`,** never with `git worktree remove`, with or without `--force`: on Windows git can stop partway on a full install, and it deletes through a link it meets. `remove` refuses the main checkout, a folder git does not list as a worktree of this repo, and a locked worktree (`git worktree unlock` first). Without `--force` it also refuses uncommitted changes, a merge or rebase in progress, and a submodule.
+- If `remove` stops on a locked file, close what holds it and run `remove --force` again: the partly deleted folder counts as uncommitted changes. Links are still removed first.
+- `internal/` is a separate repo in the main checkout only. A worktree has no such folder: read it by its absolute path.

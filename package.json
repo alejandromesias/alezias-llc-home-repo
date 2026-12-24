@@ -40,7 +40,6 @@
     "audit": "osv-scanner scan source -L pnpm-lock.yaml --config tooling/security/osv-scanner.toml",
     "graph": "node scripts/graph.ts",
     "worktree": "node scripts/worktree.ts",
-    "preinstall": "node scripts/worktree.ts guard",
     "typecheck:scripts": "node node_modules/typescript/bin/tsc -p tooling/tsconfig.scripts.json",
     "typecheck": "astro sync && node node_modules/typescript/bin/tsc --noEmit && node node_modules/typescript/bin/tsc -p tooling/tsconfig.scripts.json",
     "format": "biome format --write"
