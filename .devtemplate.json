@@ -1,6 +1,6 @@
 {
   "template": "<DevTemplate>/",
-  "commit": "15770d1abc5eb6625ad55ce9d5515a6df6d39da7",
+  "commit": "e7b03e19615515db6def4024b302328f503dd2f8",
   "options": {
     "name": "alezias-home",
     "title": "Alezias",
@@ -120,12 +120,12 @@
     "docs/development.md": {
       "source": "docs/development.md",
       "owner": "seed",
-      "sha256": "45be3d2d10103171323560011678dc1404a017ed5d3b479486acdd2c966f11a5"
+      "sha256": "da7ca20b3ad89cb746ca10026e7cbedf25efee7ca08f954155b41b13ae0966ec"
     },
     "docs/development/ci-pipeline.md": {
       "source": "docs/development/ci-pipeline.md",
       "owner": "seed",
-      "sha256": "2006d5db3aaf939c98113ec9ea0088863fdb9a0c406c7716df6e18ed7dd09eac"
+      "sha256": "92c898af64be92ba3760ceb3ecee28f8628075c2475683c8e3cc84bb31d3984b"
     },
     "docs/development/implementation.md": {
       "source": "docs/development/implementation.md",
@@ -165,7 +165,7 @@
     "internal/README.md": {
       "source": "internal/README.md",
       "owner": "seed",
-      "sha256": "c68aafeea1bd086ab1c811ee29dcd60be09040ee565219cbc19b58e0c082715f"
+      "sha256": "0fe626c832a8cbcd5e410afd3215accf8dccfafc51aeb70be3ddbc67c9e812ac"
     },
     "internal/Roles/Architect.md": {
       "source": "internal/Roles/Architect.md",
@@ -175,7 +175,7 @@
     "internal/Roles/Builder.md": {
       "source": "internal/Roles/Builder.md",
       "owner": "template",
-      "sha256": "4e8f0dddaad10807e68396ed797f9b898f64dec227cf3d46ac460905e8585f1c"
+      "sha256": "c2df4ddafaa8d784776b9b39b1393e0d3c9d365b9a851781a539f2680a09675c"
     },
     "internal/Roles/Foundation.md": {
       "source": "internal/Roles/Foundation.md",
@@ -185,7 +185,7 @@
     "internal/Roles/Lead.md": {
       "source": "internal/Roles/Lead.md",
       "owner": "template",
-      "sha256": "f1bed535117fda404a4a77446995237b54c3f8723e766d5cb4de60b9cbaa04d1"
+      "sha256": "d57e3bb325cc19b1c32ffc5a9043e7e88c256e64dd625c6d7d8dcee1f3cee974"
     },
     "internal/Roles/Reviewer.md": {
       "source": "internal/Roles/Reviewer.md",
@@ -255,12 +255,12 @@
     "scripts/lib/link-modules.test.ts": {
       "source": "scripts/lib/link-modules.test.ts",
       "owner": "template",
-      "sha256": "09517a804e13ce0906ab76cb017f4c2ab8ba33eb27b8281190f54024e9da72c6"
+      "sha256": "c4e32d88570973e5c533703ffca6308793dbfd5aace529c67c5c231c93e4cd57"
     },
     "scripts/lib/link-modules.ts": {
       "source": "scripts/lib/link-modules.ts",
       "owner": "template",
-      "sha256": "2e5954a5002cc20c56f4f0187e98bd52bdedb1a2d8093b4109179c56b18b75ac"
+      "sha256": "22df8dab4f6633de218b5fee709afdaba3a0429272b4cc0508ae83bb69ec7b81"
     },
     "scripts/lib/project-config.test.ts": {
       "source": "scripts/lib/project-config.test.ts",
@@ -335,7 +335,7 @@
     "scripts/stryker-run.mjs": {
       "source": "scripts/stryker-run.mjs",
       "owner": "template",
-      "sha256": "ed3be702f65dbf08ae39be3309e6c4051fc06af698ed44e06005f54dbe1b4fc3"
+      "sha256": "1f1479cfd9c774b251c00f5a5a0e0004b764af29e6788740dc3694afdb2a7e08"
     },
     "scripts/stryker-summary.ts": {
       "source": "scripts/stryker-summary.ts",
@@ -355,12 +355,12 @@
     "scripts/worktree.test.ts": {
       "source": "scripts/worktree.test.ts",
       "owner": "template",
-      "sha256": "843c2b1fea382f556f272ec14c91df9bb7fdaa9370a2c8c82150350b4c928e6d"
+      "sha256": "eb1bb35d08597cc55a6419e55a1c4e144586c0077c8fcd74c962a7cdc67f3f89"
     },
     "scripts/worktree.ts": {
       "source": "scripts/worktree.ts",
       "owner": "template",
-      "sha256": "337fb00f8b9cce2c28dc93b0444b44ebd0edd75cb14fb37a95f5ec77fee677b7"
+      "sha256": "c61e9fec3193414b5962cc6359c20374366170345359c140e4f1a1ea63d3f3ba"
     },
     "tooling/dependency-cruiser/dependency-cruiser-graph.cjs": {
       "source": "tooling/dependency-cruiser/dependency-cruiser-graph.cjs",
@@ -370,7 +370,7 @@
     "tooling/dependency-cruiser/dependency-cruiser.cjs": {
       "source": "tooling/dependency-cruiser/dependency-cruiser.cjs",
       "owner": "seed",
-      "sha256": "db88b68d261c9826a3aed3c3304b7f1c5dd2544898786a7b54fb076e3475fec7"
+      "sha256": "74de642d95a7040f376c1b139aa109c4e569c4ce76d50dcd67734baa9aa67175"
     },
     "tooling/mutation-waivers.json": {
       "source": "tooling/mutation-waivers.json",
@@ -390,12 +390,12 @@
     "tooling/security/osv-scanner.toml": {
       "source": "tooling/security/osv-scanner.toml",
       "owner": "seed",
-      "sha256": "8c7b2a0f55f73981b10f1519a4612623ec9c415a4ce9123ab50e149a25b59a0b"
+      "sha256": "ef194d5d4c4ecbb7321c29eb47ac3b20377821f58a06322d86ce9d4c19b2bce6"
     },
     "tooling/stryker/stryker.config.json": {
       "source": "tooling/stryker/stryker.config.json",
       "owner": "seed",
-      "sha256": "0ff922a66e8bd09ca7db6dc4ebc7ee96f4b8bc8d8bde863af6dc50217b9bdfd1"
+      "sha256": "57812e136c108b9e81bd7e6eb634b0d0ff9b6c605b22a3fe1d7caf0eb239e7d7"
     },
     "tooling/stryker/stryker.group.config.mjs": {
       "source": "tooling/stryker/stryker.group.config.mjs",
@@ -435,7 +435,7 @@
     ".github/workflows/ci.yml": {
       "source": ".github/workflows/ci.yml",
       "owner": "template",
-      "sha256": "88b3d739a38366a7c3b786e782d7be083d74bafcd04c53fb9944cb2811e50935"
+      "sha256": "280f834993f5d233e401992a6150706a7288f86886ca7084600236e6fb6f88c8"
     },
     "AGENTS.md": {
       "source": "AGENTS.md",
@@ -455,7 +455,7 @@
     ".gitignore": {
       "source": "gitignore.template",
       "owner": "seed",
-      "sha256": "ef86878caf5291629c51a13ffdaa23fa0cad396b062a840828bb6f6d1132146f"
+      "sha256": "c78e4245917364c67591216f63fbacaaf65313e133c8a313ef2f6849ea63b6f2"
     },
     "vitest.config.ts": {
       "source": "vitest.config.ts",
