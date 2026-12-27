@@ -1,52 +1,49 @@
 /**
  * Color tokens — Semantic design tokens for light and dark modes
- * Monochrome OKLCH palette (neutral, AstroDeck-style):
- *   near-black foreground on white in light mode, inverted in dark mode.
- * Chroma is 0 for surfaces/primary so the UI stays calm and never goes
- * "off-system"; functional status colors keep just enough chroma to read.
+ * The palette is the one of the Alezias design system (brand.css): navy on white, mist for quiet surfaces, and
+ * emerald as the one accent, which in dark mode carries the main buttons.
  * These map to Tailwind via @theme block in global.css.
  */
 
 :root {
   /* === Core surfaces === */
-  --background: oklch(1 0 0deg);
-  --foreground: oklch(0.145 0 0deg);
-  --card: oklch(1 0 0deg);
-  --card-foreground: oklch(0.145 0 0deg);
-  --popover: oklch(1 0 0deg);
-  --popover-foreground: oklch(0.145 0 0deg);
+  --background: var(--white);
+  --foreground: var(--navy);
+  --card: var(--white);
+  --card-foreground: var(--navy);
+  --popover: var(--white);
+  --popover-foreground: var(--navy);
 
-  /* === Primary — neutral (near-black) === */
-  --primary: oklch(0.205 0 0deg);
-  --primary-foreground: oklch(0.985 0 0deg);
-  --primary-hover: oklch(0.27 0 0deg);
-  --primary-active: oklch(0.32 0 0deg);
-  --primary-muted: oklch(0.97 0 0deg);
+  /* === Primary — navy === */
+  --primary: var(--navy);
+  --primary-foreground: var(--white);
+  --primary-hover: var(--dark-navy);
+  --primary-active: var(--dark-navy);
+  --primary-muted: var(--mist);
 
   /* === Secondary === */
-  --secondary: oklch(0.97 0 0deg);
-  --secondary-foreground: oklch(0.205 0 0deg);
-  --secondary-hover: oklch(0.94 0 0deg);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--navy);
+  --secondary-hover: var(--mint);
 
   /* === Accent === */
-  --accent: oklch(0.97 0 0deg);
-  --accent-foreground: oklch(0.205 0 0deg);
-  --accent-hover: oklch(0.94 0 0deg);
+  --accent: var(--mint);
+  --accent-foreground: var(--navy);
+  --accent-hover: var(--mint);
 
   /* === Muted === */
-  --muted: oklch(0.97 0 0deg);
+  --muted: var(--mist);
 
-  /* 0.50 keeps secondary text >= WCAG AA (>=4.5:1) on both white and muted bg */
-  --muted-foreground: oklch(0.5 0 0deg);
+  --muted-foreground: var(--slate);
 
   /* === Border & Ring === */
-  --border: oklch(0.922 0 0deg);
-  --ring: oklch(0.45 0 0deg);
-  --ring-offset: oklch(1 0 0deg);
+  --border: #d3dae1;
+  --ring: var(--navy);
+  --ring-offset: var(--white);
 
   /* === Semantic (functional status — kept chromatic) === */
-  --destructive: oklch(0.577 0.245 27.325deg);
-  --destructive-foreground: oklch(0.985 0 0deg);
+  --destructive: #b3261e;
+  --destructive-foreground: var(--white);
   --success: oklch(0.62 0.16 150deg);
   --success-foreground: oklch(0.985 0 0deg);
   --warning: oklch(0.75 0.16 75deg);
@@ -55,47 +52,46 @@
   --info-foreground: oklch(0.985 0 0deg);
 
   /* === Surface invert (for dark sections on light bg) === */
-  --surface-invert: oklch(0.205 0 0deg);
-  --surface-invert-foreground: oklch(0.985 0 0deg);
-  --surface-invert-border: oklch(0.32 0 0deg);
+  --surface-invert: var(--navy);
+  --surface-invert-foreground: var(--white);
+  --surface-invert-border: #47648a;
 }
 
 .dark {
   /* === Core surfaces === */
-  --background: oklch(0.145 0 0deg);
-  --foreground: oklch(0.985 0 0deg);
-  --card: oklch(0.205 0 0deg);
-  --card-foreground: oklch(0.985 0 0deg);
-  --popover: oklch(0.205 0 0deg);
-  --popover-foreground: oklch(0.985 0 0deg);
+  --background: var(--dark-navy);
+  --foreground: var(--white);
+  --card: #1a3558;
+  --card-foreground: var(--white);
+  --popover: #1a3558;
+  --popover-foreground: var(--white);
 
-  /* === Primary — neutral (near-white) === */
-  --primary: oklch(0.985 0 0deg);
-  --primary-foreground: oklch(0.205 0 0deg);
-  --primary-hover: oklch(0.9 0 0deg);
-  --primary-active: oklch(0.82 0 0deg);
-  --primary-muted: oklch(0.269 0 0deg);
+  /* === Primary — emerald === */
+  --primary: var(--emerald);
+  --primary-foreground: var(--dark-navy);
+  --primary-hover: var(--mint);
+  --primary-active: var(--mint);
+  --primary-muted: #24426a;
 
   /* === Secondary === */
-  --secondary: oklch(0.269 0 0deg);
-  --secondary-foreground: oklch(0.985 0 0deg);
-  --secondary-hover: oklch(0.32 0 0deg);
+  --secondary: #24426a;
+  --secondary-foreground: var(--white);
+  --secondary-hover: #365680;
 
   /* === Accent === */
-  --accent: oklch(0.269 0 0deg);
-  --accent-foreground: oklch(0.985 0 0deg);
-  --accent-hover: oklch(0.32 0 0deg);
+  --accent: #24426a;
+  --accent-foreground: var(--white);
+  --accent-hover: #365680;
 
   /* === Muted === */
-  --muted: oklch(0.269 0 0deg);
+  --muted: #24426a;
 
-  /* 0.74 keeps secondary text >= WCAG AA (>=4.5:1) on dark muted bg */
-  --muted-foreground: oklch(0.74 0 0deg);
+  --muted-foreground: #c9d6e4;
 
   /* === Border & Ring === */
-  --border: oklch(0.32 0 0deg);
-  --ring: oklch(0.6 0 0deg);
-  --ring-offset: oklch(0.145 0 0deg);
+  --border: #365680;
+  --ring: var(--emerald);
+  --ring-offset: var(--dark-navy);
 
   /* === Semantic (functional status — kept chromatic) === */
   --destructive: oklch(0.704 0.191 22.216deg);
@@ -108,19 +104,19 @@
   --info-foreground: oklch(0.145 0 0deg);
 
   /* === Surface invert (for light sections on dark bg) === */
-  --surface-invert: oklch(0.985 0 0deg);
-  --surface-invert-foreground: oklch(0.205 0 0deg);
-  --surface-invert-border: oklch(0.85 0 0deg);
+  --surface-invert: var(--white);
+  --surface-invert-foreground: var(--navy);
+  --surface-invert-border: #d3dae1;
 }
 
-/* === Radius === */
+/* === Radius: corners are square; only a pill or a circle stays round === */
 :root {
-  --radius-xs: 0.125rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-xs: var(--corner);
+  --radius-sm: var(--corner);
+  --radius-md: var(--corner);
+  --radius-lg: var(--corner);
+  --radius-xl: var(--corner);
+  --radius-2xl: var(--corner);
   --radius-full: 9999px;
 }
 

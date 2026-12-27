@@ -1,0 +1,49 @@
+---
+import anangkecms from "../../assets/house/card-anangkecms.svg";
+import letter from "../../assets/house/post-letter-a.svg";
+import message from "../../assets/house/post-store-to-message.svg";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// Drafts have no page yet, so their titles are not links.
+const posts = [
+  { id: "message", theme: "zirqi", brand: "Zirqi", minutes: 3, cover: message },
+  { id: "letter", theme: "alezias", brand: "Alezias", minutes: 4, cover: letter },
+  {
+    id: "commit",
+    theme: "anangkecms",
+    brand: "AnangkeCMS",
+    minutes: 5,
+    cover: anangkecms,
+  },
+];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "home.posts.title")}</h2>
+    <div class="alz-grid alz-rise">
+      {
+        posts.map(({ id, theme, brand, minutes, cover }) => (
+          <article class="alz-postcard">
+            <div class="alz-postcard__picture">
+              <img src={cover.src} width="288" height="200" alt="" />
+            </div>
+            <p class="alz-postmeta">
+              <strong data-theme={theme}>{brand}</strong>
+              <span>{t(locale, "home.posts.draft")}</span>
+              <span>{minutes} min</span>
+            </p>
+            <h3 class="alz-item-title">{t(locale, `home.posts.${id}.title`)}</h3>
+            <p>{t(locale, `home.posts.${id}.text`)}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

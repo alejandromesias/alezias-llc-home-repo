@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('home page', () => {
+  test('each language links to the other and marks its own', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.getByRole('link', { name: 'Español' }).click();
+    await expect(page).toHaveURL(/\/es\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Donde las marcas en línea nacen, viven y crecen',
+    );
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('the brand rooms leave their names showing', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    const rooms = page.locator('.alz-stack__room');
+    await expect(rooms).toHaveCount(3);
+    await rooms.last().evaluate((room) => {
+      window.scrollBy(0, room.getBoundingClientRect().top - 190);
+    });
+    const tops = await rooms.evaluateAll((all) =>
+      all.map((room) => Math.round(room.getBoundingClientRect().top)),
+    );
+    expect(tops).toEqual([70, 130, 190]);
+  });
+
+  for (const path of ['/', '/es/']) {
+    for (const width of [320, 390, 820]) {
+      test(`nothing is wider than a ${width}px screen on ${path}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(path);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBe(width);
+      });
+    }
+  }
+
+  test('the phone menu closes over the section it opens', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.locator('[data-phone-menu] summary').click();
+    const menu = page.getByRole('navigation', { name: 'Phone menu' });
+    await expect(menu).toBeVisible();
+    await menu.getByRole('link', { name: 'About' }).click();
+    await expect(menu).toBeHidden();
+    await expect(
+      page.getByRole('heading', { name: /We run our own stores/ }),
+    ).toBeInViewport();
+  });
+});

@@ -7,9 +7,12 @@ Always use a semantic token.
 
 ## System
 
-- **Model:** OKLCH (`oklch(L C H)`), perceptually uniform.
-- **Palette:** monochrome/neutral. Chroma is `0` for all surfaces and `primary`
-  so the UI stays calm and AI edits cannot drift off-system.
+- **Palette:** the Alezias design system, in `src/styles/tokens/brand.css`: navy on
+  white, mist for quiet surfaces, emerald as the one accent. `colors.css` maps it to
+  the semantic tokens below.
+- **Brand pages:** the pages built from `src/components/house/` use the roles of
+  `brand.css` (`--ink`, `--text`, `--band`, `--accent`, …). `data-theme` sets them for
+  one brand: `alezias`, `whiskerfolk`, `zirqi`, `anangkecms`. These pages are light only.
 - **Dark mode:** class strategy (`.dark` on `<html>`). Every semantic token has a
   light and dark value; components reference the token, never a mode-specific color.
 
@@ -20,7 +23,7 @@ Always use a semantic token.
 | `--background` / `--foreground` | page surface / primary text |
 | `--card` / `--card-foreground` | raised surfaces, panels |
 | `--popover` / `--popover-foreground` | overlays, menus |
-| `--primary` / `--primary-foreground` | primary actions, emphasis (near-black ↔ near-white) |
+| `--primary` / `--primary-foreground` | primary actions, emphasis (navy ↔ emerald) |
 | `--secondary` / `--secondary-foreground` | secondary surfaces/buttons |
 | `--accent` / `--accent-foreground` | subtle highlights |
 | `--muted` / `--muted-foreground` | muted surfaces / secondary text |

@@ -275,6 +275,48 @@
       "path": "src/components/services/ServiceCard.astro",
       "props": ["service", "locale", "headingLevel"],
       "i18nAware": true
+    },
+    {
+      "name": "TopBar",
+      "tier": "component",
+      "path": "src/components/house/TopBar.astro",
+      "props": ["locale", "path"],
+      "i18nAware": true
+    },
+    {
+      "name": "LegalFooter",
+      "tier": "component",
+      "path": "src/components/house/LegalFooter.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "StatusLabel",
+      "tier": "component",
+      "path": "src/components/house/StatusLabel.astro",
+      "props": ["locale", "status"],
+      "i18nAware": true
+    },
+    {
+      "name": "Wordmark",
+      "tier": "component",
+      "path": "src/components/house/Wordmark.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "Arrow",
+      "tier": "component",
+      "path": "src/components/house/Arrow.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "BigA",
+      "tier": "component",
+      "path": "src/components/house/BigA.astro",
+      "props": [],
+      "i18nAware": false
     }
   ],
   "sections": [
@@ -401,13 +443,60 @@
       "path": "src/components/sections/LogoCloud.astro",
       "props": ["title", "logos"],
       "i18nAware": true
+    },
+    {
+      "name": "HomeHero",
+      "tier": "section",
+      "path": "src/components/house/HomeHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Services",
+      "tier": "section",
+      "path": "src/components/house/Services.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "BrandStack",
+      "tier": "section",
+      "path": "src/components/house/BrandStack.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "AboutBand",
+      "tier": "section",
+      "path": "src/components/house/AboutBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Workshop",
+      "tier": "section",
+      "path": "src/components/house/Workshop.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ContactBand",
+      "tier": "section",
+      "path": "src/components/house/ContactBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
     }
   ],
   "pages": [
     {
       "name": "Home",
       "path": "src/pages/index.astro",
-      "locales": ["en"]
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Home (other languages)",
+      "path": "src/pages/[locale]/index.astro",
+      "locales": ["es"]
     },
     {
       "name": "About",

@@ -1,0 +1,32 @@
+---
+/** The home page. Every language renders this one component, with its own strings. */
+import { t } from "../../i18n/ui";
+import HouseLayout from "../../layouts/HouseLayout.astro";
+import type { Locale } from "../../lib/site-config";
+import AboutBand from "./AboutBand.astro";
+import BrandStack from "./BrandStack.astro";
+import ContactBand from "./ContactBand.astro";
+import HomeHero from "./HomeHero.astro";
+import Services from "./Services.astro";
+import Workshop from "./Workshop.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HouseLayout
+  title={t(locale, "home.meta.title")}
+  description={t(locale, "home.meta.description")}
+  locale={locale}
+  path="/"
+>
+  <HomeHero locale={locale} />
+  <Services locale={locale} />
+  <BrandStack locale={locale} />
+  <AboutBand locale={locale} />
+  <Workshop locale={locale} />
+  <ContactBand locale={locale} />
+</HouseLayout>

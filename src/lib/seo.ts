@@ -1,5 +1,5 @@
 import { siteConfig } from '../config/site.config';
-import { localePrefix, stripLocale } from '../i18n/routes';
+import { localePrefix, localesFor, stripLocale } from '../i18n/routes';
 import type { Locale } from './site-config';
 
 export interface SeoMeta {
@@ -21,7 +21,7 @@ export function canonicalUrl(locale: Locale, path: string): string {
 }
 
 /**
- * Generate hreflang link elements for the current page across all locales.
+ * Generate hreflang link elements for the current page, one per language it exists in.
  * Handles Astro i18n prefix routing.
  */
 export function hreflangLinks(path: string): Array<{
@@ -32,9 +32,9 @@ export function hreflangLinks(path: string): Array<{
   // Strip locale prefix to get the content path
   const contentPath = stripLocale(path);
 
-  return siteConfig.i18n.locales.map((loc) => ({
+  return localesFor(contentPath).map((loc) => ({
     rel: 'alternate',
-    href: canonicalUrl(loc as Locale, contentPath),
+    href: canonicalUrl(loc, contentPath),
     hreflang: loc,
   }));
 }

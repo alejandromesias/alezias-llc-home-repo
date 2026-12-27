@@ -7,7 +7,7 @@ Tokens in `src/styles/tokens/typography.css`, mapped to Tailwind in `global.css`
 | Token | Family | Use |
 | --- | --- | --- |
 | `--font-sans` | Manrope Variable | body text |
-| `--font-heading` | Outfit Variable | headings |
+| `--font-heading` | same as `--font-sans` | headings |
 | `--font-mono` | JetBrains Mono Variable | code |
 
 Fonts are **self-hosted** via Fontsource (no CDN). Metric-adjusted fallback

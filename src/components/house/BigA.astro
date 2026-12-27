@@ -1,0 +1,52 @@
+---
+/** The big A of the home page: the frame settles first, then the triangles inside it, once. */
+interface Piece {
+  order: number;
+  color: string;
+  points: string;
+}
+
+const frame: Piece[] = [
+  { order: 0, color: "white", points: "324,197.3 108,592 540,592" },
+  { order: 0, color: "navy", points: "324,0 648,592 540,592 324,197.3 108,592 0,592" },
+];
+const triangles: Piece[] = [
+  { order: 1, color: "teal", points: "270,296 378,296 324,197.3" },
+  { order: 2, color: "teal", points: "216,394.6 324,394.6 270,296" },
+  { order: 3, color: "sky", points: "270,296 378,296 324,394.6" },
+  { order: 4, color: "teal", points: "324,394.6 432,394.6 378,296" },
+  { order: 5, color: "forest", points: "162,493.3 270,493.3 216,394.6" },
+  { order: 6, color: "sage", points: "216,394.6 324,394.6 270,493.3" },
+  { order: 7, color: "orange", points: "324,394.6 432,394.6 378,493.3" },
+  { order: 8, color: "sand", points: "378,493.3 486,493.3 432,394.6" },
+  { order: 9, color: "lime", points: "108,592 216,592 162,493.3" },
+  { order: 10, color: "forest", points: "162,493.3 270,493.3 216,592" },
+  { order: 11, color: "brown", points: "378,493.3 486,493.3 432,592" },
+  { order: 12, color: "orange", points: "432,592 540,592 486,493.3" },
+  { order: 13, color: "emerald", points: "324,394.6 432,592 216,592" },
+];
+---
+
+<svg class="alz-raise" viewBox="0 0 648 593" aria-hidden="true">
+  {
+    frame.map(({ order, color, points }) => (
+      <polygon
+        points={points}
+        fill={`var(--${color})`}
+        style={{ "--i": order }}
+      />
+    ))
+  }
+  {
+    triangles.map(({ order, color, points }) => (
+      <polygon
+        points={points}
+        fill={`var(--${color})`}
+        stroke="var(--white)"
+        stroke-width="5"
+        stroke-linejoin="round"
+        style={{ "--i": order }}
+      />
+    ))
+  }
+</svg>

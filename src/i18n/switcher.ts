@@ -33,7 +33,7 @@ export function getEquivalentPath(
 
   // If the route is known to have an equivalent, map it
   if (EQUIVALENT_ROUTES[contentPath]) {
-    return `${prefix}${contentPath === '/' ? '' : contentPath}`;
+    return `${prefix}${contentPath}`;
   }
 
   // For blog posts and docs, try the content path directly

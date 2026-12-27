@@ -2,20 +2,26 @@ import { describe, expect, it } from 'vitest';
 import {
   detectLocale,
   localePrefix,
+  localesFor,
   resolveRoute,
   stripLocale,
 } from './routes';
 
-// English is the default locale and has no URL prefix (the only locale for now).
+// English is the default locale and has no URL prefix ; Spanish lives under /es.
 describe('localePrefix', () => {
   it('gives the default locale no prefix', () => {
     expect(localePrefix('en')).toBe('');
+  });
+
+  it('prefixes the other locales with their code', () => {
+    expect(localePrefix('es')).toBe('/es');
   });
 });
 
 describe('resolveRoute', () => {
   it('keeps a path that starts with a slash', () => {
     expect(resolveRoute('en', '/services')).toBe('/services');
+    expect(resolveRoute('es', '/#brands')).toBe('/es/#brands');
   });
 
   it('adds the leading slash when it is missing', () => {
@@ -26,6 +32,8 @@ describe('resolveRoute', () => {
 describe('stripLocale', () => {
   it('returns the root for the bare root', () => {
     expect(stripLocale('/')).toBe('/');
+    expect(stripLocale('/es')).toBe('/');
+    expect(stripLocale('/es/')).toBe('/');
   });
 
   it('leaves an unprefixed path as it is', () => {
@@ -36,6 +44,17 @@ describe('stripLocale', () => {
 
   it('returns a path that does not start with a slash unchanged', () => {
     expect(stripLocale('services')).toBe('services');
+  });
+});
+
+describe('localesFor', () => {
+  it('gives every language for a translated page', () => {
+    expect(localesFor('/')).toEqual(['en', 'es']);
+  });
+
+  it('gives the default language alone for the other pages', () => {
+    expect(localesFor('/about')).toEqual(['en']);
+    expect(localesFor('/es')).toEqual(['en']);
   });
 });
 

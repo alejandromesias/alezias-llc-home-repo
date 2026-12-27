@@ -22,7 +22,16 @@ describe('canonicalUrl', () => {
 });
 
 describe('hreflangLinks', () => {
-  it('lists one alternate per locale for the content path', () => {
+  it('lists every language of a translated page', () => {
+    const links = [
+      { rel: 'alternate', href: 'https://alezias.com', hreflang: 'en' },
+      { rel: 'alternate', href: 'https://alezias.com/es', hreflang: 'es' },
+    ];
+    expect(hreflangLinks('/')).toEqual(links);
+    expect(hreflangLinks('/es/')).toEqual(links);
+  });
+
+  it('lists English alone for a page that is not translated', () => {
     expect(hreflangLinks('/services/')).toEqual([
       {
         rel: 'alternate',

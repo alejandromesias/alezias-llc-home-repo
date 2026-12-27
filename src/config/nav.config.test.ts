@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { t } from '../i18n/ui';
-import { footerNav, mainNav } from './nav.config';
+import { i18nConfig } from './i18n.config';
+import { footerNav, houseNav, mainNav } from './nav.config';
 
 const allItems = [
   ...mainNav,
+  ...houseNav,
   ...footerNav.product,
   ...footerNav.legal,
   ...footerNav.social,
 ];
 
 describe('navigation config', () => {
-  it('gives every link a label that exists in the English strings', () => {
+  it('gives every link a label that exists in every language', () => {
     for (const item of allItems) {
-      expect(t('en', item.labelKey), item.labelKey).not.toBe(item.labelKey);
+      for (const locale of i18nConfig.locales) {
+        expect(t(locale, item.labelKey), item.labelKey).not.toBe(item.labelKey);
+      }
     }
   });
 

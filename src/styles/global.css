@@ -15,29 +15,18 @@
 @import "tailwindcss";
 
 /* ─── 2. Token imports ─── */
+@import "./tokens/brand.css";
 @import "./tokens/colors.css";
 @import "./tokens/typography.css";
 @import "./tokens/spacing.css";
 
 /* ─── 3. Fontsource variable font imports (self-hosted) ─── */
 @import "@fontsource-variable/manrope";
-@import "@fontsource-variable/outfit";
 @import "@fontsource-variable/jetbrains-mono";
 
 /* ─── 4. Metric-adjusted fallback @font-face rules ─── */
 
 /* Prevents layout shift (CLS) by matching the metric of the target font using Arial as base */
-
-/* Outfit Fallback — metric-adjusted Arial for headings */
-@font-face {
-  font-family: "Outfit Fallback";
-  src: local("Arial");
-  ascent-override: 103%;
-  descent-override: 20%;
-  line-gap-override: 0%;
-  size-adjust: 107%;
-  font-display: swap;
-}
 
 /* Manrope Fallback — metric-adjusted Arial for body */
 @font-face {

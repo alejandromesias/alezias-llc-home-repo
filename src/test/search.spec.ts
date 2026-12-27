@@ -6,7 +6,7 @@ test.describe('site search', () => {
   test('finds a blog post and a docs page', async ({ page }) => {
     test.setTimeout(60_000);
     const resultHrefs = async (query: string) => {
-      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.goto('/about/', { waitUntil: 'networkidle' });
       await page.keyboard.press('Control+k');
       const input = page.locator('#search-modal input').first();
       await expect(input).toBeVisible();

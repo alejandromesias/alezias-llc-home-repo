@@ -12,7 +12,7 @@
  * See the "Internationalization" guide in the docs for the full walkthrough.
  */
 
-const locales = ['en'] as const;
+const locales = ['en', 'es'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -42,9 +42,11 @@ export const i18nConfig: I18nConfig = {
   defaultLocale,
   localeLabels: {
     en: 'English',
+    es: 'Español',
   },
   localeTags: {
     en: 'en-US',
+    es: 'es',
   },
   routing: {
     prefixDefaultLocale: false,

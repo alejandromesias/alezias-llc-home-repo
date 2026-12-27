@@ -7,8 +7,9 @@ describe('getEquivalentPath', () => {
     expect(getEquivalentPath('/about', 'en')).toBe('/about');
   });
 
-  it('maps the home page to the bare locale root', () => {
-    expect(getEquivalentPath('/', 'en')).toBe('');
+  it('maps the home page to the root of the target locale', () => {
+    expect(getEquivalentPath('/es/', 'en')).toBe('/');
+    expect(getEquivalentPath('/', 'es')).toBe('/es/');
   });
 
   it('keeps the content path of a page not in the known list', () => {

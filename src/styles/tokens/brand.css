@@ -1,0 +1,138 @@
+/**
+ * Brand tokens: the Alezias design system, with one set of roles per brand.
+ * The palette holds the raw colors. Pages use the roles (ink, text, band, accent, ...), which
+ * `data-theme` sets for a page or for any part of it. The palette also feeds colors.css.
+ */
+
+:root {
+  /* === Palette (only drawings use these names directly) === */
+  --white: #ffffff;
+  --mist: #eef2f0;
+  --mint: #dff7eb;
+  --emerald: #36d992;
+  --deep-green: #086f4e;
+  --navy: #193d68;
+  --dark-navy: #0f2747;
+  --slate: #52606f;
+  --brown: #49220d;
+  --orange: #d9822b;
+  --sand: #e5e1d2;
+  --cream: #faf7f2;
+  --peach: #fcf1e4;
+  --pine: #204f3d;
+  --forest: #1d3a27;
+  --lime: #c3e85a;
+  --sage: #8fb58a;
+  --sage-pale: #e6eedd;
+  --teal: #1d5c63;
+  --sky: #7cc4cc;
+  --ice: #cfe0e0;
+  --chat-customer: #d5f5c3;
+
+  /* === Spacing === */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
+  --space-5: 28px;
+  --space-6: 36px;
+  --space-7: 52px;
+  --space-8: 72px;
+  --space-9: 92px;
+
+  /* === Shape and size === */
+  --corner: 0px;
+  --corner-bubble: 12px;
+  --content-width: 1240px;
+  --reading-width: 720px;
+  --control-height: 52px;
+  --chip-height: 44px;
+  --rule-thin: 1px;
+  --rule-thick: 4px;
+  --slope-angle: 28.7deg;
+  --slope-run: 0.5473;
+  --bar-height: 70px;
+
+  /* === Movement === */
+  --time-fast: 160ms;
+  --time-base: 400ms;
+  --time-rise: 700ms;
+  --time-step: 90ms;
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* === Label face: status labels, code and short notes === */
+  --font-label: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* === Roles === */
+[data-theme="alezias"] {
+  --ink: var(--navy);
+  --text: var(--slate);
+  --band: var(--mist);
+  --tint: var(--mint);
+  --accent: var(--emerald);
+  --on-accent: var(--dark-navy);
+  --bar: var(--navy);
+  --on-bar: #c9d6e4;
+  --action: var(--navy);
+  --action-hover: var(--dark-navy);
+  --focus: var(--navy);
+  --line: #d3dae1;
+  --line-strong: #aeb9c4;
+  --line-control: #738191;
+  --error: #b3261e;
+}
+
+[data-theme="whiskerfolk"] {
+  --ink: var(--brown);
+  --text: #5f4a3d;
+  --band: var(--cream);
+  --tint: var(--sand);
+  --accent: var(--orange);
+  --on-accent: var(--brown);
+  --bar: var(--brown);
+  --on-bar: #eadccb;
+  --action: var(--pine);
+  --action-hover: #163a2c;
+  --focus: var(--brown);
+  --line: #d9d3c0;
+  --line-strong: #aeb9c4;
+  --line-control: #738191;
+  --error: #b3261e;
+}
+
+[data-theme="zirqi"] {
+  --ink: var(--forest);
+  --text: #43564a;
+  --band: var(--mist);
+  --tint: var(--sage-pale);
+  --accent: var(--lime);
+  --on-accent: var(--forest);
+  --bar: var(--forest);
+  --on-bar: #dbe7d2;
+  --action: var(--forest);
+  --action-hover: #12261a;
+  --focus: var(--forest);
+  --line: #d3dae1;
+  --line-strong: #aeb9c4;
+  --line-control: #738191;
+  --error: #b3261e;
+}
+
+[data-theme="anangkecms"] {
+  --ink: var(--teal);
+  --text: var(--slate);
+  --band: var(--mist);
+  --tint: var(--ice);
+  --accent: var(--sky);
+  --on-accent: var(--dark-navy);
+  --bar: var(--teal);
+  --on-bar: #dcebec;
+  --action: var(--teal);
+  --action-hover: #143f45;
+  --focus: var(--teal);
+  --line: #d3dae1;
+  --line-strong: #aeb9c4;
+  --line-control: #738191;
+  --error: #b3261e;
+}

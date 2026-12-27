@@ -58,7 +58,7 @@ export const docsConfig = {
   tabs: [
     {
       id: 'guide',
-      label: { en: 'Guide' },
+      label: { en: 'Guide', es: 'Guía' },
       groups: ['getting-started', 'guides'],
     },
   ] as DocsTab[],
@@ -66,25 +66,37 @@ export const docsConfig = {
   groups: [
     {
       id: 'getting-started',
-      title: { en: 'Get started' },
-      description: { en: 'Placeholder: what Alezias is and where to begin.' },
+      title: { en: 'Get started', es: 'Empezar' },
+      description: {
+        en: 'Placeholder: what Alezias is and where to begin.',
+        es: 'Provisional: qué es Alezias y por dónde empezar.',
+      },
       icon: 'rocket',
       popular: [
-        { label: { en: 'Overview' }, href: '/docs/getting-started/overview/' },
+        {
+          label: { en: 'Overview', es: 'Resumen' },
+          href: '/docs/getting-started/overview/',
+        },
       ],
     },
     {
       id: 'guides',
-      title: { en: 'Guides' },
-      description: { en: 'Placeholder: step-by-step guides.' },
+      title: { en: 'Guides', es: 'Guías' },
+      description: {
+        en: 'Placeholder: step-by-step guides.',
+        es: 'Provisional: guías paso a paso.',
+      },
       icon: 'book-open',
       popular: [
-        { label: { en: 'First guide' }, href: '/docs/guides/first-guide/' },
+        {
+          label: { en: 'First guide', es: 'Primera guía' },
+          href: '/docs/guides/first-guide/',
+        },
       ],
     },
   ] satisfies DocsGroup[],
   links: [
-    { icon: 'globe', label: { en: 'Website' }, href: '/' },
+    { icon: 'globe', label: { en: 'Website', es: 'Sitio web' }, href: '/' },
   ] satisfies DocsLink[],
   ui: {
     en: {
@@ -111,6 +123,32 @@ export const docsConfig = {
         'how-to': 'How-to',
         tutorial: 'Tutorial',
         reference: 'Reference',
+      },
+    },
+    es: {
+      docs: 'Documentación',
+      homeTitle: 'Documentación',
+      homeTagline: 'Provisional: guías y referencia de Alezias.',
+      search: 'Buscar en la documentación',
+      helpful: '¿Le sirvió?',
+      yes: 'Sí',
+      no: 'No',
+      needHelp: '¿Necesita más ayuda? Escríbanos',
+      missing: '¿Qué faltó o estaba mal? (opcional)',
+      send: 'Enviar',
+      thanks: 'Gracias por su comentario.',
+      failed: 'No se pudo enviar. Inténtelo más tarde.',
+      all: 'Todo',
+      article: 'Artículo',
+      filterBy: 'Filtrar por tipo',
+      language: 'Idioma',
+      sections: 'Secciones',
+      types: {
+        overview: 'Resumen',
+        quickstart: 'Inicio rápido',
+        'how-to': 'Cómo hacerlo',
+        tutorial: 'Tutorial',
+        reference: 'Referencia',
       },
     },
   } satisfies Record<Locale, DocsUi>,

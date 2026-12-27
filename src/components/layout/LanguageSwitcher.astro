@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../../lib/site-config";
-import { SITE_CONFIG } from "../../lib/site-config";
+import { localesFor, stripLocale } from "../../i18n/routes";
 import { getEquivalentPath } from "../../i18n/switcher";
 
 export interface Props {
@@ -9,11 +9,10 @@ export interface Props {
 }
 
 const { currentLocale, currentPath } = Astro.props as Props;
-// Only render when there is another locale to switch to. The switcher
-// reappears automatically once SITE_CONFIG.locales has more than one entry.
+// Only render when the page exists in another language.
 // `: boolean` stops TS from inferring a type predicate, which would narrow a
 // single-locale union to `never`.
-const targetLocale = SITE_CONFIG.locales.find(
+const targetLocale = localesFor(stripLocale(currentPath)).find(
   (locale): boolean => locale !== currentLocale,
 );
 const href = targetLocale ? getEquivalentPath(currentPath, targetLocale) : "#";
