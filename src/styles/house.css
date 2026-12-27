@@ -1394,15 +1394,42 @@ html:has(.alz-bar--sticky) {
     transform: translateY(-26px);
   }
 }
+/* A picture uncovered along the slope of the logo. The shape is larger than the picture to leave room for an outline. */
+@keyframes alz-reveal {
+  from {
+    clip-path: polygon(-60% -5%, 0 -5%, -60% 105%, -60% 105%);
+  }
+  to {
+    clip-path: polygon(-60% -5%, 170% -5%, 110% 105%, -60% 105%);
+  }
+}
+@keyframes alz-peek {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .alz-reveal > * {
+    animation: alz-reveal 900ms var(--ease-settle) backwards;
+    animation-delay: calc(200ms + var(--i, 0) * 250ms);
+  }
   .alz-raise > * {
     animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
     animation-delay: calc(var(--i, 0) * var(--time-step));
   }
   @supports (animation-timeline: view()) {
+    /*
+     * Variables keep the timeline out of the animation shorthand. The CSS minifier would join them otherwise, and
+     * browsers drop the result.
+     */
+    .alz {
+      --in-view: view();
+      --mid-view: view(block 45% 55%);
+    }
     .alz-rise > * {
       animation: alz-rise linear both;
-      animation-timeline: view();
+      animation-timeline: var(--in-view);
       animation-range: entry 0% entry 55%;
     }
     .alz-rise > *:nth-child(3n + 2) {
@@ -1411,9 +1438,22 @@ html:has(.alz-bar--sticky) {
     .alz-rise > *:nth-child(3n) {
       animation-range: entry 16% entry 85%;
     }
+    .alz-reveal--scroll > * > :first-child {
+      animation: alz-reveal linear both;
+      animation-timeline: var(--in-view);
+      animation-range: entry 10% entry 80%;
+    }
+    .alz-reveal--scroll > :nth-child(even) > :first-child {
+      animation-range: entry 25% entry 100%;
+    }
+    .alz-peek {
+      animation: alz-peek linear both;
+      animation-timeline: var(--in-view);
+      animation-range: entry 20% entry 100%;
+    }
     .alz-steps__line::after {
       animation: alz-fill linear both;
-      animation-timeline: view(block 45% 55%);
+      animation-timeline: var(--mid-view);
     }
   }
 }

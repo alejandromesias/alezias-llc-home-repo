@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import coven from "../../../assets/whiskerfolk/tee-the-coven.jpg";
-import rage from "../../../assets/whiskerfolk/tee-kittens-consumed-by-rage.jpg";
+import zoomies from "../../../assets/whiskerfolk/tee-zoomies-tuxedo.jpg";
 import logo from "../../../assets/whiskerfolk/whiskerfolk-logo.png";
 import { WHISKERFOLK_STORE } from "../../../config/brands.config";
 import { t } from "../../../i18n/ui";
@@ -13,7 +13,7 @@ export interface Props {
 }
 
 const { locale } = Astro.props;
-const sizes = "(max-width: 960px) 45vw, 290px";
+const sizes = "(max-width: 960px) 60vw, 360px";
 ---
 
 <section class="alz-hero opening">
@@ -42,18 +42,18 @@ const sizes = "(max-width: 960px) 45vw, 290px";
         <ArrowOut />
       </a>
     </div>
-    <div class="opening__tees alz-raise">
+    <div class="opening__tees alz-reveal">
       <Image
-        src={rage}
-        width={580}
+        src={zoomies}
+        width={720}
         sizes={sizes}
-        alt={t(locale, "whiskerfolk.hero.rage")}
+        alt={t(locale, "whiskerfolk.hero.zoomies")}
         loading="eager"
         fetchpriority="high"
       />
       <Image
         src={coven}
-        width={580}
+        width={720}
         sizes={sizes}
         alt={t(locale, "whiskerfolk.hero.coven")}
         loading="eager"
@@ -78,27 +78,27 @@ const sizes = "(max-width: 960px) 45vw, 290px";
   .opening__logo {
     width: min(100%, 400px);
     height: auto;
+    animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
   }
 
   .opening__tees {
-    flex: 1 1 420px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
+    flex: 1 1 410px;
+    max-width: 640px;
     align-self: center;
-    align-items: start;
     padding-block: var(--space-7);
   }
 
   .opening__tees :global(img) {
-    width: 100%;
+    width: 64%;
     height: auto;
   }
 
+  /* Covers a corner of the first shirt and leaves its cat in view. */
   .opening__tees :global(img + img) {
     --i: 1;
 
-    margin-top: var(--space-8);
+    margin: -32% 0 0 36%;
+    outline: 8px solid var(--tint);
   }
 
   @media (max-width: 960px) {

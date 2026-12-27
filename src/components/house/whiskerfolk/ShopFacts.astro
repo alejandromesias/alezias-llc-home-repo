@@ -16,7 +16,7 @@ const facts = ["range", "feel", "printing", "shipping", "promise", "shop"];
       <h2 class="alz-title">{t(locale, "whiskerfolk.facts.title")}</h2>
       {[1, 2].map((n) => <p>{t(locale, `whiskerfolk.facts.text${n}`)}</p>)}
     </div>
-    <dl class="alz-facts facts__list">
+    <dl class="alz-facts facts__list alz-rise">
       {
         facts.map((id) => (
           <div>
