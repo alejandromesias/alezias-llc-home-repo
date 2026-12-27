@@ -19,6 +19,9 @@ test.describe('Whiskerfolk page', () => {
     await page.goto('/whiskerfolk/');
     const links = page.locator('main a[href*="/collections/"]');
     await expect(links).toHaveCount(8);
+    await expect(
+      page.locator('figure:has(a[href*="/collections/"]) img'),
+    ).toHaveCount(8);
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute(
         'href',

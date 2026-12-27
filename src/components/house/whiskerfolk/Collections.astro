@@ -1,9 +1,13 @@
 ---
 import { Image } from "astro:assets";
+import coven from "../../../assets/whiskerfolk/tee-coven-astronomers.jpg";
 import cozy from "../../../assets/whiskerfolk/tee-cozy-cat-club.jpg";
 import dark from "../../../assets/whiskerfolk/tee-dark-cats.jpg";
+import dayOff from "../../../assets/whiskerfolk/tee-day-off-rotting.jpg";
+import rage from "../../../assets/whiskerfolk/tee-rage-snail.jpg";
 import arts from "../../../assets/whiskerfolk/tee-cats-and-arts.jpg";
 import unbothered from "../../../assets/whiskerfolk/tee-unbothered-cats.jpg";
+import zoomies from "../../../assets/whiskerfolk/tee-zoomies-orange.jpg";
 import { WHISKERFOLK_STORE } from "../../../config/brands.config";
 import { t } from "../../../i18n/ui";
 import type { Locale } from "../../../lib/site-config";
@@ -14,17 +18,19 @@ export interface Props {
 
 const { locale } = Astro.props;
 const link = (id: string): string => `${WHISKERFOLK_STORE}collections/${id}`;
-const pictured = [
+const collections = [
   { id: "cozy-cat-club", name: "Cozy Cat Club", tee: cozy },
   { id: "unbothered-cats", name: "Unbothered Cats", tee: unbothered },
   { id: "dark-cats", name: "Dark Cats", tee: dark },
   { id: "cats-arts", name: "Cats & Arts", tee: arts },
-];
-const others = [
-  { id: "the-coven", name: "The Coven" },
-  { id: "kittens-consumed-by-rage", name: "Kittens consumed by rage" },
-  { id: "day-off-cats", name: "Day Off Cats" },
-  { id: "the-zoomies", name: "The Zoomies" },
+  { id: "the-coven", name: "The Coven", tee: coven },
+  {
+    id: "kittens-consumed-by-rage",
+    name: "Kittens consumed by rage",
+    tee: rage,
+  },
+  { id: "day-off-cats", name: "Day Off Cats", tee: dayOff },
+  { id: "the-zoomies", name: "The Zoomies", tee: zoomies },
 ];
 ---
 
@@ -33,12 +39,12 @@ const others = [
     <h2 class="alz-title">{t(locale, "whiskerfolk.collections.title")}</h2>
     <div class="alz-grid alz-rise collections">
       {
-        pictured.map(({ id, name, tee }) => (
+        collections.map(({ id, name, tee }) => (
           <figure class="alz-product">
             <Image
               src={tee}
               width={580}
-              sizes="(max-width: 560px) 90vw, (max-width: 1100px) 45vw, 265px"
+              sizes="(max-width: 900px) 45vw, 265px"
               alt={t(locale, `whiskerfolk.collections.${id}.tee`)}
             />
             <figcaption>
@@ -49,21 +55,20 @@ const others = [
         ))
       }
     </div>
-    <ul class="alz-grid collections">
-      {
-        others.map(({ id, name }) => (
-          <li class="alz-item alz-product">
-            <a href={link(id)}>{name}</a>
-            <p>{t(locale, `whiskerfolk.collections.${id}.text`)}</p>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
 
 <style>
+  /* Eight pictures, always in full rows. */
   .collections {
-    --min: 240px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  @media (max-width: 900px) {
+    .collections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-3);
+    }
   }
 </style>
