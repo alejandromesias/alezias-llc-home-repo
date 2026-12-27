@@ -1,0 +1,52 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const facts = ["range", "feel", "printing", "shipping", "promise", "shop"];
+---
+
+<section class="alz-section alz-band">
+  <div class="alz-wrap facts">
+    <div class="facts__text alz-intro">
+      <h2 class="alz-title">{t(locale, "whiskerfolk.facts.title")}</h2>
+      {[1, 2].map((n) => <p>{t(locale, `whiskerfolk.facts.text${n}`)}</p>)}
+    </div>
+    <dl class="alz-facts facts__list">
+      {
+        facts.map((id) => (
+          <div>
+            <dt>{t(locale, `whiskerfolk.facts.${id}.name`)}</dt>
+            <dd>{t(locale, `whiskerfolk.facts.${id}.value`)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .alz-section > .facts {
+    flex-flow: row wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .facts__text {
+    flex: 1 1 380px;
+    min-width: 0;
+    max-width: 52ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .facts__list {
+    flex: 1 1 440px;
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>

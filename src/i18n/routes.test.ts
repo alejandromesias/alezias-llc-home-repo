@@ -50,6 +50,7 @@ describe('stripLocale', () => {
 describe('localesFor', () => {
   it('gives every language for a translated page', () => {
     expect(localesFor('/')).toEqual(['en', 'es']);
+    expect(localesFor('/whiskerfolk')).toEqual(['en', 'es']);
   });
 
   it('gives the default language alone for the other pages', () => {

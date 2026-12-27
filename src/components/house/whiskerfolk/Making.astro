@@ -1,0 +1,34 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const steps = ["watch", "draw", "print"];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <div class="alz-steps">
+      <div class="alz-steps__intro">
+        <h2 class="alz-title">{t(locale, "whiskerfolk.making.title")}</h2>
+      </div>
+      <ol>
+        {
+          steps.map((id) => (
+            <li>
+              <span class="alz-steps__line" />
+              <h3 class="alz-item-title">
+                {t(locale, `whiskerfolk.making.${id}.title`)}
+              </h3>
+              <p>{t(locale, `whiskerfolk.making.${id}.text`)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

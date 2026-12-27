@@ -1,0 +1,39 @@
+---
+/** The Whiskerfolk page. Every language renders this one component, with its own strings. */
+import shareImage from "../../../assets/whiskerfolk/whiskerfolk-share-image.jpg";
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import type { Locale } from "../../../lib/site-config";
+import RoomLinks from "../RoomLinks.astro";
+import Collections from "./Collections.astro";
+import Identity from "./Identity.astro";
+import Making from "./Making.astro";
+import ShopBand from "./ShopBand.astro";
+import ShopFacts from "./ShopFacts.astro";
+import Story from "./Story.astro";
+import WhiskerfolkHero from "./WhiskerfolkHero.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HouseLayout
+  title={t(locale, "whiskerfolk.meta.title")}
+  description={t(locale, "whiskerfolk.meta.description")}
+  locale={locale}
+  path="/whiskerfolk"
+  theme="whiskerfolk"
+  shareImage={shareImage.src}
+>
+  <WhiskerfolkHero locale={locale} />
+  <Story locale={locale} />
+  <Making locale={locale} />
+  <Collections locale={locale} />
+  <Identity locale={locale} />
+  <ShopFacts locale={locale} />
+  <ShopBand locale={locale} />
+  <RoomLinks locale={locale} current="whiskerfolk" />
+</HouseLayout>

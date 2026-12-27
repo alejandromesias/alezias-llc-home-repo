@@ -19,10 +19,19 @@ export interface Props {
   locale: Locale;
   /** Path of the page without its locale, such as "/" or "/zirqi". */
   path: string;
+  /** Picture for shared links. The drawn one of the company without it. */
+  shareImage?: string;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
 }
 
-const { title, description, locale, path, theme = "alezias" } = Astro.props;
+const {
+  title,
+  description,
+  locale,
+  path,
+  theme = "alezias",
+  shareImage = `/og/home/${locale}`,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -44,7 +53,7 @@ const { title, description, locale, path, theme = "alezias" } = Astro.props;
       description={description}
       locale={locale}
       path={path}
-      ogImage={`/og/home/${locale}`}
+      ogImage={shareImage}
     />
   </head>
   <body class="alz" data-theme={theme}>

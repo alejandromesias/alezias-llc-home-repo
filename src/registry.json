@@ -317,6 +317,13 @@
       "path": "src/components/house/BigA.astro",
       "props": [],
       "i18nAware": false
+    },
+    {
+      "name": "ArrowOut",
+      "tier": "component",
+      "path": "src/components/house/ArrowOut.astro",
+      "props": [],
+      "i18nAware": false
     }
   ],
   "sections": [
@@ -485,6 +492,62 @@
       "path": "src/components/house/ContactBand.astro",
       "props": ["locale"],
       "i18nAware": true
+    },
+    {
+      "name": "RoomLinks",
+      "tier": "section",
+      "path": "src/components/house/RoomLinks.astro",
+      "props": ["locale", "current"],
+      "i18nAware": true
+    },
+    {
+      "name": "WhiskerfolkHero",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/WhiskerfolkHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Story",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Story.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Making",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Making.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Collections",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Collections.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Identity",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Identity.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ShopFacts",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/ShopFacts.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ShopBand",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/ShopBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
     }
   ],
   "pages": [
@@ -496,6 +559,16 @@
     {
       "name": "Home (other languages)",
       "path": "src/pages/[locale]/index.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "Whiskerfolk",
+      "path": "src/pages/whiskerfolk.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Whiskerfolk (other languages)",
+      "path": "src/pages/[locale]/whiskerfolk.astro",
       "locales": ["es"]
     },
     {

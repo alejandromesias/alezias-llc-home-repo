@@ -1,0 +1,45 @@
+---
+import { WHISKERFOLK_STORE } from "../../../config/brands.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+import ArrowOut from "../ArrowOut.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="alz-section alz-dark shop">
+  <div class="alz-wrap shop__in">
+    <div class="shop__text">
+      <h2 class="alz-title">{t(locale, "whiskerfolk.shop.title")}</h2>
+      <p class="alz-intro">{t(locale, "whiskerfolk.shop.text")}</p>
+    </div>
+    <a class="alz-btn alz-btn--light" href={WHISKERFOLK_STORE}>
+      {t(locale, "whiskerfolk.shop.button")}
+      <ArrowOut />
+    </a>
+  </div>
+</section>
+
+<style>
+  .shop {
+    background: var(--action);
+  }
+
+  .shop > .shop__in {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .shop__text {
+    flex: 1 1 520px;
+    max-width: 50ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+</style>

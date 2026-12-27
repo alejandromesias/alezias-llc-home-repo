@@ -546,6 +546,7 @@
 .alz-product a {
   font-size: 18px;
   font-weight: 700;
+  text-decoration: underline;
   text-underline-offset: 4px;
 }
 .alz-product p {
@@ -1295,6 +1296,17 @@ html:has(.alz-bar--sticky) {
   max-width: 560px;
   height: 330px;
   object-fit: cover;
+}
+@media (max-width: 350px) {
+  .alz-stack__strip {
+    gap: 8px;
+  }
+  .alz-stack__strip .alz-status {
+    padding-inline: 8px;
+    gap: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
 }
 @media (max-width: 760px), (max-height: 560px) {
   .alz-stack:not(.alz-stack--always) .alz-stack__room {
