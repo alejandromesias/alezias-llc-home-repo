@@ -14,7 +14,6 @@ export interface Props {
 
 const { locale } = Astro.props;
 const brands = [
-  { id: "zirqi", name: "Zirqi", status: "opening", drawing: zirqi },
   {
     id: "whiskerfolk",
     name: "Whiskerfolk",
@@ -27,6 +26,7 @@ const brands = [
     status: "development",
     drawing: anangkecms,
   },
+  { id: "zirqi", name: "Zirqi", status: "opening", drawing: zirqi },
 ] as const;
 ---
 
