@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../../config/site.config";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
@@ -28,7 +29,10 @@ const { locale } = Astro.props;
         <span class="alz-room">{t(locale, "home.hero.room")}</span>{" "}
         {t(locale, "home.hero.after")}
       </h1>
-      <p class="alz-lead">{t(locale, "home.hero.lead")}</p>
+      <p class="alz-lead">
+        <strong class="hero__name">{siteConfig.name}</strong>{" "}
+        {t(locale, "home.hero.lead")}
+      </p>
       <div class="alz-actions">
         <a class="alz-btn" href="#brands">
           {t(locale, "home.hero.brands")}
@@ -42,3 +46,14 @@ const { locale } = Astro.props;
     <div class="alz-hero__picture"><BigA /></div>
   </div>
 </section>
+
+<style>
+  .hero__name {
+    margin-inline-end: 0.08em;
+    font-size: 1.7em;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+</style>

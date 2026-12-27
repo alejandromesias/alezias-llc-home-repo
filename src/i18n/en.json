@@ -91,7 +91,7 @@
   "home.hero.before": "Where online brands are built,",
   "home.hero.room": "housed",
   "home.hero.after": "and scaled",
-  "home.hero.lead": "Alezias designs online stores, makes the tools that run them, and keeps a few brands of its own under the same roof.",
+  "home.hero.lead": "designs online stores, makes the tools that run them, and keeps a few brands of its own under the same roof.",
   "home.hero.brands": "See the brands",
   "home.hero.write": "Write to us",
   "home.do.title": "First a frame, then rooms, then more of them",
@@ -143,5 +143,6 @@
   "home.contact.room": "one more",
   "home.contact.after": "brand",
   "home.contact.text": "Tell us what you sell and where you sell it today. A link and two lines are enough, in English or in Spanish.",
-  "home.contact.picture": "The logo in the colors of the three brands, and an empty one drawn with a dashed line"
+  "home.contact.picture": "The logo in the colors of the three brands, and an empty one drawn with a dashed line",
+  "nav.language": "Language"
 }

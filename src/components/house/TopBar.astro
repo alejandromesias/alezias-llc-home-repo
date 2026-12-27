@@ -18,7 +18,6 @@ const links = houseNav.map((item) => ({
   href: resolveRoute(item.englishOnly ? "en" : locale, item.href),
   current: item.href === path,
 }));
-const others = SITE_CONFIG.locales.filter((code) => code !== locale);
 ---
 
 <header class="alz-bar alz-bar--sticky">
@@ -33,18 +32,24 @@ const others = SITE_CONFIG.locales.filter((code) => code !== locale);
         ))
       }
     </nav>
-    {
-      others.map((code) => (
-        <a
-          class="alz-bar__lang"
-          href={getEquivalentPath(path, code)}
-          lang={code}
-          hreflang={code}
-        >
-          {SITE_CONFIG.localeLabels[code]}
-        </a>
-      ))
-    }
+    <div class="alz-bar__lang" role="group" aria-label={t(locale, "nav.language")}>
+      {
+        SITE_CONFIG.locales.map((code) =>
+          code === locale ? (
+            <span aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a
+              href={getEquivalentPath(path, code)}
+              lang={code}
+              hreflang={code}
+              aria-label={`${code.toUpperCase()}, ${SITE_CONFIG.localeLabels[code]}`}
+            >
+              {code.toUpperCase()}
+            </a>
+          ),
+        )
+      }
+    </div>
     <details class="alz-bar__menu" data-phone-menu>
       <summary>
         <svg class="i-open" viewBox="0 0 16 14" aria-hidden="true">

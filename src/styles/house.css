@@ -930,23 +930,36 @@ html:has(.alz-bar--sticky) {
   font-weight: 700;
   text-decoration-line: underline;
 }
+/* Quieter than the menu: small letters, no border */
 .alz-bar__lang {
+  display: flex;
+  font-size: 13px;
+}
+.alz-bar__lang > * {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 32px;
   min-height: 44px;
-  padding-inline: 14px;
-  border: 1px solid var(--on-bar);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
 }
-.alz a.alz-bar__lang {
+.alz-bar__lang > * + * {
+  background:
+    linear-gradient(var(--on-bar), var(--on-bar)) left center / 1px 12px
+    no-repeat;
+}
+.alz-bar__lang span {
+  font-weight: 700;
   color: var(--white);
 }
-.alz a.alz-bar__lang:hover {
-  background: var(--white);
-  color: var(--ink);
-  border-color: var(--white);
+.alz .alz-bar__lang a {
+  font-weight: 500;
+  color: var(--on-bar);
+  text-decoration: none;
+}
+.alz .alz-bar__lang a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .alz-bar__menu {
   display: none;
@@ -1012,7 +1025,6 @@ html:has(.alz-bar--sticky) {
     gap: 8px;
     padding-inline: 14px;
   }
-  .alz-bar__lang,
   .alz-bar__menu summary {
     gap: 6px;
     padding-inline: 8px;

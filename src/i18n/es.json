@@ -91,7 +91,7 @@
   "home.hero.before": "Donde las marcas en línea nacen,",
   "home.hero.room": "viven",
   "home.hero.after": "y crecen",
-  "home.hero.lead": "Alezias diseña tiendas en línea, crea las herramientas que las hacen funcionar y cuida algunas marcas propias bajo el mismo techo.",
+  "home.hero.lead": "diseña tiendas en línea, crea las herramientas que las hacen funcionar y cuida algunas marcas propias bajo el mismo techo.",
   "home.hero.brands": "Ver las marcas",
   "home.hero.write": "Escríbanos",
   "home.do.title": "Primero la estructura, luego las habitaciones y después más pisos",
@@ -143,5 +143,6 @@
   "home.contact.room": "una marca",
   "home.contact.after": "más",
   "home.contact.text": "Cuéntenos qué vende y dónde lo vende hoy. Bastan un enlace y dos líneas, en español o en inglés.",
-  "home.contact.picture": "El logo en los colores de las tres marcas, y uno vacío dibujado con línea discontinua"
+  "home.contact.picture": "El logo en los colores de las tres marcas, y uno vacío dibujado con línea discontinua",
+  "nav.language": "Idioma"
 }
