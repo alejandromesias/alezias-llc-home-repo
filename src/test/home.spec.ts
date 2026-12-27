@@ -44,6 +44,14 @@ test.describe('home page', () => {
     }
   }
 
+  test('drafts of the blog stay off the page', async ({ page }) => {
+    await page.goto('/');
+    await expect(
+      page.getByRole('heading', { name: 'From the workshop' }),
+    ).toHaveCount(0);
+    await expect(page.getByText('Draft', { exact: true })).toHaveCount(0);
+  });
+
   test('the phone menu closes over the section it opens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
@@ -53,7 +61,7 @@ test.describe('home page', () => {
     await menu.getByRole('link', { name: 'About' }).click();
     await expect(menu).toBeHidden();
     await expect(
-      page.getByRole('heading', { name: /We run our own stores/ }),
+      page.getByRole('heading', { name: /What we learn on our own brands/ }),
     ).toBeInViewport();
   });
 });
