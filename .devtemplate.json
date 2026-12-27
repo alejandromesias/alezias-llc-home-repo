@@ -460,7 +460,7 @@
     "vitest.config.ts": {
       "source": "vitest.config.ts",
       "owner": "seed",
-      "sha256": "690b1f35538a1339f9874f74f79643ab4db459dbbddae189013b56e05bb200ee"
+      "sha256": "6f915b5f2b82c9395bf9b490ccd00911440aa287462fb9d55ac3bbffa7ad428f"
     },
     "scripts/lib/push-tests.test.ts": {
       "source": "scripts/lib/push-tests.test.ts",

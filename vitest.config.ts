@@ -5,11 +5,16 @@ import { availableParallelism } from 'node:os';
 import { defineConfig } from 'vitest/config';
 import { UNIT_PROJECTS } from './vitest.projects.ts';
 
+// At most 5 workers: each takes memory, and several agents may run tests on one machine. Fewer on a small machine.
+// The environment variable reaches every project; a `maxWorkers` option in the root config does not reach a project
+// built from its own config file (the app), and Vitest refuses projects with different limits.
+process.env.VITEST_MAX_WORKERS ??= String(
+  Math.max(1, Math.min(5, availableParallelism() - 1)),
+);
+
 export default defineConfig({
   test: {
     projects: UNIT_PROJECTS,
-    // At most 5 workers, so several agents testing at once do not exhaust memory.
-    maxWorkers: Math.max(1, Math.min(5, availableParallelism() - 1)),
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
