@@ -6,11 +6,11 @@ test.describe('AnangkeCMS page', () => {
     await page.getByRole('link', { name: 'AnangkeCMS, en detalle' }).click();
     await expect(page).toHaveURL(/\/es\/anangkecms\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Un sitio web que todo su equipo puede editar',
+      'Edite su sitio Astro y vea cambiar la página en vivo',
     );
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'A website your whole team can edit',
+      'Edit your Astro site and watch the page change live',
     );
   });
 

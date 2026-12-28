@@ -1,4 +1,6 @@
 ---
+import { COMPANY } from "../../config/company.config";
+import { siteConfig } from "../../config/site.config";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 
@@ -8,18 +10,40 @@ export interface Props {
 
 const { locale } = Astro.props;
 const reasons = ["tried", "yours", "honest"];
+const facts: { id: string; value: string; href?: string }[] = [
+  { id: "company", value: t(locale, "home.about.facts.companyValue") },
+  { id: "operations", value: t(locale, "home.about.facts.operationsValue") },
+  { id: "founder", value: COMPANY.founder },
+  {
+    id: "email",
+    value: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+  },
+  { id: "phone", value: COMPANY.phone, href: COMPANY.phoneHref },
+  { id: "address", value: COMPANY.address },
+  { id: "languages", value: t(locale, "home.about.facts.languagesValue") },
+];
 ---
 
 <section class="alz-section alz-band" id="about">
   <div class="alz-wrap">
-    <div class="alz-heading about__heading">
+    <div class="about__profile">
       <div class="about__lead">
         <h2 class="alz-title">{t(locale, "home.about.title")}</h2>
-        <p class="alz-intro">{t(locale, "home.about.text1")}</p>
-      </div>
-      <div class="alz-intro about__story">
+        <p class="alz-intro">
+          {t(locale, "home.about.text1")}{" "}
+          <a href={COMPANY.founderProfile}>LinkedIn</a>
+        </p>
         {[2, 3].map((n) => <p>{t(locale, `home.about.text${n}`)}</p>)}
       </div>
+      <dl class="alz-facts about__facts">
+        {facts.map(({ id, value, href }) => (
+          <div>
+            <dt>{t(locale, `home.about.facts.${id}`)}</dt>
+            <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
     <div class="alz-grid">
       {
@@ -35,27 +59,28 @@ const reasons = ["tried", "yours", "honest"];
 </section>
 
 <style>
-  .about__heading {
+  .about__profile {
+    display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
+    gap: var(--space-6) var(--space-8);
   }
 
-  /* Who the company is sits under the headline, so the two columns end at about the same height */
   .about__lead {
     display: flex;
     flex: 1 1 440px;
     flex-direction: column;
     gap: var(--space-4);
-    max-width: 100%;
+    min-width: 0;
   }
 
   .about__lead p {
     max-width: 52ch;
   }
 
-  .about__story {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    max-width: 60ch;
+  .about__facts {
+    flex: 1 1 440px;
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
   }
 </style>

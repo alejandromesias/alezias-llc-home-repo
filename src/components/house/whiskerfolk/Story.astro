@@ -12,6 +12,10 @@ const { locale } = Astro.props;
 ---
 
 <section class="alz-section story">
+  {/* Who sells the shirts, said before the story and not inside its voice. */}
+  <p class="alz-wrap alz-small story__seller">
+    {t(locale, "whiskerfolk.hero.seller")}
+  </p>
   <div class="alz-wrap story__in">
     <Image
       class="story__picture alz-peek"
@@ -31,6 +35,10 @@ const { locale } = Astro.props;
   .story {
     /* The background of the drawing, so its edges do not show. */
     background: var(--peach);
+  }
+
+  .story__seller {
+    margin-bottom: var(--space-5);
   }
 
   .story > .story__in {

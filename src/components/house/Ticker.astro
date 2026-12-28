@@ -1,6 +1,6 @@
 ---
 /**
- * The strip that runs between the brands and what the house does for them, naming both.
+ * The strip that runs between the brands and what the house does for them, saying what each brand is.
  * It loops, so it has its own pause control. The names are said around it, so screen readers skip it.
  */
 import { t } from "../../i18n/ui";
@@ -12,15 +12,11 @@ export interface Props {
 
 const { locale } = Astro.props;
 const items = [
-  { label: "Whiskerfolk", color: "orange" },
-  { label: "AnangkeCMS", color: "sky" },
-  { label: "Zirqi", color: "lime" },
-  { label: t(locale, "home.build.title"), color: "emerald" },
-  { label: t(locale, "home.house.title"), color: "emerald" },
-  { label: t(locale, "home.scale.title"), color: "emerald" },
+  { label: t(locale, "home.ticker.whiskerfolk"), color: "orange" },
+  { label: t(locale, "home.ticker.anangkecms"), color: "sky" },
+  { label: t(locale, "home.ticker.zirqi"), color: "lime" },
 ];
-/* Two equal halves, each wider than a 5K screen: the loop starts again where nobody can tell */
-const half = Array.from({ length: 7 }, () => items).flat();
+const half = Array.from({ length: 6 }, () => items).flat();
 ---
 
 <div class="alz-ticker">

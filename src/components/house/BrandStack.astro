@@ -65,7 +65,11 @@ const brands = [
           <div class="alz-wrap">
             <div class="alz-stack__strip">
               {name}
-              <StatusLabel locale={locale} status={status} />
+              <StatusLabel
+                locale={locale}
+                status={status}
+                kind={t(locale, `home.${id}.kind`)}
+              />
             </div>
             <div class="alz-stack__body">
               <div class="alz-stack__text">

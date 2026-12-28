@@ -1372,6 +1372,7 @@ html:has(.alz-bar--sticky) {
 }
 .alz-stack__strip::before {
   content: "";
+  flex: none;
   width: 12px;
   height: 11px;
   background: var(--accent);
@@ -1422,6 +1423,18 @@ html:has(.alz-bar--sticky) {
   height: 330px;
   object-fit: cover;
 }
+/* The strip keeps one line, so a narrow phone says only how far along the brand is. */
+@media (max-width: 560px) {
+  .alz-status__kind {
+    display: none;
+  }
+}
+@media (min-width: 351px) and (max-width: 560px) {
+  .alz-stack__strip .alz-status {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 350px) {
   .alz-stack__strip {
     gap: 8px;
@@ -1430,7 +1443,6 @@ html:has(.alz-bar--sticky) {
     padding-inline: 8px;
     gap: 6px;
     font-size: 12px;
-    white-space: nowrap;
   }
 }
 @media (max-width: 760px), (max-height: 560px) {

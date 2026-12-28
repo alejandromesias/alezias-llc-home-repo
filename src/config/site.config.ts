@@ -78,7 +78,8 @@ export const siteConfig: SiteConfig = {
   /* Core configuration — single source of truth for canonical/OG/sitemap/llms.txt. */
   url: 'https://alezias.com',
   name: 'Alezias',
-  description: 'Alezias. Where online brands are built, housed and scaled.',
+  description:
+    'Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand.',
   author: 'Alezias LLC',
   email: 'contact@alezias.com',
   authorImage: '/images/author.jpg',

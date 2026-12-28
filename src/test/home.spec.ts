@@ -10,7 +10,7 @@ test.describe('home page', () => {
     await expect(page).toHaveURL(/\/es\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Donde las marcas en línea nacen, viven y crecen',
+      'Construimos tiendas en línea y las herramientas que hay detrás',
     );
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -190,7 +190,7 @@ test.describe('home page', () => {
     await menu.getByRole('link', { name: 'About' }).click();
     await expect(menu).toBeHidden();
     await expect(
-      page.getByRole('heading', { name: /What we learn on our own brands/ }),
+      page.getByRole('heading', { name: 'Who you will be working with' }),
     ).toBeInViewport();
   });
 });

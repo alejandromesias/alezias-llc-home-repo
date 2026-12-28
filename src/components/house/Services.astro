@@ -11,9 +11,9 @@ export interface Props {
 
 const { locale } = Astro.props;
 const services = [
-  { id: "build", drawing: build },
-  { id: "house", drawing: house },
-  { id: "scale", drawing: scale },
+  { id: "build", drawing: build, points: [1, 2, 3, 4] },
+  { id: "house", drawing: house, points: [1, 2, 3, 4] },
+  { id: "scale", drawing: scale, points: [1, 2, 3] },
 ];
 ---
 
@@ -25,7 +25,7 @@ const services = [
     </div>
     <div class="alz-grid">
       {
-        services.map(({ id, drawing }) => (
+        services.map(({ id, drawing, points }) => (
           <div class="alz-card">
             <div class="alz-card__drawing">
               <img src={drawing.src} width="360" height="230" alt="" />
@@ -34,7 +34,7 @@ const services = [
               <h3 class="alz-card-title">{t(locale, `home.${id}.title`)}</h3>
               <p>{t(locale, `home.${id}.text`)}</p>
               <ul class="alz-marks">
-                {[1, 2, 3].map((n) => (
+                {points.map((n) => (
                   <li>{t(locale, `home.${id}.point${n}`)}</li>
                 ))}
               </ul>
