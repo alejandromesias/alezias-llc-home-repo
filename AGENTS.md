@@ -59,7 +59,7 @@ From the astro-cloudflare-starter this site is built on. They apply on top of th
 - Dark mode must keep working (class strategy). Never hand-invert colors.
 - No UI-framework runtime. Interactivity is a bundled `<script>` or a custom element (see `src/components/landing/FeatureTabs.astro`); its logic goes in a `.ts` module under `src/` so tests reach it.
 - CSP stays strict: no inline event handlers, no `is:inline` scripts unless they must run before paint (then register the hash, see `src/lib/csp.ts`). Third-party origins go in `src/config/csp.config.ts`.
-- Preserve i18n routing (English default at `/`), Cloudflare Pages, SEO, OG, RSS, sitemap, `llms.txt`, Pagefind and the Starlight docs.
+- Preserve i18n routing (English default at `/`), Cloudflare Workers, SEO, OG, RSS, sitemap, `llms.txt`, Pagefind and the Starlight docs.
 - Links go through `resolveRoute(locale, path)`; UI copy through `t(locale, key)`. When a second locale is added, every route also needs `src/pages/[locale]/x.astro`.
 
 **Verify before done:** `pnpm run check` (it includes `check:kpis`, the source of truth for design conventions, and the i18n, registry and docs validators), `pnpm run build`, and `pnpm run test:e2e` for UI changes.

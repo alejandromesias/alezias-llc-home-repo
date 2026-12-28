@@ -1,8 +1,8 @@
 /**
- * Astro integration: put the 404 page of each language where Cloudflare Pages looks for it.
+ * Astro integration: put the 404 page of each language where Cloudflare looks for it.
  *
- * For an address that does not exist, Pages serves the closest `404.html` up the directory tree. Astro writes the
- * default one to `/404.html`, but the ones of the other languages to `/es/404/index.html`, which Pages never finds.
+ * For an address that does not exist, Cloudflare serves the closest `404.html` up the directory tree. Astro writes the
+ * default one to `/404.html`, but the ones of the other languages to `/es/404/index.html`, which it never finds.
  */
 import { rename, rmdir } from 'node:fs/promises';
 import { join } from 'node:path';

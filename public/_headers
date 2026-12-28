@@ -1,5 +1,5 @@
-# Security headers for Cloudflare Pages
-# See: https://developers.cloudflare.com/pages/configuration/headers/
+# Security headers for Cloudflare
+# See: https://developers.cloudflare.com/workers/static-assets/headers/
 #
 # The main Content-Security-Policy (script-src / style-src with SHA-256 hashes,
 # img/font/connect/frame sources) is generated per page by Astro

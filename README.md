@@ -2,7 +2,7 @@
 
 Alezias. Where online brands are built, housed and scaled.
 
-The home site of Alezias LLC: a landing page, a blog, docs and a page for each product or line. Static Astro, no UI framework, hosted on Cloudflare Pages. English for now; the i18n engine is ready for more languages.
+The home site of Alezias LLC: a landing page, a blog, docs and a page for each product or line. Static Astro, no UI framework, hosted on Cloudflare Workers. English for now; the i18n engine is ready for more languages.
 
 ## Develop
 
@@ -23,7 +23,7 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 | `pnpm run preview` | Serve the production build |
 | `pnpm run check` | Every quality gate (lint, types, tests and coverage, architecture, design and content checks) |
 | `pnpm run test:e2e` | Playwright end-to-end and CSP tests against `dist/` |
-| `pnpm run cf:dev` | Serve `dist/` with the Pages Functions through wrangler |
+| `pnpm run cf:dev` | Serve `dist/` as Cloudflare does, through wrangler |
 
 ## Stack
 
@@ -34,7 +34,7 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 | Search | Pagefind, built from `dist/` |
 | Quality | Biome (TS, JS, CSS), ESLint for `.astro` markup, `astro check`, Knip, dependency-cruiser, `check:kpis` design guardrails, i18n, registry and docs validators |
 | Tests | Vitest (unit, with coverage floors), Playwright (e2e and CSP) |
-| Hosting | Cloudflare Pages, Pages Functions (`functions/`) |
+| Hosting | Cloudflare Workers, static assets (`wrangler.jsonc`) |
 
 ## Where things are
 
