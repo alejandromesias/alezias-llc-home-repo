@@ -22,6 +22,9 @@ const PAGES = [
 ];
 
 test.describe('page openings', () => {
+  // Measured at rest: a block still rising would move between two measurements
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
   for (const screen of SCREENS) {
     const size = `${screen.width}x${screen.height}`;
 

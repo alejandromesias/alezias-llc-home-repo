@@ -8,6 +8,7 @@ import BrandStack from "./BrandStack.astro";
 import ContactBand from "./ContactBand.astro";
 import HomeHero from "./HomeHero.astro";
 import Services from "./Services.astro";
+import Ticker from "./Ticker.astro";
 import Workshop from "./Workshop.astro";
 
 export interface Props {
@@ -25,6 +26,7 @@ const { locale } = Astro.props;
 >
   <HomeHero locale={locale} />
   <BrandStack locale={locale} />
+  <Ticker locale={locale} />
   <Services locale={locale} />
   <AboutBand locale={locale} />
   <Workshop locale={locale} />

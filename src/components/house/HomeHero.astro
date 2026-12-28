@@ -4,7 +4,6 @@ import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
 import BigA from "./BigA.astro";
-import Ticker from "./Ticker.astro";
 
 export interface Props {
   locale: Locale;
@@ -13,7 +12,7 @@ export interface Props {
 const { locale } = Astro.props;
 ---
 
-<section class="alz-hero alz-hero--ticker">
+<section class="alz-hero">
   <svg
     class="alz-hero__planes"
     viewBox="0 0 1240 640"
@@ -46,7 +45,6 @@ const { locale } = Astro.props;
     </div>
     <div class="alz-hero__picture picture"><BigA /></div>
   </div>
-  <Ticker locale={locale} />
 </section>
 
 <style>

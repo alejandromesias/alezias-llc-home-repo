@@ -13,9 +13,12 @@ const reasons = ["tried", "yours", "honest"];
 <section class="alz-section alz-band" id="about">
   <div class="alz-wrap">
     <div class="alz-heading about__heading">
-      <h2 class="alz-title">{t(locale, "home.about.title")}</h2>
+      <div class="about__lead">
+        <h2 class="alz-title">{t(locale, "home.about.title")}</h2>
+        <p class="alz-intro">{t(locale, "home.about.text1")}</p>
+      </div>
       <div class="alz-intro about__story">
-        {[1, 2, 3].map((n) => <p>{t(locale, `home.about.text${n}`)}</p>)}
+        {[2, 3].map((n) => <p>{t(locale, `home.about.text${n}`)}</p>)}
       </div>
     </div>
     <div class="alz-grid">
@@ -34,6 +37,19 @@ const reasons = ["tried", "yours", "honest"];
 <style>
   .about__heading {
     align-items: flex-start;
+  }
+
+  /* Who the company is sits under the headline, so the two columns end at about the same height */
+  .about__lead {
+    display: flex;
+    flex: 1 1 440px;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 100%;
+  }
+
+  .about__lead p {
+    max-width: 52ch;
   }
 
   .about__story {
