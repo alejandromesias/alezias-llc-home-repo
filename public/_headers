@@ -1,5 +1,5 @@
-# Security headers for Cloudflare Pages
-# See: https://developers.cloudflare.com/pages/configuration/headers/
+# Security headers for Cloudflare
+# See: https://developers.cloudflare.com/workers/static-assets/headers/
 #
 # The main Content-Security-Policy (script-src / style-src with SHA-256 hashes,
 # img/font/connect/frame sources) is generated per page by Astro
@@ -26,3 +26,7 @@
 # Fingerprinted build assets never change.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The workers.dev addresses are for previews: keep them out of search engines.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
