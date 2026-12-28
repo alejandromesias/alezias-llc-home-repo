@@ -4,6 +4,7 @@ slug: privacy
 title: Política de privacidad
 description: Qué recopila alezias.com, para qué y cómo consultarlo. Sin formularios, sin publicidad y sin rastreo.
 isLegal: true
+effectiveDate: 2026-12-28
 order: 5
 translationKey: privacy
 ---
