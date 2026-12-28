@@ -16,22 +16,26 @@ const corePages: LlmLink[] = [
     description: 'What Alezias does.',
   },
   {
-    label: 'About',
-    path: '/about',
-    description: 'About Alezias LLC.',
+    label: 'Whiskerfolk',
+    path: '/whiskerfolk',
+    description: 'The cat shirt brand that Alezias runs.',
   },
   {
-    label: 'Services',
-    path: '/services',
-    description: 'The Alezias products and lines.',
+    label: 'AnangkeCMS',
+    path: '/anangkecms',
+    description: 'The open source content editor that Alezias develops.',
   },
   {
-    label: 'Pricing',
-    path: '/pricing',
-    description: 'Plans and pricing tiers.',
+    label: 'Zirqi',
+    path: '/zirqi',
+    description: 'Online stores that Alezias builds and looks after.',
   },
-  { label: 'Contact', path: '/contact', description: 'Contact details.' },
   { label: 'Blog', path: '/blog', description: 'Articles and updates.' },
+  {
+    label: 'Privacy Policy',
+    path: '/privacy',
+    description: 'What alezias.com collects and why.',
+  },
 ];
 
 export const GET: APIRoute = () => {

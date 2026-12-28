@@ -54,11 +54,10 @@ describe('cspSources', () => {
     expect((await load()).scriptSources).toEqual(["'self'"]);
   });
 
-  it('keeps the fixed directives (maps frame, no objects)', async () => {
+  it('keeps the fixed directives (no objects, no frames from elsewhere)', async () => {
     const csp = await load();
-    expect(csp.directives).toContain(
-      'frame-src https://www.google.com https://maps.google.com',
-    );
+    expect(csp.directives).toContain("default-src 'self'");
+    expect(csp.directives.join(' ')).not.toContain('frame-src');
     expect(csp.directives).toContain("object-src 'none'");
   });
 });

@@ -36,23 +36,6 @@ const blog = defineCollection({
     }),
 });
 
-const pageSectionSchema = z.object({
-  type: z.enum(['hero', 'cta', 'features', 'faq', 'trust']),
-  title: z.string().optional(),
-  content: z.string().optional(),
-  ctaText: z.string().optional(),
-  ctaHref: z.string().optional(),
-  items: z
-    .array(
-      z.object({
-        title: z.string().optional(),
-        description: z.string().optional(),
-        icon: z.string().optional(),
-      }),
-    )
-    .optional(),
-});
-
 const pages = defineCollection({
   loader: glob({
     pattern: '**/*.md',
@@ -64,31 +47,9 @@ const pages = defineCollection({
     slug: z.string(),
     title: z.string(),
     description: z.string(),
-    sections: z.array(pageSectionSchema).default([]),
     isLegal: z.boolean().default(false),
     /** The day a legal page starts to apply. Without it the page says that it is a draft. */
     effectiveDate: z.date().optional(),
-    order: z.number().default(0),
-    translationKey: z.string().optional(),
-  }),
-});
-
-const services = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/services',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
-  schema: z.object({
-    locale: localeSchema,
-    slug: z.string(),
-    title: z.string(),
-    description: z.string(),
-    image: z.string().optional(),
-    featured: z.boolean().default(false),
-    tags: z.array(z.string()).default([]),
-    features: z.array(z.string()).default([]),
-    priceRange: z.string().optional(),
     order: z.number().default(0),
     translationKey: z.string().optional(),
   }),
@@ -162,8 +123,6 @@ const settings = defineCollection({
     gtmId: z.string().optional(),
     umamiUrl: z.string().optional(),
     umamiId: z.string().optional(),
-    mapLatitude: z.string().optional(),
-    mapLongitude: z.string().optional(),
     orgName: z.string().optional(),
     orgEmail: z.string().optional(),
   }),
@@ -172,7 +131,6 @@ const settings = defineCollection({
 export const collections = {
   blog,
   pages,
-  services,
   settings,
   authors,
   faqs,

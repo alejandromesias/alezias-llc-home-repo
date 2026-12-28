@@ -8,9 +8,6 @@ analyticsProvider: none
 gtmId: ""
 umamiUrl: ""
 umamiId: ""
-# The contact page map stays off until real coordinates are set.
-mapLatitude: ""
-mapLongitude: ""
 orgName: "Alezias LLC"
 orgEmail: ""
 socialLinks: []

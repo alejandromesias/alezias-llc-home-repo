@@ -13,19 +13,12 @@ const PAGES = [
   '/es/anangkecms/',
   '/zirqi/',
   '/es/zirqi/',
-  '/about/',
   '/blog/',
   '/es/blog/',
   '/blog/store-that-ends-in-a-message/',
   '/es/blog/store-that-ends-in-a-message/',
-  '/services/',
-  '/services/example-line/',
-  '/pricing/',
-  '/contact/',
   '/privacy/',
   '/es/privacy/',
-  '/sections/',
-  '/pages/',
   '/404.html',
   '/es/404.html',
 ];
@@ -61,18 +54,4 @@ test.describe('content security policy', () => {
       expect(violations).toEqual([]);
     });
   }
-
-  test('contact map iframe is allowed by frame-src', async ({ page }) => {
-    const violations = await collectViolations(page);
-    await page.goto('/contact/', { waitUntil: 'networkidle' });
-    // The map is off until real coordinates are set in src/content/settings.yml; the run reports this test skipped.
-    test.skip(
-      (await page.locator('[data-map-embed]').count()) === 0,
-      'no contact map: set mapLatitude and mapLongitude in settings.yml',
-    );
-    await page.locator('[data-map-embed]').click();
-    await expect(page.locator('iframe.contact__map-frame')).toHaveCount(1);
-    await page.waitForTimeout(500);
-    expect(violations.filter((v) => v.includes('frame-src'))).toEqual([]);
-  });
 });

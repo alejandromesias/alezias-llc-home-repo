@@ -47,8 +47,6 @@ export const cspSources = {
     "img-src 'self' data: https:",
     "font-src 'self' data:",
     `connect-src ${["'self'", ...connectHosts].join(' ')}`,
-    // Contact page: click-to-load Google Maps embed.
-    'frame-src https://www.google.com https://maps.google.com',
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

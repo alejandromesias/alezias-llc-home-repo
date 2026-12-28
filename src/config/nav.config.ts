@@ -1,7 +1,6 @@
 /**
  * Navigation configuration — Centralized navigation structure
- * Defines main navigation links and footer sections
- * Used by Header and Footer components for consistent navigation
+ * The links of the bar at the top of every page
  */
 
 export interface NavItem {
@@ -17,16 +16,6 @@ export interface NavItem {
   children?: NavItem[];
 }
 
-/** Main navigation items for header */
-export const mainNav: NavItem[] = [
-  { href: '/', labelKey: 'nav.home' },
-  { href: '/about', labelKey: 'nav.about' },
-  { href: '/services', labelKey: 'nav.services' },
-  { href: '/pricing', labelKey: 'nav.pricing' },
-  { href: '/blog', labelKey: 'nav.blog' },
-  { href: '/contact', labelKey: 'nav.contact' },
-] as const;
-
 /** Links of the bar on the pages of the Alezias design system */
 export const houseNav: NavItem[] = [
   { href: '/#brands', labelKey: 'nav.brands' },
@@ -35,24 +24,3 @@ export const houseNav: NavItem[] = [
   { href: '/blog', labelKey: 'nav.blog' },
   { href: '/#contact', labelKey: 'nav.contact' },
 ];
-
-/** Footer navigation grouped by section */
-export const footerNav = {
-  /** Product and service links */
-  product: [
-    { href: '/services', labelKey: 'nav.services' },
-    { href: '/pricing', labelKey: 'nav.pricing' },
-  ] as const,
-  /** Legal pages and terms */
-  legal: [
-    { href: '/privacy', labelKey: 'footer.privacy' },
-    { href: '/terms', labelKey: 'footer.terms' },
-  ] as const,
-  /** Social media and contact links */
-  social: [
-    {
-      href: 'https://github.com/alejandromesias/alezias-llc-home-repo',
-      labelKey: 'footer.github',
-    },
-  ] as const,
-} as const;
