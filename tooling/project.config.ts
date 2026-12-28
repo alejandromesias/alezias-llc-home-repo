@@ -20,11 +20,10 @@ const config: ProjectConfig = {
       { name: 'knip', command: 'pnpm run knip' },
       { name: 'depcruise', command: 'pnpm run depcruise' },
       { name: 'comment ids', command: 'pnpm run check:comments' },
-      // The starter's own checks, for what the template does not guard: design-token guardrails, i18n key parity
-      // between locales and the component catalog (src/registry.json).
+      // The starter's own checks, for what the template does not guard: design-token guardrails and i18n key parity
+      // between locales.
       { name: 'design kpis', command: 'pnpm run check:kpis' },
       { name: 'i18n keys', command: 'pnpm run validate:i18n' },
-      { name: 'registry', command: 'pnpm run validate:registry' },
       {
         name: 'osv-scanner',
         command: 'pnpm run audit',

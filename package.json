@@ -19,7 +19,6 @@
     "type-check:ts": "node node_modules/typescript-native/bin/tsc --noEmit -p tsconfig.json",
     "check:kpis": "node scripts/check-kpis.mjs",
     "validate:i18n": "node scripts/validate-i18n.js",
-    "validate:registry": "node scripts/validate-registry.mjs",
     "format:check": "biome format",
     "test": "vitest run",
     "test:watch": "vitest",

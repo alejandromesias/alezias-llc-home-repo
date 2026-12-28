@@ -5,8 +5,7 @@
     "scripts/*.{ts,mjs}",
     "scripts/**/*.test.ts",
     "tooling/**/*.{ts,mjs,cjs}",
-    "vitest.*.ts",
-    "src/components/**/index.ts"
+    "vitest.*.ts"
   ],
   "ignoreDependencies": [
     "@swc/core",

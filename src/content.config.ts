@@ -55,59 +55,6 @@ const pages = defineCollection({
   }),
 });
 
-const authors = defineCollection({
-  loader: glob({
-    pattern: '**/*.json',
-    base: './src/content/authors',
-    generateId: ({ entry }) => entry.replace(/\.json$/, ''),
-  }),
-  schema: z.object({
-    name: z.string(),
-    bio: z.string(),
-    avatar: z.string().optional(),
-    social: z
-      .object({
-        twitter: z.string().optional(),
-        github: z.string().optional(),
-        linkedin: z.string().optional(),
-        email: z.string().optional(),
-      })
-      .optional(),
-  }),
-});
-
-const faqs = defineCollection({
-  loader: glob({
-    pattern: '**/*.json',
-    base: './src/content/faqs',
-    generateId: ({ entry }) => entry.replace(/\.json$/, ''),
-  }),
-  schema: z.object({
-    question: z.string(),
-    answer: z.string(),
-    category: z.string().optional(),
-    order: z.number().default(0),
-    locale: localeSchema,
-  }),
-});
-
-const stack = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/stack',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    version: z.string(),
-    url: z.url(),
-    icon: z.string(),
-    colorOklch: z.string(),
-    order: z.number().default(0),
-  }),
-});
-
 const settings = defineCollection({
   loader: glob({
     pattern: 'settings.yml',
@@ -132,7 +79,4 @@ export const collections = {
   blog,
   pages,
   settings,
-  authors,
-  faqs,
-  stack,
 };

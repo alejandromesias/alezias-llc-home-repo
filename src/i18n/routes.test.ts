@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  detectLocale,
-  localePrefix,
-  localesFor,
-  resolveRoute,
-  stripLocale,
-} from './routes';
+import { localePrefix, localesFor, resolveRoute, stripLocale } from './routes';
 
 // English is the default locale and has no URL prefix ; Spanish lives under /es.
 describe('localePrefix', () => {
@@ -56,12 +50,5 @@ describe('localesFor', () => {
   it('gives the default language alone for the other pages', () => {
     expect(localesFor('/about')).toEqual(['en']);
     expect(localesFor('/es')).toEqual(['en']);
-  });
-});
-
-describe('detectLocale', () => {
-  it('detects the default locale for unprefixed paths', () => {
-    expect(detectLocale('/blog')).toBe('en');
-    expect(detectLocale('')).toBe('en');
   });
 });
