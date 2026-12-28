@@ -6,7 +6,7 @@ title: About Alezias
 description: "Placeholder: who Alezias is and what it does. Replace before launch."
 sections:
   - type: hero
-    title: Where online brands are built, housed and scaled
+    title: We build online stores and the tools behind them
     content: "Placeholder copy: a short paragraph about Alezias LLC goes here."
   - type: features
     title: What we do
