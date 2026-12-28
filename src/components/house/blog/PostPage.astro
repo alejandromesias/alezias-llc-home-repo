@@ -242,8 +242,8 @@ const others = (await getPosts(locale))
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--space-6) var(--space-8);
-    padding-block: clamp(var(--space-4), min(5vw, 5svh), 72px)
-      clamp(var(--space-7), 6vw, 84px);
+    padding-block: clamp(var(--space-4), min(3vw, 5svh), 40px)
+      var(--section-space);
   }
 
   .body__contents {
@@ -337,7 +337,7 @@ const others = (await getPosts(locale))
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3) var(--space-7);
-    padding-block: clamp(36px, 4.4vw, 60px);
+    padding-block: var(--section-space);
   }
 
   .band__in p {
