@@ -1,66 +1,33 @@
 ---
-import type { ImageMetadata } from "astro";
-import anangkecms from "../../assets/house/card-anangkecms.svg";
-import letter from "../../assets/house/post-letter-a.svg";
-import message from "../../assets/house/post-store-to-message.svg";
+/** The newest posts of the blog. Without a published post there is no section. */
 import { t } from "../../i18n/ui";
+import { getPosts } from "../../lib/blog";
 import type { Locale } from "../../lib/site-config";
-import { formatDate } from "../../lib/utils";
-
-interface Post {
-  id: string;
-  theme: string;
-  brand: string;
-  minutes: number;
-  cover: ImageMetadata;
-  /** Missing while the post is a draft. */
-  published?: Date;
-}
+import PostCard from "./blog/PostCard.astro";
 
 export interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const posts: Post[] = [
-  { id: "message", theme: "zirqi", brand: "Zirqi", minutes: 3, cover: message },
-  { id: "letter", theme: "alezias", brand: "Alezias", minutes: 4, cover: letter },
-  {
-    id: "commit",
-    theme: "anangkecms",
-    brand: "AnangkeCMS",
-    minutes: 5,
-    cover: anangkecms,
-  },
-];
-// A draft stays off the page, and so does the whole section until one post is published.
-const published = posts.filter((post) => post.published);
+const posts = (await getPosts(locale)).slice(0, 3);
 ---
 
-{
-  published.length > 0 && (
-    <section class="alz-section">
-      <div class="alz-wrap">
-        <h2 class="alz-title">{t(locale, "home.posts.title")}</h2>
-        <div class="alz-grid alz-rise">
-          {
-            published.map(({ id, theme, brand, minutes, cover, published: date }) => (
-              <article class="alz-postcard">
-                <div class="alz-postcard__picture">
-                  <img src={cover.src} width="288" height="200" alt="" />
-                </div>
-                <p class="alz-postmeta">
-                  <strong data-theme={theme}>{brand}</strong>
-                  {date && <span>{formatDate(date, locale)}</span>}
-                  <span>{minutes} min</span>
-                </p>
-                <h3 class="alz-item-title">{t(locale, `home.posts.${id}.title`)}</h3>
-                <p>{t(locale, `home.posts.${id}.text`)}</p>
-              </article>
-            ))
-          }
+{posts.length > 0 && (
+  <section class="alz-section">
+    <div class="alz-wrap">
+      <h2 class="alz-title">{t(locale, "home.posts.title")}</h2>
+      {posts.length === 1 ? (
+        <div class="alz-rise">
+          <PostCard post={posts[0]} locale={locale} first />
         </div>
-      </div>
-    </section>
-  )
-}
+      ) : (
+        <div class="alz-grid alz-rise">
+          {posts.map((post) => (
+            <PostCard post={post} locale={locale} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}

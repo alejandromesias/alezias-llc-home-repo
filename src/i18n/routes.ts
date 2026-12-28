@@ -28,6 +28,7 @@ const TRANSLATED_PATHS: ReadonlySet<string> = new Set([
   '/whiskerfolk',
   '/anangkecms',
   '/zirqi',
+  '/blog',
   '/privacy',
 ]);
 
@@ -36,7 +37,8 @@ const TRANSLATED_PATHS: ReadonlySet<string> = new Set([
  * Links between languages and hreflang tags use it, so they never point to a page that does not exist.
  */
 export function localesFor(contentPath: string): readonly Locale[] {
-  return TRANSLATED_PATHS.has(contentPath)
+  // Every post is published in all the languages.
+  return TRANSLATED_PATHS.has(contentPath) || contentPath.startsWith('/blog/')
     ? SITE_CONFIG.locales
     : [SITE_CONFIG.defaultLocale];
 }

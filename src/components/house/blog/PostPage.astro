@@ -1,0 +1,341 @@
+---
+/** One post, in the colors of the brand it is about. */
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { BRANDS } from "../../../config/brands.config";
+import { resolveRoute } from "../../../i18n/routes";
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import { getPosts, postPath, type BlogPost } from "../../../lib/blog";
+import { canonicalUrl } from "../../../lib/seo";
+import type { Locale } from "../../../lib/site-config";
+import { formatDate } from "../../../lib/utils";
+import Arrow from "../Arrow.astro";
+import PostCard from "./PostCard.astro";
+import PostQuote from "./PostQuote.astro";
+
+export interface Props {
+  post: BlogPost;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const { title, description, author, brand, minutes, publishDate, screenshot } =
+  post.data;
+const { name, path: brandPath } = BRANDS[brand];
+const path = postPath(post);
+const updated = post.data.updatedAt ?? publishDate;
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
+const others = (await getPosts(locale))
+  .filter(({ id }) => id !== post.id)
+  .slice(0, 3);
+---
+
+<HouseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  path={path}
+  theme={brand}
+  shareImage={screenshot?.src}
+  article={{
+    publishedTime: publishDate.toISOString(),
+    modifiedTime: updated.toISOString(),
+    author,
+  }}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: publishDate.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { "@type": "Person", name: author },
+    mainEntityOfPage: canonicalUrl(locale, path),
+    inLanguage: locale,
+  }}
+>
+  <article>
+    <header class:list={["alz-dark head", { "head--picture": screenshot }]}>
+      <div class="alz-wrap head__in">
+        <nav class="head__where" aria-label={t(locale, "blog.breadcrumb")}>
+          <a href={resolveRoute(locale, "/blog")}>{t(locale, "nav.blog")}</a>
+          <span aria-hidden="true">/</span>
+          <a href={resolveRoute(locale, brandPath)}>{name}</a>
+        </nav>
+        <h1 class="alz-post">{title}</h1>
+        <p class="head__about">{description}</p>
+        <p class="head__by">
+          <strong>{author}</strong>
+          <time datetime={publishDate.toISOString().slice(0, 10)}>
+            {formatDate(publishDate, locale)}
+          </time>
+          <span>
+            {t(locale, "blog.minutesRead").replace("{n}", String(minutes))}
+          </span>
+        </p>
+      </div>
+    </header>
+    {screenshot && (
+      <div class="alz-wrap screenshot alz-reveal">
+        <div class="alz-browser">
+          <div class="alz-browser__address">{screenshot.address}</div>
+          <Image
+            src={screenshot.src}
+            alt={screenshot.alt}
+            width={1456}
+            sizes="(max-width: 1000px) 92vw, 920px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    )}
+    <div class="alz-wrap body">
+      <nav class="alz-contents body__contents" aria-labelledby="post-contents">
+        <h2 id="post-contents">{t(locale, "blog.contents")}</h2>
+        {sections.map(({ slug, text }) => (
+          <a href={`#${slug}`}>{text}</a>
+        ))}
+      </nav>
+      <div class="body__text">
+        <Content components={{ blockquote: PostQuote }} />
+        <footer class="author">
+          <svg
+            class="author__mark"
+            viewBox="-190 -201 750 740"
+            aria-hidden="true"
+          >
+            <path
+              fill="var(--white)"
+              d="M185 0L370 338H277L185 170L93 338H0Z"
+            ></path>
+            <path
+              fill="var(--emerald)"
+              d="M185 214L228 292.6V338H142V292.6Z"
+            ></path>
+          </svg>
+          <p>
+            <strong>{author}</strong>
+            <br />
+            {t(locale, "blog.author")}
+          </p>
+        </footer>
+      </div>
+    </div>
+  </article>
+  {brand === "zirqi" && (
+    <section class="band">
+      <div class="alz-wrap band__in">
+        <p class="alz-title">{t(locale, "blog.zirqi.title")}</p>
+        <a class="alz-btn" href={resolveRoute(locale, brandPath)}>
+          {t(locale, "blog.zirqi.button")}
+          <Arrow />
+        </a>
+      </div>
+    </section>
+  )}
+  {others.length > 0 && (
+    <section class="alz-section alz-band">
+      <div class="alz-wrap">
+        <h2 class="alz-title">{t(locale, "blog.more")}</h2>
+        <div class="alz-grid alz-rise">
+          {others.map((other) => (
+            <PostCard post={other} locale={locale} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</HouseLayout>
+
+<style>
+  .head {
+    background: var(--bar);
+  }
+
+  .head__in {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .head--picture .head__in {
+    padding-bottom: clamp(100px, 13vw, 180px);
+  }
+
+  .head__where {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .head__where a {
+    margin-inline: -6px;
+    padding: 10px 6px;
+    color: var(--on-bar);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .head__where a:last-child {
+    color: var(--accent);
+  }
+
+  .head__where a:hover {
+    color: var(--white);
+    text-decoration-thickness: 3px;
+  }
+
+  .head h1 {
+    max-width: 20ch;
+    font-size: clamp(36px, 4.6vw, 60px);
+  }
+
+  .head__about {
+    max-width: 58ch;
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.55;
+  }
+
+  .head__by {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-size: 16px;
+  }
+
+  .head__by strong {
+    color: var(--white);
+  }
+
+  .screenshot {
+    margin-top: calc(-1 * clamp(76px, 10vw, 140px));
+  }
+
+  .screenshot .alz-browser {
+    max-width: 920px;
+  }
+
+  .screenshot :global(img) {
+    height: auto;
+  }
+
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6) var(--space-8);
+    padding-block: clamp(var(--space-6), 5vw, 72px)
+      clamp(var(--space-7), 6vw, 84px);
+  }
+
+  .body__contents {
+    flex: 1 1 220px;
+    max-width: 300px;
+  }
+
+  .body__text {
+    flex: 999 1 520px;
+    min-width: 0;
+    max-width: 68ch;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .body__text > :global(p:first-child) {
+    font-size: 22px;
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .body__text > :global(h2) {
+    margin-top: var(--space-3);
+    font-size: clamp(26px, 2.6vw, 32px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .body__text :global(strong) {
+    color: var(--ink);
+  }
+
+  .body__text :global(a) {
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  .body__text > :global(ol) {
+    counter-reset: item;
+  }
+
+  .body__text > :global(ol > li) {
+    counter-increment: item;
+    position: relative;
+    padding: var(--space-2) 0 var(--space-2) 42px;
+    border-top: 1px solid var(--line);
+  }
+
+  .body__text > :global(ol > li::before) {
+    content: counter(item);
+    position: absolute;
+    left: 0;
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--ink);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .author__mark {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    background: var(--navy);
+  }
+
+  .band {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .band__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-7);
+    padding-block: clamp(36px, 4.4vw, 60px);
+  }
+
+  .band__in p {
+    max-width: 22ch;
+    color: var(--on-accent);
+  }
+
+  @media (min-width: 960px) {
+    .body__contents {
+      position: sticky;
+      top: calc(var(--bar-height) + var(--space-4));
+    }
+  }
+</style>

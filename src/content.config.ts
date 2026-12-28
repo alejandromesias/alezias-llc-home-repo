@@ -3,6 +3,7 @@ import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { brandIds } from './config/brands.config';
 import { docTypes } from './config/docs.config';
 import { i18nConfig } from './config/i18n.config';
 
@@ -15,28 +16,27 @@ const blog = defineCollection({
     base: './src/content/blog',
     generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    locale: localeSchema,
-    publishDate: z.date(),
-    updatedAt: z.coerce.date().optional(),
-    draft: z.boolean().default(false),
-    featured: z.boolean().default(false),
-    tags: z.array(z.string()).default([]),
-    author: z.string().default('Admin'),
-    authorId: z.string().optional(),
-    uid: z
-      .string()
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-      .optional(),
-    faqs: z
-      .array(z.object({ question: z.string(), answer: z.string() }))
-      .optional(),
-    toc: z.boolean().optional(),
-    svgSlug: z.string().optional(),
-    translationKey: z.string().optional(),
-  }),
+  // A post and its translation have the same file name: a-post.mdx and es/a-post.mdx.
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      locale: localeSchema,
+      publishDate: z.date(),
+      updatedAt: z.date().optional(),
+      draft: z.boolean().default(false),
+      author: z.string(),
+      /** Gives the post its colors. */
+      brand: z.enum(brandIds),
+      /** Minutes it takes to read. */
+      minutes: z.number().int().positive(),
+      /** The drawing on its card. */
+      cover: image(),
+      /** A real screen shown at the top of the post, and when the post is shared. */
+      screenshot: z
+        .object({ src: image(), alt: z.string(), address: z.string() })
+        .optional(),
+    }),
 });
 
 const docs = defineCollection({

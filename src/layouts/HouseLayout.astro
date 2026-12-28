@@ -10,7 +10,7 @@ import shareEs from "../assets/house/share-es.png";
 import LegalFooter from "../components/house/LegalFooter.astro";
 import TopBar from "../components/house/TopBar.astro";
 import Analytics from "../components/layout/Analytics.astro";
-import SEO from "../components/seo/SEO.astro";
+import SEO, { type SEOArticle } from "../components/seo/SEO.astro";
 import { t } from "../i18n/ui";
 import type { Locale } from "../lib/site-config";
 import "../styles/global.css";
@@ -27,6 +27,10 @@ export interface Props {
   /** Off for a page that search engines and the site search should leave out, such as the 404. */
   searchable?: boolean;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
+  /** Author and dates, on a page that is an article. */
+  article?: SEOArticle;
+  /** Describes the page to search engines. The website itself without it. */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -37,6 +41,8 @@ const {
   searchable = true,
   theme = "alezias",
   shareImage,
+  article,
+  jsonLd,
 } = Astro.props;
 // Both are 1200x630, the size the tags give when there is no other.
 const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs };
@@ -64,6 +70,8 @@ const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs
       path={path}
       ogImage={(shareImage ?? companyPicture[locale]).src}
       ogImageSize={shareImage}
+      article={article}
+      jsonLd={jsonLd}
     />
   </head>
   <body class="alz" data-theme={theme}>

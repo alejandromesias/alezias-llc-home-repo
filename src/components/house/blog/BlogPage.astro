@@ -1,0 +1,100 @@
+---
+/** The list of posts. Every language renders this one component, with its own strings and posts. */
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import { getPosts } from "../../../lib/blog";
+import type { Locale } from "../../../lib/site-config";
+import PostCard from "./PostCard.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const [newest, ...others] = await getPosts(locale);
+---
+
+<HouseLayout
+  title={t(locale, "blog.title")}
+  description={t(locale, "blog.intro")}
+  locale={locale}
+  path="/blog"
+>
+  <section class="alz-band head">
+    <svg class="head__planes" viewBox="0 0 1240 300" aria-hidden="true">
+      <path
+        class="p"
+        d="M1010 0h150L996 300H846zM1340 0h240l-164 300h-240z"
+      ></path>
+      <path class="l" d="M950 0L786 300"></path>
+    </svg>
+    <div class="alz-wrap head__in">
+      <h1 class="alz-page">{t(locale, "blog.title")}</h1>
+      <p class="alz-intro">{t(locale, "blog.intro")}</p>
+    </div>
+  </section>
+  <section class="posts">
+    <div class="alz-wrap posts__in">
+      {newest && <PostCard post={newest} locale={locale} heading="h2" first />}
+      {others.length > 0 && (
+        <div class="alz-grid alz-rise">
+          {others.map((post) => (
+            <PostCard post={post} locale={locale} heading="h2" />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</HouseLayout>
+
+<style>
+  .head {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .head__planes {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 620px);
+    height: 100%;
+    min-width: 1240px;
+    overflow: visible;
+    animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
+  }
+
+  .head__planes .p {
+    fill: color-mix(in srgb, var(--band), var(--ink) 5%);
+  }
+
+  .head__planes .l {
+    fill: none;
+    stroke: var(--line-strong);
+  }
+
+  .head__in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: clamp(var(--space-6), 5vw, var(--space-7));
+  }
+
+  .head__in p {
+    max-width: 58ch;
+  }
+
+  .posts__in {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block: clamp(var(--space-5), 4vw, 52px)
+      clamp(var(--space-7), 7vw, 100px);
+  }
+
+  @media (max-width: 760px) {
+    .head__planes {
+      display: none;
+    }
+  }
+</style>

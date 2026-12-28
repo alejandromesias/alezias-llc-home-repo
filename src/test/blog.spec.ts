@@ -1,83 +1,56 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('blog listing + detail', () => {
-  test('blog listing shows at least one post card', async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.goto('/blog', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('.blog-card').first()).toBeVisible({
-      timeout: 30_000,
-    });
-  });
+const POST = '/blog/store-that-ends-in-a-message/';
 
-  test('clicking a blog card navigates to the post', async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.goto('/blog', { waitUntil: 'domcontentloaded' });
-    const firstCardLink = page.locator('.blog-card__title a').first();
-    await expect(firstCardLink).toBeVisible({ timeout: 30_000 });
-    await firstCardLink.click();
-    await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
-  });
-
-  test('blog detail page exposes share buttons', async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.goto('/blog/welcome', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
-    // The native-share button stays hidden where navigator.share is missing
-    // (e.g. headless Chromium); the copy-link button is always shown.
-    await expect(page.locator('.share-buttons [data-share-copy]')).toBeVisible({
-      timeout: 30_000,
-    });
-  });
-});
-
-test.describe('blog tag + pagination routes', () => {
-  test('tag page only lists posts carrying that tag', async ({ page }) => {
-    test.setTimeout(60_000);
-    // Every card on a tag page carries the tag. The placeholder content has one post (welcome, tagged "news");
-    // add a negative case (a post without the tag must be absent) once there is a second post.
-    const response = await page.goto('/blog/tag/news', {
-      waitUntil: 'domcontentloaded',
-    });
-    expect(response?.status()).toBe(200);
-
-    const cards = page.locator('.blog-card');
-    await expect(cards.first()).toBeVisible({ timeout: 30_000 });
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(0);
-
-    for (let i = 0; i < count; i++) {
-      const tagLinks = cards.nth(i).locator('.blog-tags a');
-      await expect(tagLinks.filter({ hasText: /^news$/i })).toHaveCount(1);
-    }
-
-    await expect(
-      page.locator('.blog-card__title a[href="/blog/welcome"]'),
-    ).toHaveCount(1);
-
-    await expect(page.locator('.blog-list__count')).toContainText(
-      `${count} article`,
+test.describe('blog', () => {
+  test('a card opens its post, and the post links back to the list and its brand', async ({
+    page,
+  }) => {
+    await page.goto('/blog/');
+    await page.locator('.alz-postcard').first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'The store that ends in a message',
     );
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
     await expect(
-      page.locator('.blog-list__tags a[aria-current="page"]'),
-    ).toHaveText(/news/i);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      breadcrumb.getByRole('link', { name: 'Zirqi' }),
+    ).toHaveAttribute('href', '/zirqi');
+    await breadcrumb.getByRole('link', { name: 'Blog' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Notes from the workshop',
+    );
+  });
+
+  test('a post opens in the other language and says so to search engines', async ({
+    page,
+  }) => {
+    await page.goto(POST);
+    await expect(page.locator('link[hreflang="es"]')).toHaveAttribute(
       'href',
-      /\/blog\/tag\/news$/,
+      /\/es\/blog\/store-that-ends-in-a-message$/,
     );
+    await page.getByRole('link', { name: 'Español' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'La tienda que termina en un mensaje',
+    );
+    await expect(
+      page.getByRole('navigation', { name: 'Principal' }).getByText('Blog'),
+    ).toHaveAttribute('aria-current', 'page');
   });
 
-  test('tag links on cards point at static tag routes', async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.goto('/blog', { waitUntil: 'domcontentloaded' });
-    const tagLink = page.locator('.blog-card .blog-tags a').first();
-    await expect(tagLink).toBeVisible({ timeout: 30_000 });
-    const href = await tagLink.getAttribute('href');
-    expect(href).toMatch(/^\/blog\/tag\/[a-z0-9-]+$/);
+  test('the contents of a post lead to its headings', async ({ page }) => {
+    await page.goto(POST);
+    const contents = page.getByRole('navigation', { name: 'In this post' });
+    await expect(contents.getByRole('link')).toHaveCount(4);
+    await contents.getByRole('link', { name: 'Under the counter' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Under the counter' }),
+    ).toBeInViewport();
+  });
 
-    await tagLink.click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
-    await expect(page.locator('.blog-card').first()).toBeVisible({
-      timeout: 30_000,
-    });
+  test('the feed links to the post', async ({ request }) => {
+    const feed = await (await request.get('/rss.xml')).text();
+    expect(feed).toContain('/blog/store-that-ends-in-a-message');
   });
 });

@@ -25,7 +25,7 @@ describe('resolveRoute', () => {
   });
 
   it('adds the leading slash when it is missing', () => {
-    expect(resolveRoute('en', 'blog/welcome')).toBe('/blog/welcome');
+    expect(resolveRoute('en', 'blog/a-post')).toBe('/blog/a-post');
   });
 });
 

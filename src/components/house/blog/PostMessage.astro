@@ -1,0 +1,18 @@
+---
+/** A message exactly as it is sent, line breaks included. */
+export interface Props {
+  text: string;
+  /** The language of the message, which can differ from the one of the post. */
+  lang: string;
+}
+
+const { text, lang } = Astro.props;
+---
+
+<pre class="alz-code message" lang={lang}>{text}</pre>
+
+<style>
+  .message {
+    white-space: pre-wrap;
+  }
+</style>

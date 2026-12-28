@@ -81,14 +81,11 @@ Collection-bound blocks. Compose primitives + the patterns in `patterns.md`.
 
 | Component | Path | Props | Notes |
 | --- | --- | --- | --- |
-| BlogCard | `blog/BlogCard.astro` | `post`, `variant` (grid\|list), `locale`, `headingLevel` | Card scaffold + monochrome cover. |
-| ArticleHero | `blog/ArticleHero.astro` | `post`, `locale` | Editorial post header + full-width banner. |
-| RelatedPosts | `blog/RelatedPosts.astro` | `currentPost`, `allPosts`, `limit`, `locale` | Grid of BlogCards. |
-| ShareButtons | `blog/ShareButtons.astro` | `url`, `title`, `locale` | Native share + copy-link feedback + socials. |
-| BlogImageSVG | `blog/BlogImageSVG.astro` | `slug`, `title` | Deterministic monochrome cover (no inline color). |
-| TagList | `blog/TagList.astro` | `tags`, `basePath`, `locale` | Tag pills linking to `/blog/tag/<slug>`. |
-| BlogListing | `blog/BlogListing.astro` | `locale`, `posts`, `featured`, `totalCount`, `currentPage`, `totalPages`, `tags`, `currentTag` | Blog index body (tag bar, featured, grid, pagination) shared by `/blog`, `/blog/page/N`, `/blog/tag/<slug>`. |
-| TableOfContents | `blog/TableOfContents.astro` | `headings`, `layout` (inline\|sidebar), `maxDepth`, `minHeadings` | — |
+| PostCard | `house/blog/PostCard.astro` | `post`, `locale`, `first`, `heading` | A post in a list. `first` is the wide card that opens it. |
+| PostQuote | `house/blog/PostQuote.astro` | — | What a Markdown quote of a post turns into. |
+| PostNote | `house/blog/PostNote.astro` | `title` | A note beside the text of a post. |
+| PostMessage | `house/blog/PostMessage.astro` | `text`, `lang` | A message with its line breaks. |
+| PostPicture | `house/blog/PostPicture.astro` | `src`, `alt`, `caption` | Narrow picture on the brand's tint. |
 | ServiceCard | `services/ServiceCard.astro` | `service`, `locale`, `headingLevel` | Icon badge + price pill + checklist. |
 
 ## Rules

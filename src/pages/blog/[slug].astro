@@ -1,25 +1,16 @@
 ---
-import BlogLayout from "../../layouts/BlogLayout.astro";
-import { getCollection, getEntry, render } from "astro:content";
-import type { CollectionEntry } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import PostPage from "../../components/house/blog/PostPage.astro";
+import { defaultLocale } from "../../config/i18n.config";
+import { getPosts, type BlogPost } from "../../lib/blog";
 
-export async function getStaticPaths() {
-  const allPosts: CollectionEntry<"blog">[] = await getCollection("blog");
-  return allPosts
-    .filter((p) => p.data.locale === "en" && !p.data.draft)
-    .map((post) => ({
-      params: { slug: post.id },
-    }));
-}
+export const getStaticPaths = (async () =>
+  (await getPosts(defaultLocale)).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))) satisfies GetStaticPaths;
 
-const { slug } = Astro.params as { slug: string };
-const post = await getEntry("blog", slug);
-if (!post) return new Response(null, { status: 404 });
-
-const locale = "en";
-const { Content, headings } = await render(post);
+const { post } = Astro.props as { post: BlogPost };
 ---
 
-<BlogLayout post={post} locale={locale} headings={headings}>
-  <Content />
-</BlogLayout>
+<PostPage post={post} locale={defaultLocale} />

@@ -1,0 +1,71 @@
+---
+title: "La tienda que termina en un mensaje"
+description: "Por qué el final de una tienda de Zirqi es una conversación de WhatsApp, explicado con una marca de café que no existe."
+locale: "es"
+publishDate: 2026-12-28
+author: "Alejandro Mesías"
+brand: "zirqi"
+minutes: 3
+cover: "../../../assets/house/post-store-to-message.svg"
+screenshot:
+  src: "../../../assets/zirqi/madrugal-home.jpg"
+  alt: "Página de inicio de Madrugal, la tienda de café de ejemplo"
+  address: "madrugal.zirqi.com"
+---
+
+import cart from "../../../assets/zirqi/madrugal-cart.jpg";
+import PostMessage from "../../../components/house/blog/PostMessage.astro";
+import PostNote from "../../../components/house/blog/PostNote.astro";
+import PostPicture from "../../../components/house/blog/PostPicture.astro";
+
+Madrugal vende diez cafés en tres tamaños. Tiene logo, catálogo, carrito y envío gratis desde $30. Lo que no tiene es café, porque inventamos la marca para probar una idea.
+
+## El chat ya funciona
+
+En muchos negocios pequeños del Ecuador la venta ya ocurre por WhatsApp. Alguien ve una foto, pregunta el precio, pregunta si queda y acuerda la entrega. La gente confía porque hay una persona al otro lado.
+
+Lo cansado viene antes. ¿Cuánto cuesta? ¿Qué tamaños hay? ¿Entregan en el valle? Las mismas tres preguntas, de la mañana a la noche, a gente que quizá solo está mirando.
+
+Entonces repartimos el trabajo. La tienda responde las preguntas. La persona conserva la conversación.
+
+<PostPicture
+  src={cart}
+  alt="Carrito de la tienda de ejemplo con una funda de café, el total y un botón para enviar el pedido por WhatsApp"
+  caption="El carrito. El último botón no pide una tarjeta. Abre un chat."
+/>
+
+## Qué recibe el dueño
+
+El botón escribe el mensaje por el cliente: producto, tamaño, cantidad y total. Solo falta pulsar enviar.
+
+<PostMessage
+  lang="es"
+  text={`¡Hola Madrugal! Quiero hacer este pedido:
+
+1 × Loja (250 g)
+$9.50
+
+Total: $9.50`}
+/>
+
+El dueño lee un mensaje en lugar de doce. Revisa si hay, acuerda el pago y envía el café como siempre lo ha hecho.
+
+> La tienda responde las preguntas. La persona conserva la conversación.
+
+## Qué pasa cuando el negocio crece
+
+Un chat tiene un límite, y un buen mes lo encuentra. Por eso la forma de pagar es una pieza aparte, que se cambia sin tocar el resto.
+
+1. **WhatsApp.** El primer día, sin contratar nada.
+2. **Un botón de pago local**, como Payphone o Deuna, cuando confirmar transferencias toma demasiado.
+3. **Shopify**, cuando hay inventario y envíos que coordinar.
+
+<PostNote title="Pruébelo">
+  La tienda está abierta en [madrugal.zirqi.com](https://madrugal.zirqi.com/). Todo funciona, menos el café.
+</PostNote>
+
+## Detrás del mostrador
+
+Madrugal está construida con Astro. Sus páginas están terminadas antes de que alguien las visite, así que no hay una base de datos que esperar ni que proteger. El catálogo vive en archivos, y por eso también estamos construyendo [un editor para ellos](/es/anangkecms).
+
+Si su negocio ya vende por chat, lo difícil está hecho. Lo que falta es ponerle una puerta al chat.

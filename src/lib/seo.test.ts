@@ -11,8 +11,8 @@ import {
 describe('canonicalUrl', () => {
   it('joins the site URL and the path, without a trailing slash', () => {
     expect(canonicalUrl('en', '/about/')).toBe('https://alezias.com/about');
-    expect(canonicalUrl('en', '/blog/welcome')).toBe(
-      'https://alezias.com/blog/welcome',
+    expect(canonicalUrl('en', '/blog/a-post')).toBe(
+      'https://alezias.com/blog/a-post',
     );
   });
 

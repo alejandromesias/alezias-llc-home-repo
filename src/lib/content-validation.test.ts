@@ -62,6 +62,21 @@ describe('validateCollection', () => {
 });
 
 describe('repository content', () => {
+  it('has every blog post in all the languages, under the same file name', async () => {
+    const posts = await loadCollection(`${CONTENT_DIR}blog`);
+    const names = (locale: string) =>
+      posts
+        .filter(({ data }) => data.locale === locale)
+        // A draft in one language only would leave a link to a missing page.
+        .map(({ id, data }) => {
+          const name = id.replace(`${locale}/`, '');
+          return String(data.draft) === 'true' ? `${name} (draft)` : name;
+        })
+        .toSorted();
+    expect(names('en').length).toBeGreaterThan(0);
+    expect(names('es')).toEqual(names('en'));
+  });
+
   it.each(COLLECTIONS)(
     '%s has no duplicate ids, uids, slugs or translation keys',
     async (name) => {

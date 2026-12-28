@@ -1,0 +1,71 @@
+---
+title: "The store that ends in a message"
+description: "Why the checkout of a Zirqi store is a WhatsApp conversation, explained with a coffee brand that does not exist."
+locale: "en"
+publishDate: 2026-12-28
+author: "Alejandro Mesías"
+brand: "zirqi"
+minutes: 3
+cover: "../../assets/house/post-store-to-message.svg"
+screenshot:
+  src: "../../assets/zirqi/madrugal-home.jpg"
+  alt: "Home page of Madrugal, the demo coffee store"
+  address: "madrugal.zirqi.com"
+---
+
+import cart from "../../assets/zirqi/madrugal-cart.jpg";
+import PostMessage from "../../components/house/blog/PostMessage.astro";
+import PostNote from "../../components/house/blog/PostNote.astro";
+import PostPicture from "../../components/house/blog/PostPicture.astro";
+
+Madrugal sells ten coffees in three sizes. It has a logo, a catalog, a cart and free shipping from $30. What it does not have is coffee, because we invented the brand to test an idea.
+
+## The chat already works
+
+In many small shops in Ecuador the sale already happens on WhatsApp. Somebody sees a photo, asks the price, asks if there is any left, and agrees on the delivery. People trust it because there is a person on the other side.
+
+The tiring part comes before that. How much is it? What sizes are there? Do you deliver to the valley? The same three questions, from morning to night, to people who may only be looking.
+
+So we split the work. The store answers the questions. The person keeps the conversation.
+
+<PostPicture
+  src={cart}
+  alt="Cart of the demo store with one bag of coffee, the total, and a button to send the order by WhatsApp"
+  caption="The cart. The last button does not ask for a card. It opens a chat."
+/>
+
+## What the owner receives
+
+The button writes the message for the customer: product, size, quantity and total. They only have to press send.
+
+<PostMessage
+  lang="es"
+  text={`¡Hola Madrugal! Quiero hacer este pedido:
+
+1 × Loja (250 g)
+$9.50
+
+Total: $9.50`}
+/>
+
+The owner reads one message in place of twelve. They check the stock, agree on payment and send the coffee the way they always have.
+
+> The store answers the questions. The person keeps the conversation.
+
+## What happens when the shop grows
+
+A chat has a limit, and a good month finds it. That is why the way of paying is a separate piece that can be changed without touching the rest.
+
+1. **WhatsApp.** The first day, with nothing to sign up for.
+2. **A local payment button**, such as Payphone or Deuna, when confirming transfers takes too long.
+3. **Shopify**, when there is inventory and shipping to coordinate.
+
+<PostNote title="Try it yourself">
+  The store is open at [madrugal.zirqi.com](https://madrugal.zirqi.com/). Everything works except the coffee.
+</PostNote>
+
+## Under the counter
+
+Madrugal is built with Astro. Its pages are finished before anyone visits, so there is no database to wait for or to protect. The catalog lives in files, and that is the reason we are also building [an editor for them](/anangkecms).
+
+If your shop already sells by chat, you have done the hard part. The rest is giving the chat a door.
