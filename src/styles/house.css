@@ -1444,7 +1444,7 @@ html:has(.alz-bar--sticky) {
   }
   .alz-stack__body {
     gap: var(--space-3);
-    padding-block: var(--space-3) var(--space-4);
+    padding-block: var(--space-2) var(--space-3);
   }
   .alz-stack__text {
     gap: 10px;
