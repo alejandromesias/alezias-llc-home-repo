@@ -61,6 +61,22 @@ test.describe('home page', () => {
     await expect(page.getByText('Draft', { exact: true })).toHaveCount(0);
   });
 
+  test('the small links are large enough for a finger on a phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/whiskerfolk/');
+    const links = page.locator(
+      '.alz-footer a, .alz-bar__lang a, .alz-product a',
+    );
+    await expect(links).toHaveCount(11);
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   test('the phone menu closes over the section it opens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');

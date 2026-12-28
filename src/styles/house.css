@@ -40,7 +40,7 @@
   color: var(--ink);
 }
 .alz a:hover {
-  color: var(--deep-green);
+  color: var(--link-hover);
 }
 .alz :focus-visible {
   outline: 3px solid var(--focus);
@@ -544,6 +544,9 @@
   width: 100%;
 }
 .alz-product a {
+  /* A finger reaches the link above and below its line, and the spacing stays the same */
+  padding-block: 10px;
+  margin-block: -10px;
   font-size: 18px;
   font-weight: 700;
   text-decoration: underline;
@@ -1018,6 +1021,17 @@ html:has(.alz-bar--sticky) {
   .alz-bar__in > nav {
     display: none;
   }
+  /* Wide enough for a finger, with the letters still close to the line between them */
+  .alz-bar__lang > * {
+    min-width: 44px;
+    padding-inline: 9px;
+  }
+  .alz-bar__lang > :first-child {
+    justify-content: flex-end;
+  }
+  .alz-bar__lang > :last-child {
+    justify-content: flex-start;
+  }
   .alz-bar__menu {
     display: block;
   }
@@ -1052,7 +1066,7 @@ html:has(.alz-bar--sticky) {
 }
 .alz-footer a,
 .alz-footer span {
-  padding-block: 8px;
+  padding-block: 11px;
 }
 .alz-footer a {
   color: var(--text);
