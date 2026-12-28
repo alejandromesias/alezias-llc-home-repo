@@ -9,6 +9,8 @@ const SCREENS = [
   { width: 844, height: 390 },
   { width: 768, height: 1024 },
   { width: 900, height: 600 },
+  { width: 900, height: 700 },
+  { width: 1024, height: 657 },
   { width: 1280, height: 640 },
   { width: 1440, height: 800 },
 ];
