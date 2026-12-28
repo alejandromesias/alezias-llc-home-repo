@@ -363,5 +363,8 @@
   "zirqi.start.title": "Do you sell in Ecuador? Send us your catalog",
   "zirqi.start.text": "A folder of photos or an Instagram page is enough to start. In 15 minutes we can walk through the demo store and talk about yours, with no commitment.",
   "zirqi.start.owner.title": "Who is behind Zirqi?",
-  "zirqi.start.owner.text": "I’m Alejandro Mesías, a software developer with experience at international companies. Zirqi is just opening, so its first clients deal with me directly."
+  "zirqi.start.owner.text": "I’m Alejandro Mesías, a software developer with experience at international companies. Zirqi is just opening, so its first clients deal with me directly.",
+  "legal.effective": "Effective date:",
+  "legal.draft": "Draft. This policy takes effect when the site opens.",
+  "legal.contents": "On this page"
 }
