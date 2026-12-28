@@ -16,6 +16,24 @@ test.describe('home page', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('a shared link shows a picture in the language of the page', async ({
+    page,
+    request,
+  }) => {
+    for (const [path, name] of [
+      ['/', 'share-en'],
+      ['/es/', 'share-es'],
+    ]) {
+      await page.goto(path);
+      const address = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute('content');
+      expect(address).toContain(name);
+      const picture = await request.get(new URL(address ?? '').pathname);
+      expect(picture.headers()['content-type']).toBe('image/png');
+    }
+  });
+
   test('the brand rooms leave their names showing', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');

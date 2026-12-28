@@ -5,6 +5,8 @@
  */
 import type { ImageMetadata } from "astro";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import shareEn from "../assets/house/share-en.png";
+import shareEs from "../assets/house/share-es.png";
 import LegalFooter from "../components/house/LegalFooter.astro";
 import TopBar from "../components/house/TopBar.astro";
 import Analytics from "../components/layout/Analytics.astro";
@@ -20,7 +22,7 @@ export interface Props {
   locale: Locale;
   /** Path of the page without its locale, such as "/" or "/zirqi". */
   path: string;
-  /** Picture for shared links. The drawn one of the company without it. */
+  /** Picture for shared links. The one of the company without it. */
   shareImage?: ImageMetadata;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
 }
@@ -33,6 +35,8 @@ const {
   theme = "alezias",
   shareImage,
 } = Astro.props;
+// Both are 1200x630, the size the tags give when there is no other.
+const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs };
 ---
 
 <!doctype html>
@@ -54,7 +58,7 @@ const {
       description={description}
       locale={locale}
       path={path}
-      ogImage={shareImage?.src ?? `/og/home/${locale}`}
+      ogImage={(shareImage ?? companyPicture[locale]).src}
       ogImageSize={shareImage}
     />
   </head>
