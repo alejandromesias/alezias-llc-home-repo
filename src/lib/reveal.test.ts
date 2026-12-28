@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { initReveal, LINE, LINGER_MS, STAGGER_MS } from './reveal';
+import { BLOCKS, initReveal, LINE, LINGER_MS, STAGGER_MS } from './reveal';
 
 type Callback = (entries: IntersectionObserverEntry[]) => void;
 
@@ -145,5 +146,12 @@ describe('initReveal', () => {
     reduced = true;
     initReveal();
     expect(state('a')).toBeUndefined();
+  });
+});
+
+describe('the stylesheet', () => {
+  it('lists every block the script holds back', () => {
+    const css = readFileSync('src/styles/house.css', 'utf8');
+    for (const selector of BLOCKS.split(', ')) expect(css).toContain(selector);
   });
 });

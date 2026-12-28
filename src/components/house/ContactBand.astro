@@ -1,8 +1,8 @@
 ---
-import palettes from "../../assets/house/home-logo-palettes.svg";
 import { siteConfig } from "../../config/site.config";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
+import ContactRoofs from "./ContactRoofs.astro";
 
 export interface Props {
   locale: Locale;
@@ -27,12 +27,7 @@ const { locale } = Astro.props;
       </a>
     </div>
     <div class="alz-contact__picture">
-      <img
-        src={palettes.src}
-        width="522"
-        height="108"
-        alt={t(locale, "home.contact.picture")}
-      />
+      <ContactRoofs label={t(locale, "home.contact.picture")} />
     </div>
   </div>
 </section>

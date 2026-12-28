@@ -59,11 +59,16 @@
   /* === Movement === */
   --time-fast: 160ms;
   --time-press: 200ms;
-  /* What a block fades and rises from as it arrives */
+  /* What a block fades and rises from as it arrives. This, and what loops or blinks, is livelier than
+     the design system's "Movement" rules on purpose. */
   --reveal-opacity: 0.1;
   --reveal-shift: 48px;
   --time-base: 400ms;
   --time-rise: 700ms;
+  /* A headline's highlight drawing itself, one blink, and one turn of the moving strip */
+  --time-draw: 1100ms;
+  --time-blink: 1400ms;
+  --time-loop: 70s;
   --time-step: 90ms;
   --ease-settle: cubic-bezier(0.2, 0.7, 0.3, 1);
 

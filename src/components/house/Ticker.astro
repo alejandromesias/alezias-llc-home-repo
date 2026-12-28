@@ -1,0 +1,44 @@
+---
+/**
+ * The strip that runs along the foot of the home opening: the brands and what the house does for them.
+ * It loops, so it has its own pause control. The names are said again right below, so screen readers skip it.
+ */
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const items = [
+  { label: "Whiskerfolk", color: "orange" },
+  { label: "AnangkeCMS", color: "sky" },
+  { label: "Zirqi", color: "lime" },
+  { label: t(locale, "home.build.title"), color: "emerald" },
+  { label: t(locale, "home.house.title"), color: "emerald" },
+  { label: t(locale, "home.scale.title"), color: "emerald" },
+];
+/* Two equal halves, each wider than a large screen: the loop starts again where nobody can tell */
+const half = [...items, ...items, ...items];
+---
+
+<div class="alz-ticker">
+  <div class="alz-ticker__window" aria-hidden="true">
+    <ul class="alz-ticker__track">
+      {
+        [...half, ...half].map(({ label, color }) => (
+          <li style={{ "--mark": `var(--${color})` }}>{label}</li>
+        ))
+      }
+    </ul>
+  </div>
+  <label class="alz-ticker__pause">
+    <input type="checkbox" />
+    <span class="alz-sr">{t(locale, "home.ticker.pause")}</span>
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+      <path class="alz-ticker__bars" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+      <path class="alz-ticker__play" d="M2 1l9 5-9 5z"></path>
+    </svg>
+  </label>
+</div>

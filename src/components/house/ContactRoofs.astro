@@ -1,0 +1,35 @@
+---
+/** The logo's roof in the colors of the three brands, and an empty one that blinks: the room still free. */
+export interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const rooms = ["orange", "sky", "lime"];
+const roof =
+  "60,3 116,105.3 87.8,105.3 60,54.4 32.2,105.3 4,105.3";
+---
+
+<svg class="alz-roofs" viewBox="0 0 522 108" role="img" aria-label={label}>
+  {
+    rooms.map((color, place) => (
+      <g transform={`translate(${place * 134} 0)`}>
+        <polygon points={roof} fill="var(--white)" />
+        <polygon
+          points="60,67.8 73,91.6 73,105.3 47,105.3 47,91.6"
+          fill={`var(--${color})`}
+        />
+      </g>
+    ))
+  }
+  <polygon
+    class="alz-roofs__empty"
+    transform="translate(402 0)"
+    points={roof}
+    fill="none"
+    stroke="var(--emerald)"
+    stroke-width="2.5"
+    stroke-dasharray="8 6"
+    stroke-linejoin="round"
+  ></polygon>
+</svg>
