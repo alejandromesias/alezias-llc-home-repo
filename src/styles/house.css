@@ -1040,7 +1040,7 @@ html:has(.alz-bar--sticky) {
 /* The narrowest phones: the logo, the language and the menu still fit in one row */
 @container (max-width: 350px) {
   .alz-bar__in {
-    gap: 8px;
+    gap: 4px;
     padding-inline: 14px;
   }
   .alz-bar__menu summary {

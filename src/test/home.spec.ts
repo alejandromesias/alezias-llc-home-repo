@@ -77,6 +77,15 @@ test.describe('home page', () => {
     }
   });
 
+  test('the menu button stays inside the margin of the narrowest phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/');
+    const box = await page.locator('[data-phone-menu] summary').boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320 - 14);
+  });
+
   test('the phone menu closes over the section it opens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
