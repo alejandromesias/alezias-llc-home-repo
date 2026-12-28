@@ -1,0 +1,119 @@
+---
+/** The page of an address that does not exist. Every language renders this one component, with its own strings. */
+import { siteConfig } from "../../config/site.config";
+import { resolveRoute } from "../../i18n/routes";
+import { t } from "../../i18n/ui";
+import HouseLayout from "../../layouts/HouseLayout.astro";
+import type { Locale } from "../../lib/site-config";
+import Arrow from "./Arrow.astro";
+import RoomLinks from "./RoomLinks.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HouseLayout
+  title={t(locale, "notFound.title")}
+  description={t(locale, "notFound.description")}
+  locale={locale}
+  path="/404"
+  searchable={false}
+>
+  <section class="alz-band lost">
+    <div class="alz-wrap lost__in">
+      <div class="lost__text">
+        <p class="lost__code">404. {t(locale, "notFound.title")}</p>
+        <h1 class="alz-page">
+          {t(locale, "notFound.before")}{" "}
+          <span class="alz-room">{t(locale, "notFound.room")}</span>
+        </h1>
+        <p class="alz-lead">{t(locale, "notFound.description")}</p>
+        <div class="alz-actions">
+          <a class="alz-btn" href={resolveRoute(locale, "/")}>
+            {t(locale, "notFound.home")}
+            <Arrow />
+          </a>
+          <a
+            class="alz-btn alz-btn--outline"
+            href={`mailto:${siteConfig.email}`}
+          >
+            {t(locale, "home.hero.write")}
+          </a>
+        </div>
+      </div>
+      {/* The big A of the home page, with nothing in it but one triangle on the floor. */}
+      <svg
+        class="lost__picture alz-raise"
+        viewBox="0 0 760 592"
+        aria-hidden="true"
+      >
+        <path fill="var(--white)" d="M324 197.3L540 592H108Z"></path>
+        <path
+          class="lost__empty"
+          style={{ "--i": 1 }}
+          d="M270 296h108M216 394.6h216M162 493.3h324M324 197.3L540 592M378 296L216 592M432 394.6L324 592M486 493.3L432 592M270 296L432 592M216 394.6L324 592M162 493.3L216 592"
+        ></path>
+        <path
+          fill="var(--navy)"
+          d="M324 0L648 592H540L324 197.3 108 592H0Z"
+        ></path>
+        <path
+          fill="var(--accent)"
+          style={{ "--i": 4 }}
+          d="M652 592h108L706 493.3Z"
+        ></path>
+      </svg>
+    </div>
+  </section>
+  <RoomLinks locale={locale} />
+</HouseLayout>
+
+<style>
+  .lost__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .lost__text {
+    flex: 1.4 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: clamp(var(--space-6), 5vw, 72px);
+  }
+
+  .lost__code {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .lost__picture {
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 440px;
+  }
+
+  .lost__empty {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 3;
+    stroke-dasharray: 10 10;
+  }
+
+  @media (max-width: 760px) {
+    .lost__text {
+      padding-bottom: 0;
+    }
+
+    .lost__picture {
+      max-width: 280px;
+    }
+  }
+</style>

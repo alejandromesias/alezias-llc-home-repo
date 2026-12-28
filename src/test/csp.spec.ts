@@ -28,6 +28,7 @@ const PAGES = [
   '/docs/getting-started/overview/',
   '/docs/guides/',
   '/404.html',
+  '/es/404.html',
 ];
 
 async function collectViolations(page: Page) {

@@ -700,6 +700,16 @@
       "locales": ["es"]
     },
     {
+      "name": "Not found",
+      "path": "src/pages/404.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Not found (other languages)",
+      "path": "src/pages/[locale]/404.astro",
+      "locales": ["es"]
+    },
+    {
       "name": "About",
       "path": "src/pages/about.astro",
       "locales": ["en"]
