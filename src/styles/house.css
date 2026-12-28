@@ -36,6 +36,10 @@
 .alz :where(img) {
   max-width: 100%;
 }
+/* The reset removes the underline of every link. Any class can still turn it off again. */
+:where(.alz) a {
+  text-decoration-line: underline;
+}
 .alz a {
   color: var(--ink);
 }
@@ -1073,10 +1077,6 @@ html:has(.alz-bar--sticky) {
 .alz-footer a {
   color: var(--text);
   text-underline-offset: 5px;
-}
-.alz-footer a:hover,
-.alz-contents a:hover {
-  text-decoration-line: underline;
 }
 
 /* Hero */

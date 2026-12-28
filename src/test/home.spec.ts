@@ -92,8 +92,8 @@ test.describe('home page', () => {
     for (const path of ['/', '/whiskerfolk/', '/anangkecms/', '/zirqi/']) {
       await page.goto(path);
       const link = page.locator('.alz-footer a').last();
-      await link.hover();
       await expect(link, path).toHaveCSS('text-decoration-line', 'underline');
+      await link.hover();
       await expect(link, path).toHaveCSS('text-decoration-thickness', '3px');
     }
   });
