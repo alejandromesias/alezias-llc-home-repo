@@ -9,5 +9,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Branch builds publish a preview, and the command asks for this block.
+  "previews": {}
 }
