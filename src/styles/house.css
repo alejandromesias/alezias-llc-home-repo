@@ -1399,14 +1399,26 @@ html:has(.alz-bar--sticky) {
 .alz-stack__text .alz-title {
   color: var(--white);
 }
-.alz-stack__text .alz-btn {
+.alz-stack__text .alz-title a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+.alz-stack__text .alz-title a:hover {
+  text-decoration: underline 3px;
+}
+.alz-stack__actions {
   margin-top: 12px;
 }
-.alz-stack__body img {
+.alz-stack__picture {
+  display: block;
   min-width: 0;
   flex: 1 1 380px;
-  width: 380px;
   max-width: 560px;
+}
+.alz-stack__picture img {
+  display: block;
+  width: 100%;
   height: 330px;
   object-fit: cover;
 }
@@ -1424,6 +1436,52 @@ html:has(.alz-bar--sticky) {
 @media (max-width: 760px), (max-height: 560px) {
   .alz-stack:not(.alz-stack--always) .alz-stack__room {
     position: static;
+  }
+
+  /* A whole card fits on a phone screen. */
+  .alz-stack {
+    --strip: 48px;
+  }
+  .alz-stack__body {
+    gap: var(--space-3);
+    padding-block: var(--space-3) var(--space-4);
+  }
+  .alz-stack__text {
+    gap: 10px;
+  }
+  .alz-stack__text .alz-title {
+    font-size: 26px;
+  }
+  .alz-stack__text .alz-intro {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .alz-stack__actions {
+    gap: var(--space-1);
+    margin-top: 2px;
+  }
+  .alz-stack__text .alz-btn {
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+  .alz-stack__picture {
+    flex-basis: 220px;
+    align-self: center;
+  }
+  /* The whole drawing, never cut */
+  .alz-stack__picture img {
+    height: clamp(112px, 20svh, 220px);
+    object-fit: contain;
+  }
+}
+/* A phone on its side keeps the picture beside the words */
+@media (min-width: 560px) and (max-height: 560px) {
+  .alz-stack__text {
+    flex-basis: 340px;
+  }
+  .alz-stack__picture {
+    flex-basis: 170px;
   }
 }
 

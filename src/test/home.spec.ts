@@ -48,6 +48,32 @@ test.describe('home page', () => {
     expect(tops).toEqual([70, 130, 190]);
   });
 
+  test('each brand card opens its page from the title and the picture', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const card = page.locator('.alz-stack__room[data-theme="zirqi"]');
+    await expect(
+      card.getByRole('link', { name: 'Open the demo store' }),
+    ).toHaveAttribute('href', 'https://madrugal.zirqi.com/');
+    await card
+      .getByRole('link', { name: 'Your store, open all night' })
+      .click();
+    await expect(page).toHaveURL(/\/zirqi\/?$/);
+    await page.goBack();
+    await card.locator('img').click();
+    await expect(page).toHaveURL(/\/zirqi\/?$/);
+  });
+
+  test('a whole brand card fits on a phone screen', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/es/');
+    for (const card of await page.locator('.alz-stack__room').all()) {
+      const box = await card.boundingBox();
+      expect(box?.height).toBeLessThanOrEqual(640 - 70);
+    }
+  });
+
   for (const path of [
     '/',
     '/es/',
