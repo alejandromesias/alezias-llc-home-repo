@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('feature tabs (homepage)', () => {
+test.describe('feature tabs (sections page)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/sections/', { waitUntil: 'domcontentloaded' });
   });
 
   test('first panel is visible, others hidden', async ({ page }) => {

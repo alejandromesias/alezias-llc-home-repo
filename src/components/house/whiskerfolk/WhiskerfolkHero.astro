@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import coven from "../../../assets/whiskerfolk/tee-the-coven.jpg";
+import zoomies from "../../../assets/whiskerfolk/tee-zoomies-tuxedo.jpg";
+import logo from "../../../assets/whiskerfolk/whiskerfolk-logo.png";
+import { WHISKERFOLK_STORE } from "../../../config/brands.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+import ArrowOut from "../ArrowOut.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const sizes = "(max-width: 960px) 60vw, 360px";
+---
+
+<section class="alz-hero opening">
+  <svg
+    class="alz-hero__planes"
+    viewBox="0 0 1240 640"
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+  >
+    <path class="p" d="M550 0h330l350 640H900zM1530 0h240l-350 640h-240z"></path>
+    <path class="l" d="M956 0L606 640M1146 0l350 640"></path>
+  </svg>
+  <div class="alz-wrap alz-hero__in">
+    <div class="alz-hero__text">
+      <Image
+        class="opening__logo"
+        src={logo}
+        width={400}
+        alt={t(locale, "whiskerfolk.hero.logo")}
+        loading="eager"
+      />
+      <h1 class="alz-page">{t(locale, "whiskerfolk.hero.title")}</h1>
+      <p class="alz-lead">{t(locale, "whiskerfolk.hero.lead")}</p>
+      <a class="alz-btn" href={WHISKERFOLK_STORE}>
+        {t(locale, "whiskerfolk.hero.shop")}
+        <ArrowOut />
+      </a>
+    </div>
+    <div class="opening__tees alz-reveal">
+      <Image
+        src={zoomies}
+        width={720}
+        sizes={sizes}
+        alt={t(locale, "whiskerfolk.hero.zoomies")}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Image
+        src={coven}
+        width={720}
+        sizes={sizes}
+        alt={t(locale, "whiskerfolk.hero.coven")}
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .opening {
+    background: var(--tint);
+  }
+
+  .opening .p {
+    fill: color-mix(in srgb, var(--tint), var(--white) 35%);
+  }
+
+  .opening .l {
+    stroke: color-mix(in srgb, var(--tint), var(--ink) 18%);
+  }
+
+  .opening__logo {
+    width: min(100%, 400px);
+    height: auto;
+    animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
+  }
+
+  .opening__tees {
+    flex: 1 1 410px;
+    max-width: 640px;
+    align-self: center;
+    padding-block: var(--space-7);
+  }
+
+  .opening__tees :global(img) {
+    width: 64%;
+    height: auto;
+  }
+
+  /* Covers a corner of the first shirt and leaves its cat in view. */
+  .opening__tees :global(img + img) {
+    --i: 1;
+
+    margin: -32% 0 0 36%;
+    outline: 8px solid var(--tint);
+  }
+
+  @media (max-width: 960px) {
+    .opening__tees {
+      padding-top: 0;
+    }
+  }
+</style>

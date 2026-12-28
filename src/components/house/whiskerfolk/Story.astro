@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import calico from "../../../assets/whiskerfolk/whiskerfolk-calico-w.jpg";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="alz-section story">
+  <div class="alz-wrap story__in">
+    <Image
+      class="story__picture alz-peek"
+      src={calico}
+      width={480}
+      alt={t(locale, "whiskerfolk.story.picture")}
+    />
+    <div class="story__text alz-intro alz-rise">
+      <h2 class="alz-title">{t(locale, "whiskerfolk.story.title")}</h2>
+      {[1, 2, 3].map((n) => <p>{t(locale, `whiskerfolk.story.text${n}`)}</p>)}
+      <p class="story__name">Alex</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    /* The background of the drawing, so its edges do not show. */
+    background: var(--peach);
+  }
+
+  .story > .story__in {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .story__picture {
+    flex: 1 1 300px;
+    min-width: 0;
+    max-width: 480px;
+    height: auto;
+    mask-image: radial-gradient(closest-side, #000 82%, transparent);
+  }
+
+  .story__text {
+    flex: 1 1 440px;
+    min-width: 0;
+    max-width: 60ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .story__name {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+</style>

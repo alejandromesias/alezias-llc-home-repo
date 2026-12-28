@@ -1,0 +1,52 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const promises = ["source", "preview", "commit", "machine"];
+---
+
+<section class="alz-section alz-band">
+  <div class="alz-wrap files">
+    <div class="files__text alz-intro alz-rise">
+      <h2 class="alz-title">{t(locale, "anangkecms.files.title")}</h2>
+      {[1, 2, 3].map((n) => <p>{t(locale, `anangkecms.files.text${n}`)}</p>)}
+    </div>
+    <div class="alz-questions files__list alz-rise">
+      {
+        promises.map((id) => (
+          <div>
+            <h3>{t(locale, `anangkecms.files.${id}.title`)}</h3>
+            <p>{t(locale, `anangkecms.files.${id}.text`)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .alz-section > .files {
+    flex-flow: row wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .files__text {
+    flex: 1 1 380px;
+    min-width: 0;
+    max-width: 54ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .files__list {
+    align-self: flex-start;
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+</style>

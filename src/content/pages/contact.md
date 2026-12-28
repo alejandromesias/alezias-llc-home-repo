@@ -11,7 +11,7 @@ sections:
     title: Ways to reach us
     items:
       - title: Email
-        description: hello@alezias.com (placeholder)
+        description: contact@alezias.com
 isLegal: false
 order: 4
 translationKey: contact

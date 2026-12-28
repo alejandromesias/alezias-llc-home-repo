@@ -27,6 +27,20 @@ export const mainNav: NavItem[] = [
   { href: '/contact', labelKey: 'nav.contact' },
 ] as const;
 
+/** Links of the bar on the pages of the Alezias design system */
+export interface HouseNavItem extends NavItem {
+  /** The page exists only in English, so every language links to that one. */
+  englishOnly?: boolean;
+}
+
+export const houseNav: HouseNavItem[] = [
+  { href: '/#brands', labelKey: 'nav.brands' },
+  { href: '/#what-we-do', labelKey: 'nav.whatWeDo' },
+  { href: '/#about', labelKey: 'nav.about' },
+  { href: '/blog', labelKey: 'nav.blog', englishOnly: true },
+  { href: '/#contact', labelKey: 'nav.contact' },
+];
+
 /** Footer navigation grouped by section */
 export const footerNav = {
   /** Product and service links */

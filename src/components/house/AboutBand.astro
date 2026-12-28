@@ -1,0 +1,45 @@
+---
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const reasons = ["tried", "yours", "honest"];
+---
+
+<section class="alz-section alz-band" id="about">
+  <div class="alz-wrap">
+    <div class="alz-heading about__heading">
+      <h2 class="alz-title">{t(locale, "home.about.title")}</h2>
+      <div class="alz-intro about__story">
+        {[1, 2, 3].map((n) => <p>{t(locale, `home.about.text${n}`)}</p>)}
+      </div>
+    </div>
+    <div class="alz-grid alz-rise">
+      {
+        reasons.map((id) => (
+          <div class="alz-item">
+            <h3 class="alz-item-title">{t(locale, `home.about.${id}.title`)}</h3>
+            <p>{t(locale, `home.about.${id}.text`)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__heading {
+    align-items: flex-start;
+  }
+
+  .about__story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 60ch;
+  }
+</style>

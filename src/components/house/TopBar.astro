@@ -1,0 +1,82 @@
+---
+import { houseNav } from "../../config/nav.config";
+import { resolveRoute } from "../../i18n/routes";
+import { getEquivalentPath } from "../../i18n/switcher";
+import { t } from "../../i18n/ui";
+import { SITE_CONFIG, type Locale } from "../../lib/site-config";
+import Wordmark from "./Wordmark.astro";
+
+export interface Props {
+  locale: Locale;
+  /** Path of the page without its locale, such as "/" or "/zirqi". */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const links = houseNav.map((item) => ({
+  label: t(locale, item.labelKey),
+  href: resolveRoute(item.englishOnly ? "en" : locale, item.href),
+  current: item.href === path,
+  hreflang: item.englishOnly && locale !== "en" ? "en" : undefined,
+}));
+---
+
+<header class="alz-bar alz-bar--sticky">
+  <div class="alz-wrap alz-bar__in">
+    <a class="alz-bar__logo" href={resolveRoute(locale, "/")}><Wordmark /></a>
+    <nav aria-label={t(locale, "nav.main")}>
+      {
+        links.map(({ label, href, current, hreflang }) => (
+          <a href={href} hreflang={hreflang} aria-current={current ? "page" : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="alz-bar__lang" role="group" aria-label={t(locale, "nav.language")}>
+      {
+        SITE_CONFIG.locales.map((code) =>
+          code === locale ? (
+            <span aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a
+              href={getEquivalentPath(path, code)}
+              lang={code}
+              hreflang={code}
+              aria-label={`${code.toUpperCase()}, ${SITE_CONFIG.localeLabels[code]}`}
+            >
+              {code.toUpperCase()}
+            </a>
+          ),
+        )
+      }
+    </div>
+    <details class="alz-bar__menu" data-phone-menu>
+      <summary>
+        <svg class="i-open" viewBox="0 0 16 14" aria-hidden="true">
+          <path d="M0 2h16M0 12h16"></path>
+        </svg>
+        <svg class="i-close" viewBox="0 0 16 14" aria-hidden="true">
+          <path d="M2 1l12 12M14 1L2 13"></path>
+        </svg>
+        {t(locale, "nav.menu")}
+      </summary>
+      <nav aria-label={t(locale, "nav.phone")}>
+        {
+          links.map(({ label, href, current, hreflang }) => (
+            <a href={href} hreflang={hreflang} aria-current={current ? "page" : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  import { closeOnChoice } from "../../lib/phone-menu";
+
+  const menu = document.querySelector<HTMLDetailsElement>("[data-phone-menu]");
+  if (menu) closeOnChoice(menu);
+</script>

@@ -1,0 +1,41 @@
+---
+/** The AnangkeCMS page. Every language renders this one component, with its own strings. */
+import editor from "../../../assets/anangkecms/anangkecms-editor.png";
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import type { Locale } from "../../../lib/site-config";
+import RoomLinks from "../RoomLinks.astro";
+import AnangkeCmsHero from "./AnangkeCmsHero.astro";
+import Files from "./Files.astro";
+import Goals from "./Goals.astro";
+import Parts from "./Parts.astro";
+import Progress from "./Progress.astro";
+import States from "./States.astro";
+import TimeSavers from "./TimeSavers.astro";
+import TryIt from "./TryIt.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HouseLayout
+  title={t(locale, "anangkecms.meta.title")}
+  description={t(locale, "anangkecms.meta.description")}
+  locale={locale}
+  path="/anangkecms"
+  theme="anangkecms"
+  shareImage={editor}
+>
+  <AnangkeCmsHero locale={locale} />
+  <Goals locale={locale} />
+  <Files locale={locale} />
+  <States locale={locale} />
+  <Parts locale={locale} />
+  <TimeSavers locale={locale} />
+  <Progress locale={locale} />
+  <TryIt locale={locale} />
+  <RoomLinks locale={locale} current="anangkecms" />
+</HouseLayout>

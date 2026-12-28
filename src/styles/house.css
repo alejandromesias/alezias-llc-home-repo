@@ -1,0 +1,1463 @@
+/**
+ * Components of the Alezias design system. Values come from tokens/brand.css.
+ * Classes start with alz-, and nothing here applies outside an element with the class `alz`.
+ */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.alz {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+  margin: 0;
+}
+.alz *,
+.alz *::before,
+.alz *::after {
+  box-sizing: border-box;
+}
+.alz :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+.alz :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.alz :where(img, svg) {
+  display: block;
+}
+.alz :where(img) {
+  max-width: 100%;
+}
+.alz a {
+  color: var(--ink);
+}
+.alz a:hover {
+  color: var(--deep-green);
+}
+.alz :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Layout */
+.alz-wrap {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.4vw, 60px);
+}
+.alz-section {
+  padding-block: clamp(var(--space-7), 6.4vw, var(--space-9));
+}
+.alz-section > .alz-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.alz-band {
+  background: var(--band);
+}
+.alz-tint {
+  background: var(--tint);
+}
+.alz-dark {
+  background: var(--bar);
+  color: var(--on-bar);
+  --focus: var(--accent);
+}
+.alz-dark :where(h1, h2, h3) {
+  color: var(--white);
+}
+.alz-grid {
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--min, 280px)), 1fr)
+    );
+  gap: var(--space-5);
+}
+
+/* Headlines */
+.alz-home,
+.alz-page,
+.alz-post,
+.alz-title,
+.alz-card-title,
+.alz-item-title {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.alz-dark
+  :is(
+    .alz-home,
+    .alz-page,
+    .alz-post,
+    .alz-title,
+    .alz-card-title,
+    .alz-item-title
+  ) {
+  color: var(--white);
+}
+.alz-home {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+}
+.alz-page {
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.1;
+}
+.alz-post {
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 1.1;
+}
+.alz-title {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.12;
+}
+.alz-card-title {
+  font-size: 28px;
+  line-height: 1.15;
+}
+.alz-item-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.alz-lead {
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 38ch;
+}
+.alz-intro {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.alz-small {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* RoomWord */
+.alz-room {
+  display: inline-block;
+  padding: 0.02em 0.62em 0.1em;
+  margin-block: 0.06em;
+  background: var(--accent);
+  color: var(--on-accent);
+  clip-path: polygon(0.6em 0, calc(100% - 0.6em) 0, 100% 100%, 0 100%);
+}
+
+/* SectionHeading */
+.alz-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px 80px;
+}
+.alz-heading > .alz-title {
+  flex: 1 1 440px;
+}
+.alz-heading > .alz-intro {
+  flex: 1 1 400px;
+}
+.alz-heading > .alz-link {
+  margin-left: auto;
+}
+
+/* Button */
+.alz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--control-height);
+  padding: 8px 26px;
+  border: 1px solid var(--action);
+  border-radius: var(--corner);
+  background: var(--action);
+  color: var(--white);
+  font: 700 17px / 1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--time-fast),
+    border-color var(--time-fast),
+    color var(--time-fast);
+}
+.alz a.alz-btn {
+  color: var(--white);
+}
+.alz-btn:hover,
+.alz a.alz-btn:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  color: var(--white);
+}
+.alz-btn svg {
+  flex: none;
+  transition: transform var(--time-fast) var(--ease-settle);
+}
+.alz-btn:hover svg {
+  transform: translateX(4px);
+}
+.alz-btn:hover svg.alz-out {
+  transform: translate(2px, -3.65px);
+}
+.alz-btn--outline,
+.alz a.alz-btn--outline {
+  background: var(--white);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.alz-btn--outline:hover,
+.alz a.alz-btn--outline:hover {
+  background: var(--white);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.alz-btn--accent,
+.alz a.alz-btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.alz-btn--accent:hover,
+.alz a.alz-btn--accent:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+.alz-btn--light,
+.alz a.alz-btn--light {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+.alz-btn--light:hover,
+.alz a.alz-btn--light:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.alz-btn--ghost,
+.alz a.alz-btn--ghost {
+  background: transparent;
+  border-color: var(--on-bar);
+  color: var(--white);
+}
+.alz-btn--ghost:hover,
+.alz a.alz-btn--ghost:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+.alz-btn:disabled,
+.alz-btn:disabled:hover {
+  background: var(--mist);
+  border-color: var(--line);
+  color: var(--slate);
+  cursor: not-allowed;
+}
+.alz-btn:disabled svg {
+  transform: none;
+}
+.alz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* TextLink */
+.alz-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--chip-height);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.alz-link:hover {
+  text-decoration-thickness: 3px;
+}
+.alz-dark a.alz-link,
+.alz-dark a.alz-link:hover {
+  color: var(--white);
+  text-decoration-color: var(--accent);
+}
+
+/* FilterChips */
+.alz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.alz-chip {
+  min-height: var(--chip-height);
+  padding: 0 18px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--corner);
+  background: var(--white);
+  color: var(--ink);
+  font: 600 16px / 1 var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--time-fast),
+    color var(--time-fast),
+    border-color var(--time-fast);
+}
+.alz-chip:hover {
+  border-color: var(--ink);
+  background: var(--tint);
+}
+.alz-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+/* StatusLabel */
+.alz-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+  font: 500 14px / 1 var(--font-label);
+}
+.alz-status svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.alz-status--live {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.alz-status--live svg {
+  fill: currentColor;
+}
+
+/* Cards */
+.alz-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  background: var(--white);
+  position: relative;
+}
+.alz-card__picture {
+  overflow: hidden;
+}
+.alz-card__picture img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform var(--time-rise) var(--ease-settle);
+}
+.alz-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 26px 28px 22px;
+  flex-grow: 1;
+}
+.alz-card__body > .alz-card-title {
+  margin-top: 8px;
+}
+.alz-card__body > .alz-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.alz-card__drawing {
+  padding: 28px 28px 0;
+}
+.alz-card__drawing img {
+  width: 100%;
+}
+.alz-card__drawing + .alz-card__body {
+  border-top: 1px solid var(--ink);
+  padding: 24px 28px 28px;
+  gap: 10px;
+}
+.alz-card__drawing + .alz-card__body > .alz-card-title {
+  margin-top: 0;
+}
+/* the whole card answers to its one link */
+.alz-card--link a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.alz-card--link {
+  transition: border-color var(--time-fast);
+}
+.alz-card--link:hover,
+.alz-card--link:focus-within {
+  border-color: var(--ink);
+}
+.alz-card--link:hover .alz-card__picture img {
+  transform: scale(1.03);
+}
+.alz-card--link:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.alz-card--link :focus-visible {
+  outline: none;
+}
+
+/* Marked list */
+.alz-marks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.alz-marks li {
+  position: relative;
+  padding-left: 22px;
+}
+.alz-marks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 12px;
+  height: 11px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* PostCard */
+.alz-postcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.alz-postcard__picture {
+  aspect-ratio: 288 / 200;
+  overflow: hidden;
+}
+.alz-postcard__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--time-rise) var(--ease-settle);
+}
+.alz-postcard:hover .alz-postcard__picture img {
+  transform: scale(1.03);
+}
+.alz-postcard h3 {
+  font-size: 25px;
+}
+.alz-postcard h3 a {
+  text-decoration: none;
+}
+.alz-postcard h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.alz-postcard:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  color: var(--ink);
+}
+.alz-postcard:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 6px;
+}
+.alz-postcard :focus-visible {
+  outline: none;
+}
+.alz-postmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 15px;
+  color: var(--slate);
+}
+.alz-postmeta strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.alz-postmeta strong::before {
+  content: "";
+  width: 12px;
+  height: 11px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.alz-postcard--first {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.alz-postcard--first .alz-postcard__picture {
+  flex: 1 1 420px;
+  min-height: 300px;
+}
+.alz-postcard--first .alz-postcard__text {
+  flex: 1 1 380px;
+  padding: clamp(24px, 3.4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.alz-postcard--first h3 {
+  font-size: clamp(30px, 3.2vw, 42px);
+}
+
+/* ProductCard */
+.alz-product {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.alz-product img {
+  width: 100%;
+}
+.alz-product a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.alz-product p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* RoomLink */
+.alz-roomlink {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: var(--white);
+  text-decoration: none;
+  transition: border-color var(--time-fast);
+}
+.alz-roomlink:hover {
+  border-color: var(--ink);
+}
+.alz-roomlink img {
+  flex: 1 1 200px;
+  width: 200px;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+}
+.alz-roomlink span {
+  flex: 1 1 220px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.alz-roomlink strong {
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.alz-roomlink:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* RuledItem */
+.alz-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+}
+.alz-item--step {
+  border-top-width: var(--rule-thick);
+}
+.alz-dark .alz-item {
+  border-color: var(--on-bar);
+}
+
+/* QuestionList, FactList, plain rows */
+.alz-questions {
+  border-bottom: 1px solid var(--line);
+}
+.alz-questions > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.alz-questions h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+.alz-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.alz-facts dt {
+  flex: 0 0 150px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.alz-facts dd {
+  flex: 1 1 240px;
+  line-height: 1.55;
+}
+.alz-rows li {
+  padding-block: 13px;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+/* CompareTable */
+.alz-compare {
+  overflow-x: auto;
+}
+.alz-compare table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+.alz-compare th,
+.alz-compare td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  font-weight: 400;
+}
+.alz-compare thead th {
+  border-top: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+.alz-compare thead td {
+  border-top: 0;
+}
+.alz-compare tbody th {
+  padding-left: 0;
+  font-weight: 700;
+  color: var(--ink);
+  width: 20%;
+}
+.alz-compare .is-ours {
+  background: var(--bar);
+  color: var(--white);
+  width: 30%;
+  border-top-color: color-mix(in srgb, var(--on-bar) 35%, transparent);
+}
+.alz-compare thead .is-ours {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .alz-compare tbody th,
+  .alz-compare thead th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--white);
+    padding-right: 12px;
+  }
+}
+
+/* FlowPanels */
+.alz-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.alz-flow__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.alz-flow__panel {
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.alz-flow__panel ul {
+  border-top: 1px solid currentColor;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.alz-flow__panel--accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.alz-flow__panel--accent h3 {
+  color: var(--on-accent);
+}
+.alz-flow__panel--dark {
+  background: var(--bar);
+  color: var(--white);
+}
+.alz-flow__panel--dark h3 {
+  color: var(--white);
+}
+.alz-flow__note {
+  border: 1px dashed var(--ink);
+  padding: 18px 24px;
+  color: var(--ink);
+}
+
+/* OptionList */
+.alz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.alz-options li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px dashed var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.alz-options li.is-now {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-style: solid;
+}
+.alz-options strong {
+  display: block;
+  font-size: 18px;
+}
+.alz-options small {
+  font: 500 14px / 1.4 var(--font-label);
+}
+
+/* BrowserFrame */
+.alz-browser {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.alz-browser__address {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--slate);
+}
+.alz-browser img {
+  width: 100%;
+}
+.alz-caption {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ChatExample */
+.alz-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--forest);
+}
+.alz-chat p {
+  max-width: 270px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--corner-bubble) var(--corner-bubble) var(--corner-bubble)
+    2px;
+  align-self: flex-start;
+}
+.alz-chat .is-customer {
+  align-self: flex-end;
+  background: var(--chat-customer);
+  border-color: var(--chat-customer);
+  border-radius: var(--corner-bubble) var(--corner-bubble) 2px
+    var(--corner-bubble);
+}
+
+/* Article pieces */
+.alz-contents {
+  border-top: 4px solid var(--accent);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.alz-contents h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.alz-contents a {
+  font-size: 16px;
+  line-height: 1.45;
+  padding-block: 3px;
+  text-underline-offset: 4px;
+}
+.alz-quote {
+  padding: 6px 0 6px 28px;
+  border-left: 6px solid var(--accent);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.alz-note {
+  background: var(--tint);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alz-note strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+.alz-code {
+  margin: 0;
+  overflow-x: auto;
+  padding: 26px 28px;
+  background: var(--dark-navy);
+  color: var(--white);
+  font: 15px / 1.9 var(--font-label);
+}
+
+/* A link to a section stops below the sticky bar, not under it */
+html:has(.alz-bar--sticky) {
+  scroll-padding-top: var(--bar-height);
+}
+
+/* TopBar: reacts to its own width, not the window */
+.alz-bar {
+  background: var(--bar);
+  container-type: inline-size;
+  position: relative;
+  z-index: 20;
+  --focus: var(--accent);
+}
+.alz-bar--sticky {
+  position: sticky;
+  top: 0;
+}
+.alz-bar__in {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-block: 12px;
+  min-height: 70px;
+}
+.alz-bar__logo {
+  display: inline-flex;
+  padding-block: 8px;
+  margin-right: auto;
+}
+.alz-bar nav {
+  display: flex;
+  gap: 28px;
+}
+.alz-bar nav a {
+  padding-block: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--on-bar);
+  text-decoration: none;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--accent);
+  transition: color var(--time-fast);
+}
+.alz-bar nav a:hover {
+  color: var(--white);
+  text-decoration-line: underline;
+}
+.alz-bar nav a[aria-current] {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration-line: underline;
+}
+/* Quieter than the menu: small letters, no border */
+.alz-bar__lang {
+  display: flex;
+  font-size: 13px;
+}
+.alz-bar__lang > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 44px;
+}
+.alz-bar__lang > * + * {
+  background:
+    linear-gradient(var(--on-bar), var(--on-bar)) left center / 1px 12px
+    no-repeat;
+}
+.alz-bar__lang span {
+  font-weight: 700;
+  color: var(--white);
+}
+.alz .alz-bar__lang a {
+  font-weight: 500;
+  color: var(--on-bar);
+  text-decoration: none;
+}
+.alz .alz-bar__lang a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.alz-bar__menu {
+  display: none;
+}
+.alz-bar__menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--on-bar);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.alz-bar__menu summary::-webkit-details-marker {
+  display: none;
+}
+.alz-bar__menu summary svg {
+  width: 16px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.alz-bar__menu[open] .i-open,
+.alz-bar__menu:not([open]) .i-close {
+  display: none;
+}
+.alz-bar__menu > nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bar);
+  border-top: 1px solid color-mix(in srgb, var(--on-bar) 35%, transparent);
+  padding: 8px 20px 28px;
+}
+.alz-bar__menu > nav a {
+  font-size: 22px;
+  font-weight: 700;
+  padding-block: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--on-bar) 35%, transparent);
+}
+@container (max-width: 860px) {
+  .alz-bar__in {
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .alz-bar__in > nav {
+    display: none;
+  }
+  .alz-bar__menu {
+    display: block;
+  }
+}
+
+/* The narrowest phones: the logo, the language and the menu still fit in one row */
+@container (max-width: 350px) {
+  .alz-bar__in {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .alz-bar__menu summary {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}
+
+/* Footer */
+.alz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 28px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.alz-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.alz-footer a,
+.alz-footer span {
+  padding-block: 8px;
+}
+.alz-footer a {
+  color: var(--text);
+}
+
+/* Hero */
+.alz-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+.alz-hero__planes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.alz-hero__planes .p {
+  fill: var(--band);
+}
+.alz-hero__planes .l {
+  stroke: var(--line);
+  stroke-width: 1.2;
+  fill: none;
+}
+.alz-hero__in {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 44px 40px;
+}
+.alz-hero__text {
+  flex: 1 1 460px;
+  padding-block: clamp(44px, 6vw, 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+.alz-hero__picture {
+  flex: 1 1 420px;
+  max-width: 600px;
+  align-self: flex-end;
+}
+.alz-hero__picture > * {
+  width: 100%;
+  height: auto;
+}
+
+/* ContactBand */
+.alz-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px 72px;
+}
+.alz-section > .alz-wrap.alz-contact {
+  flex-direction: row;
+}
+.alz-contact__text {
+  flex: 1 1 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.alz-contact__text .alz-title {
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 1.1;
+  max-width: 9.5em;
+}
+.alz-contact__picture {
+  flex: 1 1 420px;
+  max-width: 560px;
+}
+
+/* Fields */
+.alz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.alz-field label,
+.alz-check {
+  font-weight: 700;
+  color: var(--ink);
+}
+.alz-field input,
+.alz-field textarea,
+.alz-field select {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 12px 16px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--corner);
+  background: var(--white);
+  color: var(--ink);
+  font: 400 17px / 1.5 var(--font-sans);
+}
+.alz-field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.alz-field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image:
+    linear-gradient(61.3deg, transparent 50%, var(--ink) 51%),
+    linear-gradient(298.7deg, transparent 50%, var(--ink) 51%);
+  background-size: 7px 11px;
+  background-position:
+    right 23px center,
+    right 16px center;
+  background-repeat: no-repeat;
+}
+.alz-field :is(input, textarea, select):hover {
+  border-color: var(--ink);
+}
+.alz-field :is(input, textarea, select):focus-visible {
+  outline-offset: 0;
+  border-color: var(--focus);
+}
+.alz-field__help {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.alz-field__error {
+  display: flex;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--error);
+}
+.alz-field__error svg {
+  flex: none;
+  margin-top: 4px;
+}
+.alz-field [aria-invalid="true"] {
+  border: 2px solid var(--error);
+  padding: 11px 15px;
+}
+.alz-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.alz-check input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  border: 1px solid var(--line-control);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+}
+.alz-check input:checked {
+  background: var(--action);
+  border-color: var(--action);
+}
+.alz-check input:checked::after {
+  content: "";
+  width: 13px;
+  height: 7px;
+  border: solid var(--white);
+  border-width: 0 0 3px 3px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+/* BrandStack: each room slides over the last one and leaves its name showing */
+.alz-stack {
+  --strip: 60px;
+  --from: 0px;
+}
+.alz-stack__room {
+  background: var(--bar);
+  color: var(--on-bar);
+  --focus: var(--accent);
+  position: sticky;
+  top: calc(var(--from) + var(--i, 0) * var(--strip));
+}
+/* The two margins cancel out. They make every room let go at the same moment, so the names leave together. */
+.alz-stack__room {
+  margin-bottom: calc((var(--last, 2) - var(--i, 0)) * var(--strip));
+}
+.alz-stack__room + .alz-stack__room {
+  margin-top: calc((var(--i, 0) - var(--last, 2) - 1) * var(--strip));
+}
+.alz-stack__strip {
+  height: var(--strip);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--on-bar) 35%, transparent);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+}
+.alz-stack__strip::before {
+  content: "";
+  width: 12px;
+  height: 11px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.alz-stack__strip .alz-status {
+  margin-left: auto;
+  align-self: center;
+}
+.alz-stack__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 36px 72px;
+  padding-block: 36px;
+}
+.alz-stack__text {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+}
+.alz-stack__text .alz-title {
+  color: var(--white);
+}
+.alz-stack__text .alz-btn {
+  margin-top: 12px;
+}
+.alz-stack__body img {
+  min-width: 0;
+  flex: 1 1 380px;
+  width: 380px;
+  max-width: 560px;
+  height: 330px;
+  object-fit: cover;
+}
+@media (max-width: 350px) {
+  .alz-stack__strip {
+    gap: 8px;
+  }
+  .alz-stack__strip .alz-status {
+    padding-inline: 8px;
+    gap: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px), (max-height: 560px) {
+  .alz-stack:not(.alz-stack--always) .alz-stack__room {
+    position: static;
+  }
+}
+
+/* StepLine */
+.alz-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 36px 72px;
+}
+.alz-steps__intro {
+  flex: 1 1 320px;
+  position: sticky;
+  top: var(--space-9);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.alz-steps ol {
+  flex: 1 1 420px;
+}
+.alz-steps li {
+  position: relative;
+  padding: 0 0 64px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.alz-steps li:last-child {
+  padding-bottom: 0;
+}
+.alz-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 20px;
+  height: 18px;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.alz-steps__line {
+  position: absolute;
+  left: 8px;
+  top: 32px;
+  bottom: 4px;
+  width: 4px;
+  background: var(--line);
+}
+.alz-steps__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+}
+.alz-steps li:last-child .alz-steps__line {
+  display: none;
+}
+@media (max-width: 760px) {
+  .alz-steps__intro {
+    position: static;
+  }
+}
+
+/* Movement. Everything rests in its final place, so nothing depends on it. */
+@keyframes alz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes alz-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes alz-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+/* Pictures of an opening fade in one after the other */
+@keyframes alz-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes alz-peek {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .alz-reveal > * {
+    animation: alz-reveal 900ms var(--ease-settle) backwards;
+    animation-delay: calc(200ms + var(--i, 0) * 250ms);
+  }
+  .alz-raise > * {
+    animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
+    animation-delay: calc(var(--i, 0) * var(--time-step));
+  }
+  @supports (animation-timeline: view()) {
+    /*
+     * Variables keep the timeline out of the animation shorthand. The CSS minifier would join them otherwise, and
+     * browsers drop the result.
+     */
+    .alz {
+      --in-view: view();
+      --mid-view: view(block 45% 55%);
+    }
+    .alz-rise > * {
+      animation: alz-rise linear both;
+      animation-timeline: var(--in-view);
+      animation-range: entry 0% entry 55%;
+    }
+    .alz-rise > *:nth-child(3n + 2) {
+      animation-range: entry 8% entry 70%;
+    }
+    .alz-rise > *:nth-child(3n) {
+      animation-range: entry 16% entry 85%;
+    }
+    .alz-peek {
+      animation: alz-peek linear both;
+      animation-timeline: var(--in-view);
+      animation-range: entry 20% entry 100%;
+    }
+    .alz-steps__line::after {
+      animation: alz-fill linear both;
+      animation-timeline: var(--mid-view);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alz *,
+  .alz *::before,
+  .alz *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .alz-stack__room {
+    position: static !important;
+  }
+}

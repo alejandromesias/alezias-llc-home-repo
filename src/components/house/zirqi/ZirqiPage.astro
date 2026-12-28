@@ -1,0 +1,37 @@
+---
+/** The Zirqi page. Every language renders this one component, with its own strings. */
+import demoStore from "../../../assets/zirqi/madrugal-home.jpg";
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import type { Locale } from "../../../lib/site-config";
+import RoomLinks from "../RoomLinks.astro";
+import Compare from "./Compare.astro";
+import Found from "./Found.astro";
+import Included from "./Included.astro";
+import OrderSteps from "./OrderSteps.astro";
+import StartBand from "./StartBand.astro";
+import ZirqiHero from "./ZirqiHero.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<HouseLayout
+  title={t(locale, "zirqi.meta.title")}
+  description={t(locale, "zirqi.meta.description")}
+  locale={locale}
+  path="/zirqi"
+  theme="zirqi"
+  shareImage={demoStore}
+>
+  <ZirqiHero locale={locale} />
+  <OrderSteps locale={locale} />
+  <Found locale={locale} />
+  <Compare locale={locale} />
+  <Included locale={locale} />
+  <StartBand locale={locale} />
+  <RoomLinks locale={locale} current="zirqi" />
+</HouseLayout>

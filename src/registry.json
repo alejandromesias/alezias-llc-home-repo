@@ -275,6 +275,55 @@
       "path": "src/components/services/ServiceCard.astro",
       "props": ["service", "locale", "headingLevel"],
       "i18nAware": true
+    },
+    {
+      "name": "TopBar",
+      "tier": "component",
+      "path": "src/components/house/TopBar.astro",
+      "props": ["locale", "path"],
+      "i18nAware": true
+    },
+    {
+      "name": "LegalFooter",
+      "tier": "component",
+      "path": "src/components/house/LegalFooter.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "StatusLabel",
+      "tier": "component",
+      "path": "src/components/house/StatusLabel.astro",
+      "props": ["locale", "status"],
+      "i18nAware": true
+    },
+    {
+      "name": "Wordmark",
+      "tier": "component",
+      "path": "src/components/house/Wordmark.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "Arrow",
+      "tier": "component",
+      "path": "src/components/house/Arrow.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "BigA",
+      "tier": "component",
+      "path": "src/components/house/BigA.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "ArrowOut",
+      "tier": "component",
+      "path": "src/components/house/ArrowOut.astro",
+      "props": [],
+      "i18nAware": false
     }
   ],
   "sections": [
@@ -401,13 +450,244 @@
       "path": "src/components/sections/LogoCloud.astro",
       "props": ["title", "logos"],
       "i18nAware": true
+    },
+    {
+      "name": "HomeHero",
+      "tier": "section",
+      "path": "src/components/house/HomeHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Services",
+      "tier": "section",
+      "path": "src/components/house/Services.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "BrandStack",
+      "tier": "section",
+      "path": "src/components/house/BrandStack.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "AboutBand",
+      "tier": "section",
+      "path": "src/components/house/AboutBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Workshop",
+      "tier": "section",
+      "path": "src/components/house/Workshop.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ContactBand",
+      "tier": "section",
+      "path": "src/components/house/ContactBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "RoomLinks",
+      "tier": "section",
+      "path": "src/components/house/RoomLinks.astro",
+      "props": ["locale", "current"],
+      "i18nAware": true
+    },
+    {
+      "name": "WhiskerfolkHero",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/WhiskerfolkHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Story",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Story.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Making",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Making.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Collections",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Collections.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Identity",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/Identity.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ShopFacts",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/ShopFacts.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ShopBand",
+      "tier": "section",
+      "path": "src/components/house/whiskerfolk/ShopBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "AnangkeCmsHero",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/AnangkeCmsHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Goals",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Goals.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Files",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Files.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "States",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/States.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Parts",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Parts.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "TimeSavers",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/TimeSavers.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Progress",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Progress.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "TryIt",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/TryIt.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "ZirqiHero",
+      "tier": "section",
+      "path": "src/components/house/zirqi/ZirqiHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "OrderSteps",
+      "tier": "section",
+      "path": "src/components/house/zirqi/OrderSteps.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Found",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Found.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Compare",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Compare.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Included",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Included.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "StartBand",
+      "tier": "section",
+      "path": "src/components/house/zirqi/StartBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
     }
   ],
   "pages": [
     {
       "name": "Home",
       "path": "src/pages/index.astro",
-      "locales": ["en"]
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Home (other languages)",
+      "path": "src/pages/[locale]/index.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "Whiskerfolk",
+      "path": "src/pages/whiskerfolk.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Whiskerfolk (other languages)",
+      "path": "src/pages/[locale]/whiskerfolk.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "AnangkeCMS",
+      "path": "src/pages/anangkecms.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "AnangkeCMS (other languages)",
+      "path": "src/pages/[locale]/anangkecms.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "Zirqi",
+      "path": "src/pages/zirqi.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Zirqi (other languages)",
+      "path": "src/pages/[locale]/zirqi.astro",
+      "locales": ["es"]
     },
     {
       "name": "About",

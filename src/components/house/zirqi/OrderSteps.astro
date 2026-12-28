@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import cart from "../../../assets/zirqi/madrugal-cart.jpg";
+import products from "../../../assets/zirqi/madrugal-products.jpg";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pictures = [
+  { id: "browse", image: products },
+  { id: "cart", image: cart },
+];
+---
+
+<section class="alz-section alz-band">
+  <div class="alz-wrap">
+    <h2 class="alz-title steps__title">{t(locale, "zirqi.order.title")}</h2>
+    <ol class="alz-grid alz-rise steps">
+      {pictures.map(({ id, image }) => (
+        <li>
+          <div class="steps__picture">
+            <Image
+              src={image}
+              width={600}
+              sizes="330px"
+              alt={t(locale, `zirqi.order.${id}.picture`)}
+            />
+          </div>
+          <h3 class="alz-item-title">{t(locale, `zirqi.order.${id}.title`)}</h3>
+          <p>{t(locale, `zirqi.order.${id}.text`)}</p>
+        </li>
+      ))}
+      <li>
+        <div class="steps__picture">
+          {/* The demo store is in Spanish, so its messages stay in Spanish on every page. */}
+          <div class="alz-chat" lang="es">
+            <p class="is-customer">
+              ¡Hola Madrugal! Quiero hacer este pedido:
+              <br />
+              <br />1 × Loja (250 g)
+              <br />
+              $9.50
+              <br />
+              <br />
+              <strong>Total: $9.50</strong>
+            </p>
+            <p>¡Hola! Sí tenemos. ¿A qué dirección lo enviamos?</p>
+          </div>
+        </div>
+        <h3 class="alz-item-title">{t(locale, "zirqi.order.send.title")}</h3>
+        <p>{t(locale, "zirqi.order.send.text")}</p>
+      </li>
+    </ol>
+    <p class="alz-intro steps__later">{t(locale, "zirqi.order.later")}</p>
+  </div>
+</section>
+
+<style>
+  .steps__title {
+    max-width: 17em;
+  }
+
+  .steps {
+    --min: 300px;
+
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .steps__later {
+    max-width: 68ch;
+    padding-left: var(--space-3);
+    border-left: 6px solid var(--accent);
+    color: var(--ink);
+  }
+
+  .steps__picture {
+    height: 400px;
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tint);
+  }
+
+  .steps__picture :global(img) {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    outline: 1px solid var(--line);
+  }
+
+  .steps__picture > .alz-chat {
+    width: 100%;
+    max-width: 310px;
+  }
+</style>

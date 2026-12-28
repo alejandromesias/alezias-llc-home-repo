@@ -22,7 +22,16 @@ describe('canonicalUrl', () => {
 });
 
 describe('hreflangLinks', () => {
-  it('lists one alternate per locale for the content path', () => {
+  it('lists every language of a translated page', () => {
+    const links = [
+      { rel: 'alternate', href: 'https://alezias.com', hreflang: 'en' },
+      { rel: 'alternate', href: 'https://alezias.com/es', hreflang: 'es' },
+    ];
+    expect(hreflangLinks('/')).toEqual(links);
+    expect(hreflangLinks('/es/')).toEqual(links);
+  });
+
+  it('lists English alone for a page that is not translated', () => {
     expect(hreflangLinks('/services/')).toEqual([
       {
         rel: 'alternate',
@@ -71,6 +80,25 @@ describe('ogMeta', () => {
     expect(tags['og:image:secure_url']).toBe('https://alezias.com/og/a.png');
     expect(tags['og:image:width']).toBe('1200');
     expect(tags['og:image:height']).toBe('630');
+  });
+
+  it.each(['/og/home/en', '/_astro/editor.a1b2.png'])(
+    'gives the whole address of the image at %s',
+    (path) => {
+      const tags = ogMeta({ ...meta, image: path });
+      expect(tags['og:image']).toBe(`https://alezias.com${path}`);
+      expect(tags['og:image:secure_url']).toBe(`https://alezias.com${path}`);
+    },
+  );
+
+  it('states the size of a picture that brings its own', () => {
+    const tags = ogMeta({
+      ...meta,
+      image: '/_astro/editor.png',
+      imageSize: { width: 1400, height: 860 },
+    });
+    expect(tags['og:image:width']).toBe('1400');
+    expect(tags['og:image:height']).toBe('860');
   });
 
   it('falls back to the page URL when no image is given', () => {

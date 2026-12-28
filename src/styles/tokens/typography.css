@@ -1,6 +1,6 @@
 /**
  * Typography tokens — Font families, fluid type scale, heading weights
- * Fontsource variable fonts: Manrope (body), Outfit (headings), JetBrains Mono (code)
+ * Fontsource variable fonts: Manrope (body and headings), JetBrains Mono (code)
  */
 
 :root {
@@ -8,9 +8,7 @@
   --font-sans:
     "Manrope Variable", "Manrope Fallback", system-ui, -apple-system,
     blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
-  --font-heading:
-    "Outfit Variable", "Outfit Fallback", system-ui, -apple-system,
-    blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --font-heading: var(--font-sans);
   --font-mono:
     "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace,
     sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", monospace;

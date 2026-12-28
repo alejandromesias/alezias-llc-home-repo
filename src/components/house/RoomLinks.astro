@@ -1,0 +1,47 @@
+---
+/** The way out of a brand page: the other two brands. */
+import anangkecms from "../../assets/house/card-anangkecms.svg";
+import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
+import zirqi from "../../assets/house/card-zirqi-shop.svg";
+import { resolveRoute } from "../../i18n/routes";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+  /** The brand of this page, which is left out. */
+  current: "whiskerfolk" | "anangkecms" | "zirqi";
+}
+
+const { locale, current } = Astro.props;
+const rooms = [
+  { id: "whiskerfolk", name: "Whiskerfolk", drawing: whiskerfolk },
+  { id: "anangkecms", name: "AnangkeCMS", drawing: anangkecms },
+  { id: "zirqi", name: "Zirqi", drawing: zirqi },
+].filter(({ id }) => id !== current);
+---
+
+<section class="alz-section" data-theme="alezias">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "rooms.title")}</h2>
+    <div class="alz-grid alz-rise rooms">
+      {
+        rooms.map(({ id, name, drawing }) => (
+          <a class="alz-roomlink" href={resolveRoute(locale, `/${id}`)}>
+            <img src={drawing.src} width="288" height="200" alt="" />
+            <span>
+              <strong>{name}</strong>
+              {t(locale, `rooms.${id}`)}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .rooms {
+    --min: 420px;
+  }
+</style>

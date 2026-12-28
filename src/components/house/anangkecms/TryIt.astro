@@ -1,0 +1,49 @@
+---
+import { ANANGKECMS_REPOSITORY } from "../../../config/brands.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const commands = `git clone ${ANANGKECMS_REPOSITORY}.git
+cd AnangkeCMS
+npm ci
+npm run demo`;
+---
+
+<section class="alz-section alz-dark">
+  <div class="alz-wrap try alz-rise">
+    <div class="try__text">
+      <h2 class="alz-title">{t(locale, "anangkecms.try.title")}</h2>
+      <p class="alz-intro">{t(locale, "anangkecms.try.text")}</p>
+    </div>
+    <pre class="alz-code try__code">{commands}</pre>
+  </div>
+</section>
+
+<style>
+  .alz-section > .try {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .try__text {
+    flex: 1 1 400px;
+    min-width: 0;
+    max-width: 50ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .try__code {
+    flex: 1 1 440px;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

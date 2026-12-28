@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import icon from "../../../assets/whiskerfolk/whiskerfolk-icon.png";
+import logo from "../../../assets/whiskerfolk/whiskerfolk-logo.png";
+import share from "../../../assets/whiskerfolk/whiskerfolk-share-image.jpg";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pieces = [
+  { id: "logo", image: logo, width: 300 },
+  { id: "icon", image: icon, width: 180 },
+  { id: "share", image: share, width: 340 },
+];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "whiskerfolk.identity.title")}</h2>
+      <p class="alz-intro">{t(locale, "whiskerfolk.identity.intro")}</p>
+    </div>
+    <div class="alz-grid alz-rise">
+      {
+        pieces.map(({ id, image, width }) => (
+          <figure>
+            <div class:list={["plate", `plate--${id}`]}>
+              <Image
+                src={image}
+                width={width}
+                alt={t(locale, `whiskerfolk.identity.${id}.picture`)}
+              />
+            </div>
+            <figcaption class="alz-caption">
+              {t(locale, `whiskerfolk.identity.${id}.text`)}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .plate {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+  }
+
+  .plate :global(img) {
+    width: 76%;
+    height: auto;
+  }
+
+  .plate--logo {
+    background: var(--peach);
+  }
+
+  .plate--icon {
+    background: var(--tint);
+  }
+
+  .plate--icon :global(img) {
+    width: 46%;
+  }
+
+  .plate--share {
+    background: var(--bar);
+  }
+
+  .plate--share :global(img) {
+    width: 86%;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const places = [
+  { id: "browser", parts: ["editor", "preview"], look: "" },
+  {
+    id: "machine",
+    parts: ["server", "clone", "render"],
+    look: "alz-flow__panel--accent",
+  },
+  { id: "outside", parts: ["repository", "developers", "website"], look: "outside" },
+];
+---
+
+<section class="alz-section alz-tint">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "anangkecms.parts.title")}</h2>
+    <div class="alz-flow__row alz-rise">
+      {
+        places.map(({ id, parts, look }) => (
+          <div class:list={["alz-flow__panel", look]}>
+            <h3 class="alz-item-title">
+              {t(locale, `anangkecms.parts.${id}.title`)}
+            </h3>
+            <p>{t(locale, `anangkecms.parts.${id}.text`)}</p>
+            <ul>
+              {parts.map((part) => (
+                <li>{t(locale, `anangkecms.parts.${id}.${part}`)}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .alz-tint p {
+    /* Darker than usual, because this ground is darker too. */
+    color: var(--dark-navy);
+  }
+
+  .outside {
+    border-style: dashed;
+  }
+</style>

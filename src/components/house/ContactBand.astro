@@ -1,0 +1,44 @@
+---
+import palettes from "../../assets/house/home-logo-palettes.svg";
+import { siteConfig } from "../../config/site.config";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="alz-section alz-dark" id="contact">
+  <div class="alz-wrap alz-contact">
+    <div class="alz-contact__text">
+      <h2 class="alz-title">
+        {t(locale, "home.contact.before")}{" "}
+        <span class="alz-room">{t(locale, "home.contact.room")}</span>{" "}
+        {t(locale, "home.contact.after")}
+      </h2>
+      <p class="alz-intro contact__invitation">
+        {t(locale, "home.contact.text")}
+      </p>
+      <a class="alz-btn alz-btn--light" href={`mailto:${siteConfig.email}`}>
+        {siteConfig.email}
+      </a>
+    </div>
+    <div class="alz-contact__picture">
+      <img
+        src={palettes.src}
+        width="522"
+        height="108"
+        alt={t(locale, "home.contact.picture")}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__invitation {
+    max-width: 40ch;
+  }
+</style>

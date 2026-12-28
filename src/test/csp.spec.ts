@@ -6,6 +6,13 @@ import { expect, type Page, test } from '@playwright/test';
  */
 const PAGES = [
   '/',
+  '/es/',
+  '/whiskerfolk/',
+  '/es/whiskerfolk/',
+  '/anangkecms/',
+  '/es/anangkecms/',
+  '/zirqi/',
+  '/es/zirqi/',
   '/about/',
   '/blog/',
   '/blog/welcome/',
@@ -56,7 +63,7 @@ test.describe('content security policy', () => {
 
   test('search (Pagefind WebAssembly) works under CSP', async ({ page }) => {
     const violations = await collectViolations(page);
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/about/', { waitUntil: 'networkidle' });
     await page.keyboard.press('Control+k');
     const input = page.locator('#search-modal input').first();
     await expect(input).toBeVisible();

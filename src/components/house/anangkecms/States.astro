@@ -1,0 +1,162 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const sheet = "M2 24h84v102H2z";
+const lines = "M18 52h40M18 72h52M18 92h30";
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "anangkecms.states.title")}</h2>
+    <ol class="states">
+      <li>
+        <svg viewBox="0 0 380 150" aria-hidden="true">
+          <path class="paper" stroke-dasharray="8 7" d={sheet}></path>
+          <path class="writing" d={lines}></path>
+          <path class="track" stroke-dasharray="8 7" d="M108 75H380"></path>
+        </svg>
+        <h3 class="alz-item-title">
+          {t(locale, "anangkecms.states.draft.title")}
+        </h3>
+        <p>{t(locale, "anangkecms.states.draft.text")}</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 380 150" aria-hidden="true">
+          <path class="paper paper--saved" d={sheet}></path>
+          <path class="writing" d={lines}></path>
+          <path class="track track--fill" d="M86 75H380"></path>
+        </svg>
+        <h3 class="alz-item-title">
+          {t(locale, "anangkecms.states.saved.title")}
+        </h3>
+        <p>{t(locale, "anangkecms.states.saved.text")}</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 380 150" aria-hidden="true">
+          <path class="track track--fill" d="M0 75H380"></path>
+          <circle class="paper" cx="40" cy="75" r="11"></circle>
+          <circle class="paper" cx="110" cy="75" r="11"></circle>
+          <g class="published">
+            <circle cx="190" cy="75" r="22"></circle>
+            <path d="M180 75l7 8 13-15"></path>
+          </g>
+        </svg>
+        <h3 class="alz-item-title">
+          {t(locale, "anangkecms.states.published.title")}
+        </h3>
+        <p>{t(locale, "anangkecms.states.published.text")}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .states {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    view-timeline: --states block;
+  }
+
+  .states li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .states p {
+    max-width: 38ch;
+    padding-inline-end: var(--space-4);
+  }
+
+  .states svg {
+    width: 100%;
+    margin-bottom: var(--space-1);
+  }
+
+  .paper,
+  .track,
+  .writing {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+
+  .paper {
+    fill: var(--white);
+  }
+
+  .paper--saved {
+    fill: var(--tint);
+  }
+
+  .writing {
+    stroke-width: 4;
+  }
+
+  .published circle {
+    fill: var(--ink);
+  }
+
+  .published path {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 4;
+  }
+
+  @media (max-width: 760px) {
+    .states {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .states svg {
+      max-width: 340px;
+    }
+  }
+
+  /* The change travels from one state to the next while the page scrolls. */
+  @keyframes travel {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    @supports (animation-timeline: view()) {
+      .states {
+        --along: --states;
+      }
+
+      .track--fill,
+      .published {
+        transform-box: fill-box;
+        animation: travel linear both;
+        animation-timeline: var(--along);
+        animation-range: entry 70% cover 40%;
+      }
+
+      li:last-child .track--fill {
+        animation-range: cover 40% cover 50%;
+      }
+
+      .published {
+        transform-origin: center;
+        animation-name: arrive;
+        animation-range: cover 43% cover 50%;
+      }
+    }
+  }
+</style>

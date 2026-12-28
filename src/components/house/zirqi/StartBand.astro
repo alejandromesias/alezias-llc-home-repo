@@ -1,0 +1,64 @@
+---
+import { siteConfig } from "../../../config/site.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="alz-section start">
+  <div class="alz-wrap start__in alz-rise">
+    <div class="start__text">
+      <h2 class="alz-title">{t(locale, "zirqi.start.title")}</h2>
+      <p class="alz-intro">{t(locale, "zirqi.start.text")}</p>
+      <a
+        class="alz-btn start__write"
+        href={`mailto:${siteConfig.email}?subject=Zirqi`}
+      >
+        {t(locale, "zirqi.write")}
+      </a>
+    </div>
+    <div class="alz-item start__owner">
+      <h3 class="alz-item-title">{t(locale, "zirqi.start.owner.title")}</h3>
+      <p>{t(locale, "zirqi.start.owner.text")}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .start {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .start > .start__in {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .start__text {
+    flex: 1 1 440px;
+    min-width: 0;
+    max-width: 50ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .start__write {
+    align-self: flex-start;
+    margin-top: var(--space-1);
+  }
+
+  .start__owner {
+    flex: 1 1 360px;
+    min-width: 0;
+    max-width: 440px;
+  }
+</style>

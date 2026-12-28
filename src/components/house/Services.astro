@@ -1,0 +1,47 @@
+---
+import build from "../../assets/house/home-build.svg";
+import house from "../../assets/house/home-house.svg";
+import scale from "../../assets/house/home-scale.svg";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const services = [
+  { id: "build", drawing: build },
+  { id: "house", drawing: house },
+  { id: "scale", drawing: scale },
+];
+---
+
+<section class="alz-section alz-band" id="what-we-do">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "home.do.title")}</h2>
+      <p class="alz-intro">{t(locale, "home.do.intro")}</p>
+    </div>
+    <div class="alz-grid alz-rise">
+      {
+        services.map(({ id, drawing }) => (
+          <div class="alz-card">
+            <div class="alz-card__drawing">
+              <img src={drawing.src} width="360" height="230" alt="" />
+            </div>
+            <div class="alz-card__body">
+              <h3 class="alz-card-title">{t(locale, `home.${id}.title`)}</h3>
+              <p>{t(locale, `home.${id}.text`)}</p>
+              <ul class="alz-marks">
+                {[1, 2, 3].map((n) => (
+                  <li>{t(locale, `home.${id}.point${n}`)}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

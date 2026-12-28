@@ -1,0 +1,147 @@
+---
+import { Image } from "astro:assets";
+import editor from "../../../assets/anangkecms/anangkecms-editor.png";
+import { ANANGKECMS_REPOSITORY } from "../../../config/brands.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+import ArrowOut from "../ArrowOut.astro";
+import StatusLabel from "../StatusLabel.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+/* A construction drawing: lines with the slope of the logo, and one piece already in place. */
+const side = 72;
+const height = side * 0.9135;
+const run = 0.5473 * 700;
+const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
+  .map((x) => `M${x} 0l${run} 700M${x} 0l${-run} 700`)
+  .join("");
+---
+
+<section class="alz-hero opening">
+  <svg
+    class="opening__drawing"
+    viewBox="0 0 1240 700"
+    aria-hidden="true"
+  >
+    <path class="l" d={rays}></path>
+    <path
+      class="l"
+      stroke-dasharray="7 7"
+      d={`M480 ${height}H2400M552 ${2 * height}H2400`}
+    ></path>
+    <path class="opening__piece" d={`M696 0h${side}l${-side / 2} ${height}z`}
+    ></path>
+  </svg>
+  <div class="alz-wrap opening__in">
+    <div class="opening__text">
+      <h1 class="alz-page">{t(locale, "anangkecms.hero.title")}</h1>
+      <p class="alz-intro">{t(locale, "anangkecms.hero.lead")}</p>
+      <div class="opening__actions">
+        <a class="alz-btn" href={ANANGKECMS_REPOSITORY}>
+          {t(locale, "anangkecms.hero.github")}
+          <ArrowOut />
+        </a>
+        <StatusLabel locale={locale} status="development" />
+      </div>
+    </div>
+    <div class="opening__picture alz-reveal">
+      <Image
+        class="opening__editor"
+        src={editor}
+        width={1280}
+        sizes="(max-width: 960px) 92vw, 640px"
+        alt={t(locale, "anangkecms.hero.editor")}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .opening {
+    background: var(--tint);
+  }
+
+  /* Keeps its size at every width, so the piece hangs above the text. */
+  .opening__drawing {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(50% - 620px);
+    width: 1240px;
+    height: 700px;
+    overflow: visible;
+    transform-origin: 50% 0;
+  }
+
+  @media (max-width: 1100px) {
+    .opening__drawing {
+      transform: scale(0.68);
+    }
+  }
+
+  .opening .l {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tint), var(--ink) 14%);
+  }
+
+  .opening__piece {
+    fill: var(--accent);
+    animation: alz-settle var(--time-rise) var(--ease-settle) 700ms backwards;
+  }
+
+  .opening__in {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-7);
+    padding-block: clamp(var(--space-7), 5vw, 68px);
+  }
+
+  .opening__text {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--dark-navy);
+  }
+
+  .opening__text > h1 {
+    font-size: clamp(36px, 3.9vw, 52px);
+  }
+
+  .opening__text > p {
+    max-width: 46ch;
+  }
+
+  .opening__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px var(--space-4);
+    margin-top: var(--space-1);
+  }
+
+  .opening__actions :global(.alz-status) {
+    align-self: center;
+  }
+
+  .opening__picture {
+    flex: 1.4 1 480px;
+    min-width: 0;
+    max-width: 640px;
+  }
+
+  .opening__editor {
+    width: 100%;
+    height: auto;
+    outline: 1px solid var(--line-strong);
+  }
+</style>

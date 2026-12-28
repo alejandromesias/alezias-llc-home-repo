@@ -1,0 +1,72 @@
+---
+/**
+ * The shell of the pages drawn with the Alezias design system. They have one set of colors per brand and no dark
+ * mode, so this layout has neither the theme switch nor its script.
+ */
+import type { ImageMetadata } from "astro";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import LegalFooter from "../components/house/LegalFooter.astro";
+import TopBar from "../components/house/TopBar.astro";
+import Analytics from "../components/layout/Analytics.astro";
+import SEO from "../components/seo/SEO.astro";
+import { t } from "../i18n/ui";
+import type { Locale } from "../lib/site-config";
+import "../styles/global.css";
+import "../styles/house.css";
+
+export interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  /** Path of the page without its locale, such as "/" or "/zirqi". */
+  path: string;
+  /** Picture for shared links. The drawn one of the company without it. */
+  shareImage?: ImageMetadata;
+  theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
+}
+
+const {
+  title,
+  description,
+  locale,
+  path,
+  theme = "alezias",
+  shareImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={manropeLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <SEO
+      title={title}
+      description={description}
+      locale={locale}
+      path={path}
+      ogImage={shareImage?.src ?? `/og/home/${locale}`}
+      ogImageSize={shareImage}
+    />
+  </head>
+  <body class="alz" data-theme={theme}>
+    <a href="#main-content" class="skip-link">
+      {t(locale, "aria.skipToContent")}
+    </a>
+    <TopBar locale={locale} path={path} />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Analytics locale={locale} />
+    <LegalFooter locale={locale} />
+  </body>
+</html>

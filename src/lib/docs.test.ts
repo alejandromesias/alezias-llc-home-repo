@@ -43,12 +43,16 @@ describe('docs helpers', () => {
 
   it('links a tab to its landing page, or to the docs home', () => {
     expect(
-      tabHref('en', { id: 'guide', label: { en: 'Guide' }, groups: [] }),
+      tabHref('en', {
+        id: 'guide',
+        label: { en: 'Guide', es: 'Guía' },
+        groups: [],
+      }),
     ).toBe('/docs/');
     expect(
       tabHref('en', {
         id: 'api',
-        label: { en: 'API' },
+        label: { en: 'API', es: 'API' },
         groups: [],
         landing: 'api',
       }),
@@ -56,7 +60,9 @@ describe('docs helpers', () => {
   });
 
   it('picks the localized string and the UI strings', () => {
-    expect(l('en', { en: 'Hello' })).toBe('Hello');
+    expect(l('en', { en: 'Hello', es: 'Hola' })).toBe('Hello');
+    expect(l('es', { en: 'Hello', es: 'Hola' })).toBe('Hola');
     expect(docsUi('en').docs).toBe('Docs');
+    expect(docsUi('es').docs).toBe('Documentación');
   });
 });

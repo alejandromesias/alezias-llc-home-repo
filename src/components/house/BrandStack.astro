@@ -1,0 +1,82 @@
+---
+import anangkecms from "../../assets/house/card-anangkecms.svg";
+import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
+import zirqi from "../../assets/house/card-zirqi-shop.svg";
+import { resolveRoute } from "../../i18n/routes";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../lib/site-config";
+import Arrow from "./Arrow.astro";
+import StatusLabel from "./StatusLabel.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const brands = [
+  {
+    id: "whiskerfolk",
+    name: "Whiskerfolk",
+    status: "live",
+    drawing: whiskerfolk,
+  },
+  {
+    id: "anangkecms",
+    name: "AnangkeCMS",
+    status: "development",
+    drawing: anangkecms,
+  },
+  { id: "zirqi", name: "Zirqi", status: "opening", drawing: zirqi },
+] as const;
+---
+
+<section class="brands" id="brands">
+  <div class="alz-wrap brands__heading">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "home.brands.title")}</h2>
+      <p class="alz-intro">{t(locale, "home.brands.intro")}</p>
+    </div>
+  </div>
+  <div class="alz-stack">
+    {
+      brands.map(({ id, name, status, drawing }, index) => (
+        <article
+          class="alz-stack__room"
+          data-theme={id}
+          style={{ "--i": index }}
+        >
+          <div class="alz-wrap">
+            <div class="alz-stack__strip">
+              {name}
+              <StatusLabel locale={locale} status={status} />
+            </div>
+            <div class="alz-stack__body">
+              <div class="alz-stack__text">
+                <h3 class="alz-title">{t(locale, `home.${id}.title`)}</h3>
+                <p class="alz-intro">{t(locale, `home.${id}.text`)}</p>
+                <a
+                  class="alz-btn alz-btn--accent"
+                  href={resolveRoute(locale, `/${id}`)}
+                >
+                  {t(locale, `home.${id}.more`)}
+                  <Arrow />
+                </a>
+              </div>
+              <img src={drawing.src} width="288" height="200" alt="" />
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .brands__heading {
+    padding-block: clamp(var(--space-7), 6.4vw, var(--space-9)) var(--space-6);
+  }
+
+  .alz-stack {
+    --from: var(--bar-height);
+  }
+</style>

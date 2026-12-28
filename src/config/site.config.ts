@@ -89,8 +89,7 @@ export const siteConfig: SiteConfig = {
   name: 'Alezias',
   description: 'Alezias. Where online brands are built, housed and scaled.',
   author: 'Alezias LLC',
-  // Placeholder address until the real contact inbox is decided.
-  email: 'hello@alezias.com',
+  email: 'contact@alezias.com',
   authorImage: '/images/author.jpg',
 
   /* Social links */
@@ -100,7 +99,7 @@ export const siteConfig: SiteConfig = {
       url: 'https://github.com/alejandromesias/alezias-llc-home-repo',
       label: 'GitHub',
     },
-    { platform: 'email', url: 'mailto:hello@alezias.com', label: 'Email' },
+    { platform: 'email', url: 'mailto:contact@alezias.com', label: 'Email' },
   ],
 
   /* Header settings */
@@ -147,13 +146,13 @@ export const siteConfig: SiteConfig = {
   /* Branding */
   branding: {
     colors: {
-      primary: '#171717',
-      secondary: '#737373',
-      accent: '#404040',
+      primary: '#193d68',
+      secondary: '#0f2747',
+      accent: '#086f4e',
       background: '#ffffff',
-      foreground: '#171717',
-      border: '#e5e5e5',
-      ring: '#171717',
+      foreground: '#193d68',
+      border: '#d3dae1',
+      ring: '#193d68',
     },
     logo: {
       light: '/logos/logo-light.svg',

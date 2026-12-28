@@ -1,0 +1,29 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const details = ["browse", "reads", "saved", "widths", "images", "dark"];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "anangkecms.details.title")}</h2>
+    <div class="alz-grid alz-rise">
+      {
+        details.map((id) => (
+          <div class="alz-item">
+            <h3 class="alz-item-title">
+              {t(locale, `anangkecms.details.${id}.title`)}
+            </h3>
+            <p>{t(locale, `anangkecms.details.${id}.text`)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
