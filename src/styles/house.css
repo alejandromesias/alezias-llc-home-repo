@@ -1548,12 +1548,6 @@ html:has(.alz-bar--sticky) {
 }
 
 /* Movement. Everything rests in its final place, so nothing depends on it. */
-@keyframes alz-rise {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-}
 @keyframes alz-fill {
   from {
     transform: scaleY(0);
@@ -1565,13 +1559,6 @@ html:has(.alz-bar--sticky) {
     transform: translateY(-26px);
   }
 }
-/* Pictures of an opening fade in one after the other */
-@keyframes alz-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
 @keyframes alz-peek {
   from {
     opacity: 0;
@@ -1579,10 +1566,6 @@ html:has(.alz-bar--sticky) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .alz-reveal > * {
-    animation: alz-reveal 900ms var(--ease-settle) backwards;
-    animation-delay: calc(200ms + var(--i, 0) * 250ms);
-  }
   .alz-raise > * {
     animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
     animation-delay: calc(var(--i, 0) * var(--time-step));
@@ -1596,17 +1579,6 @@ html:has(.alz-bar--sticky) {
       --in-view: view();
       --mid-view: view(block 45% 55%);
     }
-    .alz-rise > * {
-      animation: alz-rise linear both;
-      animation-timeline: var(--in-view);
-      animation-range: entry 0% entry 55%;
-    }
-    .alz-rise > *:nth-child(3n + 2) {
-      animation-range: entry 8% entry 70%;
-    }
-    .alz-rise > *:nth-child(3n) {
-      animation-range: entry 16% entry 85%;
-    }
     .alz-peek {
       animation: alz-peek linear both;
       animation-timeline: var(--in-view);
@@ -1618,6 +1590,106 @@ html:has(.alz-bar--sticky) {
     }
   }
 }
+/*
+ * Things arrive in blocks, each fading in as it rises: a heading, then its whole grid as one piece. Every block
+ * arrives from the first paint, with no script; an opening's words move first and the rest just after, on a curve
+ * that starts softly so the move is not spent while the page is still loading. src/lib/reveal.ts holds the blocks
+ * below the screen until they are reached, and lists the same ones as here.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .alz
+    :is(
+      .alz-hero__text,
+      .head__in,
+      .alz-hero__picture,
+      .alz-section > .alz-wrap > *:not(.alz-peek),
+      .brands__heading,
+      .alz-stack__body,
+      .posts__in > *,
+      .screenshot,
+      .body > *,
+      .band__in
+    ) {
+    --reveal-delay: 100ms;
+  }
+  .alz :is(.alz-hero__text, .head__in) {
+    --reveal-delay: 0ms;
+  }
+  .alz
+    :is(
+      .alz-hero__text,
+      .head__in,
+      .alz-hero__picture,
+      .alz-section > .alz-wrap > *:not(.alz-peek),
+      .brands__heading,
+      .alz-stack__body,
+      .posts__in > *,
+      .screenshot,
+      .body > *,
+      .band__in
+    ):not([data-reveal-state]) {
+    animation: alz-arrive var(--time-rise) cubic-bezier(0.4, 0, 0.2, 1)
+      var(--reveal-delay) backwards;
+  }
+  .alz [data-reveal-state="showing"] {
+    animation: alz-arrive var(--time-rise) cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay) backwards;
+  }
+  .alz [data-reveal-state="waiting"] {
+    opacity: var(--reveal-opacity);
+    translate: 0 var(--reveal-shift);
+  }
+}
+@keyframes alz-arrive {
+  from {
+    opacity: var(--reveal-opacity);
+    translate: 0 var(--reveal-shift);
+  }
+}
+
+/* A button lifts under the pointer and gives way while it is held. A plain link dims while held. */
+@media (prefers-reduced-motion: no-preference) {
+  .alz .alz-btn {
+    position: relative;
+    transition:
+      background-color var(--time-fast),
+      border-color var(--time-fast),
+      color var(--time-fast),
+      translate var(--time-press) var(--ease-settle),
+      scale var(--time-press) var(--ease-settle);
+  }
+  .alz .alz-btn:not(:disabled):hover {
+    translate: 0 -1px;
+  }
+  .alz .alz-bar__menu summary,
+  .alz .alz-postcard {
+    transition:
+      border-color var(--time-fast),
+      scale var(--time-press) var(--ease-settle);
+  }
+  .alz :is(.alz-btn:not(:disabled), .alz-bar__menu summary):active {
+    scale: 0.93;
+    transition-duration: 0s;
+  }
+  .alz .alz-postcard:has(a:active) {
+    scale: 0.97;
+    transition-duration: 0s;
+  }
+  /* The button shrinks under the pointer, so while held it still takes a click at its old edge. */
+  .alz .alz-btn:active::after {
+    content: "";
+    position: absolute;
+    inset: -8px -16px;
+  }
+  .alz :is(.alz-bar__logo, .alz-bar nav a, .alz-footer a) {
+    transition: opacity var(--time-press) var(--ease-settle);
+  }
+}
+.alz :is(.alz-bar__logo, .alz-bar nav a, .alz-footer a):active {
+  opacity: 0.6;
+  transition-duration: 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .alz *,
   .alz *::before,

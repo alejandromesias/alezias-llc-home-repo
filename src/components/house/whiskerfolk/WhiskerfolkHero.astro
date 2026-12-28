@@ -42,7 +42,7 @@ const sizes = "(max-width: 960px) 60vw, 360px";
         <ArrowOut />
       </a>
     </div>
-    <div class="alz-hero__picture opening__tees alz-reveal">
+    <div class="alz-hero__picture opening__tees">
       <div class="opening__pair">
       <Image
         src={zoomies}
@@ -120,8 +120,6 @@ const sizes = "(max-width: 960px) 60vw, 360px";
 
     /* Covers a corner of the first shirt and leaves its cat in view. */
     .opening__pair :global(img + img) {
-      --i: 1;
-
       margin: -32% 0 0 36%;
       outline: 8px solid var(--tint);
     }

@@ -84,5 +84,9 @@ const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs
     </main>
     <Analytics locale={locale} />
     <LegalFooter locale={locale} />
+    <script>
+      import { initReveal } from "../lib/reveal";
+      initReveal();
+    </script>
   </body>
 </html>

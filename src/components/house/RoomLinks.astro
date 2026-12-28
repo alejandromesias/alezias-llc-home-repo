@@ -24,7 +24,7 @@ const rooms = [
 <section class="alz-section" data-theme="alezias">
   <div class="alz-wrap">
     <h2 class="alz-title">{t(locale, current ? "rooms.title" : "notFound.rooms")}</h2>
-    <div class:list={["alz-grid alz-rise rooms", { "rooms--all": !current }]}>
+    <div class:list={["alz-grid rooms", { "rooms--all": !current }]}>
       {
         rooms.map(({ id, name, drawing }) => (
           <a class="alz-roomlink" href={resolveRoute(locale, `/${id}`)}>
