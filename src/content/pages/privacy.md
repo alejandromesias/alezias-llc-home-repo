@@ -8,19 +8,19 @@ order: 5
 translationKey: privacy
 ---
 
-Alezias LLC ("Alezias", "we") is a limited liability company registered in Wyoming, United States, with operations in Ecuador. This policy explains what happens to your personal information when you visit alezias.com or write to us. Alezias LLC is responsible for that information.
+Alezias LLC ("Alezias", "we") is a limited liability company registered in Wyoming, United States, with operations in Ecuador. This policy explains what happens to your personal information when you visit alezias.com or contact us. Alezias LLC is responsible for that information.
 
-**In short:** this website has no forms, no accounts, no advertising and no analytics. We only know who you are if you write to us.
+**In short:** this website has no forms, no accounts, no advertising and no analytics. We only know who you are if you contact us.
 
 ## What this policy covers
 
-This policy covers alezias.com and the messages you send to our email address, including messages about our brands.
+This policy covers alezias.com and the emails, messages and calls we receive, including those about our brands.
 
 Our brands' own websites and stores can have their own privacy policies, and those apply when you use them. Whiskerfolk, for example, takes orders and works with a selling partner, so its store has [its own policy](https://store.whiskerfolk.com/pages/privacy-policy).
 
 ## What we collect
 
-**What you send us.** When you write to us, we receive your email address, your name if you include it, and whatever you choose to tell us, such as a phone number, details of your business or photos of your products. Writing to us is your choice, but we can't reply without a way to reach you.
+**What you send us.** When you contact us, we receive your email address or phone number, your name if you include it, and whatever you choose to tell us, such as details of your business or photos of your products. Contacting us is your choice, but we can't reply without a way to reach you.
 
 **What any website receives.** When you open a page, your browser sends technical information to the company that hosts this site: your IP address, the type of browser and device, the page you asked for and the time. An IP address can also show your approximate location.
 
@@ -56,7 +56,7 @@ If we add analytics or any cookie that is not necessary, we will update this pol
 
 We do not sell your personal information or share it for advertising. We only pass it on to:
 
-- **Our providers:** Cloudflare, which hosts and protects this site, and the company that runs our email. They process the information on our behalf.
+- **Our providers:** Cloudflare, which hosts and protects this site, and the companies that run our email and phone. They process the information on our behalf.
 - **Professional advisers,** such as accountants or lawyers, when we need their help.
 - **Authorities,** when the law requires it.
 - **A new owner,** if Alezias or one of its brands is sold or reorganized. This policy would still protect your information.
@@ -67,7 +67,7 @@ We are a United States company and work from Ecuador, so your information may be
 
 ## How long we keep it
 
-- **Messages:** up to 24 months after our last exchange.
+- **Emails and other messages you send us:** up to 24 months after our last exchange.
 - **Client, supplier and accounting records:** for as long as the contract lasts, and then for the time that tax and commercial law requires.
 - **Technical records of visits:** for the short periods set by our hosting provider.
 
@@ -105,5 +105,8 @@ If we change this policy, we will publish the new version on this page with its 
 
 ## Contact
 
-Alezias LLC, Wyoming, United States  
-[contact@alezias.com](mailto:contact@alezias.com?subject=Privacy)
+Alezias LLC  
+30 N Gould St Ste N  
+Sheridan, WY 82801, United States  
+[contact@alezias.com](mailto:contact@alezias.com?subject=Privacy)  
+[+1 (229) 466-2099](tel:+12294662099)

@@ -8,19 +8,19 @@ order: 5
 translationKey: privacy
 ---
 
-Alezias LLC («Alezias», «nosotros») es una compañía de responsabilidad limitada registrada en Wyoming, Estados Unidos, con operaciones en Ecuador. Esta política explica qué ocurre con sus datos personales cuando visita alezias.com o nos escribe. Alezias LLC es la responsable de esos datos.
+Alezias LLC («Alezias», «nosotros») es una compañía de responsabilidad limitada registrada en Wyoming, Estados Unidos, con operaciones en Ecuador. Esta política explica qué ocurre con sus datos personales cuando visita alezias.com o nos contacta. Alezias LLC es la responsable de esos datos.
 
-**En pocas palabras:** este sitio no tiene formularios, cuentas, publicidad ni herramientas de análisis. Solo sabemos quién es usted si nos escribe.
+**En pocas palabras:** este sitio no tiene formularios, cuentas, publicidad ni herramientas de análisis. Solo sabemos quién es usted si nos contacta.
 
 ## Qué cubre esta política
 
-Esta política cubre alezias.com y los mensajes que envíe a nuestro correo, incluidos los mensajes sobre nuestras marcas.
+Esta política cubre alezias.com y los correos, mensajes y llamadas que recibimos, incluidos los que tratan sobre nuestras marcas.
 
 Los sitios y las tiendas de nuestras marcas pueden tener su propia política de privacidad, que se aplica cuando usted los usa. Whiskerfolk, por ejemplo, recibe pedidos y trabaja con un socio de ventas, así que su tienda tiene [su propia política](https://store.whiskerfolk.com/pages/privacy-policy).
 
 ## Qué datos recopilamos
 
-**Lo que usted nos envía.** Cuando nos escribe, recibimos su dirección de correo, su nombre si lo incluye y lo que decida contarnos, como un número de teléfono, datos de su negocio o fotos de sus productos. Escribirnos es su decisión, pero no podemos responderle sin un medio de contacto.
+**Lo que usted nos envía.** Cuando nos contacta, recibimos su dirección de correo o su número de teléfono, su nombre si lo incluye y lo que decida contarnos, como datos de su negocio o fotos de sus productos. Contactarnos es su decisión, pero no podemos responderle sin un medio de contacto.
 
 **Lo que recibe cualquier sitio web.** Cuando abre una página, su navegador envía información técnica a la empresa que aloja este sitio: su dirección IP, el tipo de navegador y de dispositivo, la página solicitada y la hora. Una dirección IP también puede indicar su ubicación aproximada.
 
@@ -56,7 +56,7 @@ Si agregamos herramientas de análisis o alguna cookie que no sea necesaria, pri
 
 No vendemos sus datos personales ni los compartimos con fines publicitarios. Solo los entregamos a:
 
-- **Nuestros proveedores:** Cloudflare, que aloja y protege este sitio, y la empresa que opera nuestro correo. Tratan los datos por encargo nuestro.
+- **Nuestros proveedores:** Cloudflare, que aloja y protege este sitio, y las empresas que operan nuestro correo y nuestro teléfono. Tratan los datos por encargo nuestro.
 - **Asesores profesionales,** como contadores o abogados, cuando necesitamos su ayuda.
 - **Autoridades,** cuando la ley lo exige.
 - **Un nuevo propietario,** si Alezias o una de sus marcas se vende o se reorganiza. Esta política seguiría protegiendo sus datos.
@@ -67,7 +67,7 @@ Somos una compañía de Estados Unidos y trabajamos desde Ecuador, así que sus 
 
 ## Cuánto tiempo los conservamos
 
-- **Mensajes:** hasta 24 meses después de nuestra última comunicación.
+- **Correos y otros mensajes que nos envíe:** hasta 24 meses después de nuestra última comunicación.
 - **Registros de clientes, proveedores y contabilidad:** mientras dure el contrato y, después, durante el tiempo que exija la ley tributaria y comercial.
 - **Registros técnicos de las visitas:** durante los plazos cortos que fija nuestro proveedor de alojamiento.
 
@@ -105,5 +105,8 @@ Si cambiamos esta política, publicaremos la nueva versión en esta página con 
 
 ## Contacto
 
-Alezias LLC, Wyoming, Estados Unidos  
-[contact@alezias.com](mailto:contact@alezias.com?subject=Privacidad)
+Alezias LLC  
+30 N Gould St Ste N  
+Sheridan, WY 82801, Estados Unidos  
+[contact@alezias.com](mailto:contact@alezias.com?subject=Privacidad)  
+[+1 (229) 466-2099](tel:+12294662099)
