@@ -76,6 +76,7 @@
   --on-bar: #c9d6e4;
   --action: var(--navy);
   --action-hover: var(--dark-navy);
+  --link-hover: var(--deep-green);
   --focus: var(--navy);
   --line: #d3dae1;
   --line-strong: #aeb9c4;
@@ -94,6 +95,7 @@
   --on-bar: #eadccb;
   --action: var(--pine);
   --action-hover: #163a2c;
+  --link-hover: var(--pine);
   --focus: var(--brown);
   --line: #d9d3c0;
   --line-strong: #aeb9c4;
@@ -112,6 +114,7 @@
   --on-bar: #dbe7d2;
   --action: var(--forest);
   --action-hover: #12261a;
+  --link-hover: var(--action-hover);
   --focus: var(--forest);
   --line: #d3dae1;
   --line-strong: #aeb9c4;
@@ -130,6 +133,7 @@
   --on-bar: #dcebec;
   --action: var(--teal);
   --action-hover: #143f45;
+  --link-hover: var(--action-hover);
   --focus: var(--teal);
   --line: #d3dae1;
   --line-strong: #aeb9c4;
