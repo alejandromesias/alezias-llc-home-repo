@@ -65,6 +65,11 @@ const collections = [
     row-gap: var(--space-6);
   }
 
+  /* The picture above already says it is a link. */
+  .collections figcaption a:not(:hover) {
+    text-decoration-line: none;
+  }
+
   @media (max-width: 900px) {
     .collections {
       grid-template-columns: repeat(2, minmax(0, 1fr));
