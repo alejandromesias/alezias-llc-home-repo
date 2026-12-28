@@ -2,10 +2,16 @@
 import anangkecms from "../../assets/house/card-anangkecms.svg";
 import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
 import zirqi from "../../assets/house/card-zirqi-shop.svg";
+import {
+  ANANGKECMS_REPOSITORY,
+  WHISKERFOLK_STORE,
+  ZIRQI_DEMO,
+} from "../../config/brands.config";
 import { resolveRoute } from "../../i18n/routes";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
+import ArrowOut from "./ArrowOut.astro";
 import StatusLabel from "./StatusLabel.astro";
 
 export interface Props {
@@ -19,14 +25,25 @@ const brands = [
     name: "Whiskerfolk",
     status: "live",
     drawing: whiskerfolk,
+    visit: WHISKERFOLK_STORE,
+    visitLabel: "whiskerfolk.hero.shop",
   },
   {
     id: "anangkecms",
     name: "AnangkeCMS",
     status: "development",
     drawing: anangkecms,
+    visit: ANANGKECMS_REPOSITORY,
+    visitLabel: "anangkecms.hero.github",
   },
-  { id: "zirqi", name: "Zirqi", status: "opening", drawing: zirqi },
+  {
+    id: "zirqi",
+    name: "Zirqi",
+    status: "opening",
+    drawing: zirqi,
+    visit: ZIRQI_DEMO,
+    visitLabel: "zirqi.hero.demo",
+  },
 ] as const;
 ---
 
@@ -39,7 +56,7 @@ const brands = [
   </div>
   <div class="alz-stack">
     {
-      brands.map(({ id, name, status, drawing }, index) => (
+      brands.map(({ id, name, status, drawing, visit, visitLabel }, index) => (
         <article
           class="alz-stack__room"
           data-theme={id}
@@ -52,17 +69,35 @@ const brands = [
             </div>
             <div class="alz-stack__body">
               <div class="alz-stack__text">
-                <h3 class="alz-title">{t(locale, `home.${id}.title`)}</h3>
+                <h3 class="alz-title">
+                  <a href={resolveRoute(locale, `/${id}`)}>
+                    {t(locale, `home.${id}.title`)}
+                  </a>
+                </h3>
                 <p class="alz-intro">{t(locale, `home.${id}.text`)}</p>
-                <a
-                  class="alz-btn alz-btn--accent"
-                  href={resolveRoute(locale, `/${id}`)}
-                >
-                  {t(locale, `home.${id}.more`)}
-                  <Arrow />
-                </a>
+                <div class="alz-actions alz-stack__actions">
+                  <a
+                    class="alz-btn alz-btn--accent"
+                    href={resolveRoute(locale, `/${id}`)}
+                  >
+                    {t(locale, `home.${id}.more`)}
+                    <Arrow />
+                  </a>
+                  <a class="alz-btn alz-btn--ghost" href={visit}>
+                    {t(locale, visitLabel)}
+                    <ArrowOut />
+                  </a>
+                </div>
               </div>
-              <img src={drawing.src} width="288" height="200" alt="" />
+              {/* The same way in as the title, so it stays out of the tab order and unannounced. */}
+              <a
+                class="alz-stack__picture"
+                href={resolveRoute(locale, `/${id}`)}
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img src={drawing.src} width="288" height="200" alt="" />
+              </a>
             </div>
           </div>
         </article>
