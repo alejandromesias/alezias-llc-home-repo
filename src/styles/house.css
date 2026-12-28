@@ -1394,13 +1394,11 @@ html:has(.alz-bar--sticky) {
     transform: translateY(-26px);
   }
 }
-/* A picture uncovered along the slope of the logo. The shape is larger than the picture to leave room for an outline. */
+/* Pictures of an opening fade in one after the other */
 @keyframes alz-reveal {
   from {
-    clip-path: polygon(-60% -5%, 0 -5%, -60% 105%, -60% 105%);
-  }
-  to {
-    clip-path: polygon(-60% -5%, 170% -5%, 110% 105%, -60% 105%);
+    opacity: 0;
+    transform: translateY(24px);
   }
 }
 @keyframes alz-peek {
@@ -1437,14 +1435,6 @@ html:has(.alz-bar--sticky) {
     }
     .alz-rise > *:nth-child(3n) {
       animation-range: entry 16% entry 85%;
-    }
-    .alz-reveal--scroll > * > :first-child {
-      animation: alz-reveal linear both;
-      animation-timeline: var(--in-view);
-      animation-range: entry 10% entry 80%;
-    }
-    .alz-reveal--scroll > :nth-child(even) > :first-child {
-      animation-range: entry 25% entry 100%;
     }
     .alz-peek {
       animation: alz-peek linear both;

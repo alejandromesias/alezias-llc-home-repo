@@ -42,18 +42,17 @@ test.describe('Whiskerfolk page', () => {
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
 
-  test('the collections uncover as they scroll into view', async ({ page }) => {
+  test('the collections fade in as they scroll into view', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/whiskerfolk/');
-    const tee = page.locator('.alz-product img').first();
+    const tee = page.locator('.alz-product').first();
     const progress = () =>
       tee.evaluate(
-        (image) =>
-          image.getAnimations()[0]?.effect?.getComputedTiming().progress,
+        (card) => card.getAnimations()[0]?.effect?.getComputedTiming().progress,
       );
     expect(await progress()).toBe(0);
-    await tee.evaluate((image) => {
-      window.scrollBy(0, image.getBoundingClientRect().top - 200);
+    await tee.evaluate((card) => {
+      window.scrollBy(0, card.getBoundingClientRect().top - 200);
     });
     await expect.poll(progress).toBe(1);
   });

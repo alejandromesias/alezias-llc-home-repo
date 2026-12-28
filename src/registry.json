@@ -548,6 +548,62 @@
       "path": "src/components/house/whiskerfolk/ShopBand.astro",
       "props": ["locale"],
       "i18nAware": true
+    },
+    {
+      "name": "AnangkeCmsHero",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/AnangkeCmsHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Goals",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Goals.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Files",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Files.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "States",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/States.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Parts",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Parts.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "TimeSavers",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/TimeSavers.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Progress",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/Progress.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "TryIt",
+      "tier": "section",
+      "path": "src/components/house/anangkecms/TryIt.astro",
+      "props": ["locale"],
+      "i18nAware": true
     }
   ],
   "pages": [
@@ -569,6 +625,16 @@
     {
       "name": "Whiskerfolk (other languages)",
       "path": "src/pages/[locale]/whiskerfolk.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "AnangkeCMS",
+      "path": "src/pages/anangkecms.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "AnangkeCMS (other languages)",
+      "path": "src/pages/[locale]/anangkecms.astro",
       "locales": ["es"]
     },
     {

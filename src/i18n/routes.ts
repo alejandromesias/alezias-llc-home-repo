@@ -23,7 +23,11 @@ export function resolveRoute(locale: Locale, path: string): string {
 }
 
 /** Pages that exist in every language, by content path. The other pages are in the default language only. */
-const TRANSLATED_PATHS: ReadonlySet<string> = new Set(['/', '/whiskerfolk']);
+const TRANSLATED_PATHS: ReadonlySet<string> = new Set([
+  '/',
+  '/whiskerfolk',
+  '/anangkecms',
+]);
 
 /**
  * The languages a page exists in, by its content path (without a locale prefix).

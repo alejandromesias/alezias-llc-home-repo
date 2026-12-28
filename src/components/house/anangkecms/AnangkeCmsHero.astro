@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import editor from "../../../assets/anangkecms/anangkecms-editor.png";
+import { ANANGKECMS_REPOSITORY } from "../../../config/brands.config";
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+import ArrowOut from "../ArrowOut.astro";
+import StatusLabel from "../StatusLabel.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+/* A construction drawing: lines with the slope of the logo, and one piece already in place. */
+const side = 96;
+const height = side * 0.9135;
+const run = 0.5473 * 700;
+const rays = Array.from({ length: 13 }, (_, index) => 480 + index * side)
+  .map((x) => `M${x} 0l${run} 700M${x} 0l${-run} 700`)
+  .join("");
+---
+
+<section class="alz-hero opening">
+  <svg
+    class="opening__drawing"
+    viewBox="0 0 1240 700"
+    aria-hidden="true"
+  >
+    <path class="l" d={rays}></path>
+    <path
+      class="l"
+      stroke-dasharray="7 7"
+      d={`M480 ${height}H2400M576 ${2 * height}H2400`}
+    ></path>
+    <path class="opening__piece" d={`M624 0h${side}l${-side / 2} ${height}z`}
+    ></path>
+  </svg>
+  <div class="alz-wrap opening__in">
+    <div class="opening__heading">
+      <h1 class="alz-page">{t(locale, "anangkecms.hero.title")}</h1>
+      <div class="opening__text">
+        <p class="alz-intro">{t(locale, "anangkecms.hero.lead")}</p>
+        <div class="opening__actions">
+          <a class="alz-btn" href={ANANGKECMS_REPOSITORY}>
+            {t(locale, "anangkecms.hero.github")}
+            <ArrowOut />
+          </a>
+          <StatusLabel locale={locale} status="development" />
+        </div>
+      </div>
+    </div>
+    <div class="alz-reveal">
+      <div class="opening__editor">
+        <Image
+          src={editor}
+          width={1400}
+          sizes="(max-width: 640px) 640px, (max-width: 1240px) 92vw, 1120px"
+          alt={t(locale, "anangkecms.hero.editor")}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .opening {
+    background: var(--tint);
+  }
+
+  /* Keeps its size at every width, so the piece hangs above the text. */
+  .opening__drawing {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(50% - 620px);
+    width: 1240px;
+    height: 700px;
+    overflow: visible;
+    transform-origin: 50% 0;
+  }
+
+  @media (max-width: 760px) {
+    .opening__drawing {
+      transform: scale(0.68);
+    }
+  }
+
+  .opening .l {
+    fill: none;
+    stroke: color-mix(in srgb, var(--tint), var(--ink) 14%);
+  }
+
+  .opening__piece {
+    fill: var(--accent);
+    animation: alz-settle var(--time-rise) var(--ease-settle) 700ms backwards;
+  }
+
+  .opening__in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(var(--space-6), 4.4vw, 60px);
+    padding-top: clamp(68px, 8vw, 112px);
+  }
+
+  .opening__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px 64px;
+  }
+
+  .opening__heading > h1 {
+    flex: 1 1 540px;
+  }
+
+  .opening__text {
+    color: var(--dark-navy);
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .opening__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .opening__actions :global(.alz-status) {
+    align-self: center;
+  }
+
+  /* Stands on the bottom edge. On a phone it keeps its size and shows the form and the start of the page. */
+  .opening__editor {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-bottom: 0;
+  }
+
+  .opening__editor :global(img) {
+    width: 100%;
+    min-width: 640px;
+    max-width: none;
+    height: auto;
+  }
+</style>

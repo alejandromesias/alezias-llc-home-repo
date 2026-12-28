@@ -1,0 +1,36 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const facts = ["astro", "content", "browsers", "users", "own", "license"];
+---
+
+<section class="alz-section alz-band">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "anangkecms.progress.title")}</h2>
+      <p class="alz-intro">{t(locale, "anangkecms.progress.text")}</p>
+    </div>
+    <dl class="alz-facts facts alz-rise">
+      {
+        facts.map((id) => (
+          <div>
+            <dt>{t(locale, `anangkecms.progress.${id}.name`)}</dt>
+            <dd>{t(locale, `anangkecms.progress.${id}.value`)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .facts {
+    border-bottom: 1px solid var(--line);
+  }
+</style>

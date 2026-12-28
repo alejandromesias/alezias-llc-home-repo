@@ -30,7 +30,14 @@ test.describe('home page', () => {
     expect(tops).toEqual([70, 130, 190]);
   });
 
-  for (const path of ['/', '/es/', '/whiskerfolk/', '/es/whiskerfolk/']) {
+  for (const path of [
+    '/',
+    '/es/',
+    '/whiskerfolk/',
+    '/es/whiskerfolk/',
+    '/anangkecms/',
+    '/es/anangkecms/',
+  ]) {
     for (const width of [320, 390, 820]) {
       test(`nothing is wider than a ${width}px screen on ${path}`, async ({
         page,

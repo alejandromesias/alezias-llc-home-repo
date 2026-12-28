@@ -9,6 +9,8 @@ const PAGES = [
   '/es/',
   '/whiskerfolk/',
   '/es/whiskerfolk/',
+  '/anangkecms/',
+  '/es/anangkecms/',
   '/about/',
   '/blog/',
   '/blog/welcome/',
