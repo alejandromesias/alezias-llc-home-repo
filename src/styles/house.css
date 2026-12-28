@@ -1113,7 +1113,7 @@ html:has(.alz-bar--sticky) {
   stroke-width: 1.2;
   fill: none;
 }
-/* The strip at the foot of the home opening takes its height out of the room. A phone on its side has none to give. */
+/* The strip at the foot of the home opening takes its height out of the room. A phone on its side, or a small wide window, has none to give. */
 .alz-hero--ticker {
   --ticker-height: 46px;
   --hero-room: calc(
@@ -1660,7 +1660,7 @@ html:has(.alz-bar--sticky) {
 }
 
 /*
- * What keeps the page alive: the strip that loops, the empty roof that blinks, the highlight of a headline that
+ * What keeps the page alive: the strip that loops, the empty roof that blinks as it is reached, the highlight of a headline that
  * draws itself, and cards that lift under the pointer.
  */
 .alz-ticker {
@@ -1747,8 +1747,12 @@ html:has(.alz-bar--sticky) {
   .alz-ticker__window:hover .alz-ticker__track {
     animation-play-state: paused;
   }
+  /* Three blinks and it rests: what blinks for longer than five seconds would need a way to stop it */
   .alz-roofs__empty {
-    animation: alz-blink var(--time-blink) ease-in-out infinite;
+    animation: alz-blink var(--time-blink) ease-in-out 3;
+  }
+  .alz [data-reveal-state="waiting"] .alz-roofs__empty {
+    animation: none;
   }
   .alz .alz-room {
     animation: alz-draw var(--time-draw) var(--ease-settle) 250ms backwards;
@@ -1770,7 +1774,9 @@ html:has(.alz-bar--sticky) {
     scroll-behavior: smooth;
   }
 }
-@media (max-height: 500px) {
+/* Also in a small wide window, where the words already fill the screen */
+@media (max-height: 500px),
+  (min-width: 560px) and (max-width: 899px) and (max-height: 600px) {
   .alz-hero--ticker {
     --ticker-height: 0px;
   }

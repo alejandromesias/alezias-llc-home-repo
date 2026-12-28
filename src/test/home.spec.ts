@@ -44,6 +44,27 @@ test.describe('home page', () => {
     await expect(track).toHaveCSS('animation-play-state', 'paused');
   });
 
+  test('the moving strip has no empty stretch on a very wide screen', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 3840, height: 1600 });
+    for (const path of ['/', '/es/']) {
+      await page.goto(path);
+      const half = await page
+        .locator('.alz-ticker__track')
+        .evaluate((track) => track.scrollWidth / 2);
+      expect(half, path).toBeGreaterThan(3840);
+    }
+  });
+
+  test('the empty roof stops blinking by itself', async ({ page }) => {
+    await page.goto('/');
+    const roof = page.locator('.alz-roofs__empty');
+    await expect(roof).toHaveCSS('animation-iteration-count', '1');
+    await roof.scrollIntoViewIfNeeded();
+    await expect(roof).toHaveCSS('animation-iteration-count', '3');
+  });
+
   test('the brand rooms leave their names showing', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');

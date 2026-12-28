@@ -19,8 +19,8 @@ const items = [
   { label: t(locale, "home.house.title"), color: "emerald" },
   { label: t(locale, "home.scale.title"), color: "emerald" },
 ];
-/* Two equal halves, each wider than a large screen: the loop starts again where nobody can tell */
-const half = [...items, ...items, ...items];
+/* Two equal halves, each wider than a 5K screen: the loop starts again where nobody can tell */
+const half = Array.from({ length: 7 }, () => items).flat();
 ---
 
 <div class="alz-ticker">

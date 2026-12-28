@@ -65,10 +65,10 @@
   --reveal-shift: 48px;
   --time-base: 400ms;
   --time-rise: 700ms;
-  /* A headline's highlight drawing itself, one blink, and one turn of the moving strip */
+  /* A headline's highlight drawing itself, one blink, and one turn of the moving strip (long, as the strip is) */
   --time-draw: 1100ms;
   --time-blink: 1400ms;
-  --time-loop: 70s;
+  --time-loop: 160s;
   --time-step: 90ms;
   --ease-settle: cubic-bezier(0.2, 0.7, 0.3, 1);
 
