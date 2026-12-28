@@ -674,6 +674,9 @@
   font-weight: 700;
   color: var(--ink);
 }
+.alz-compare thead td {
+  border-top: 0;
+}
 .alz-compare tbody th {
   padding-left: 0;
   font-weight: 700;
