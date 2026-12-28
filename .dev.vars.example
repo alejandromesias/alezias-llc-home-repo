@@ -1,7 +1,0 @@
-# Local dev secrets for Cloudflare Pages Functions (wrangler).
-# Copy to .dev.vars (git-ignored).
-
-# Docs feedback widget (functions/api/feedback.ts) emails "Was this helpful?" votes via Resend.
-# RESEND_API_KEY=
-# FEEDBACK_TO=docs@example.com
-# FEEDBACK_FROM="Docs feedback <noreply@your-verified-domain.com>"

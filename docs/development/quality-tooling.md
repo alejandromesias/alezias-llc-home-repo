@@ -58,7 +58,7 @@ npx vitest run <file>         # one test file: what an agent runs
 - **Knip:** a finding is either dead code (delete it) or a file used in a way Knip cannot see (declare it in `knip.json`). Check a flagged item before deleting it.
   This project's `knip.json` (JSON holds no comments, so the reasons are here):
   - `src/components/**/index.ts` are entries: the component barrels are a library the site grows into, so a component no page uses yet is not dead code.
-  - `ignoreDependencies`: `@iconify-json/lucide` and `@iconify-json/simple-icons` are icon sets astro-icon loads by name at build (`lucide:check`); `pagefind` builds the search index and its UI is loaded from `dist/pagefind`; `astro-eslint-parser` is the parser eslint-plugin-astro uses for `.astro` files; `@swc/core` is optional for dependency-cruiser.
+  - `ignoreDependencies`: `@iconify-json/lucide` and `@iconify-json/simple-icons` are icon sets astro-icon loads by name at build (`lucide:check`); `astro-eslint-parser` is the parser eslint-plugin-astro uses for `.astro` files; `@swc/core` is optional for dependency-cruiser.
   - `ignoreExportsUsedInFile`: an Astro component exports its `Props` interface by convention and uses it in the same file.
 - **dependency-cruiser:** a violation names the rule and the `from → to` edge. Fix the import, not the config. A `no-circular` violation is a real cycle: move the shared piece to a third file. Orphan warnings print but never fail.
 - **Comment ids:** say the reason in words instead of the task or document name.

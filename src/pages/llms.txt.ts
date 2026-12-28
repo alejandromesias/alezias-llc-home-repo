@@ -32,11 +32,6 @@ const corePages: LlmLink[] = [
   },
   { label: 'Contact', path: '/contact', description: 'Contact details.' },
   { label: 'Blog', path: '/blog', description: 'Articles and updates.' },
-  {
-    label: 'Documentation',
-    path: '/docs',
-    description: 'Guides and reference.',
-  },
 ];
 
 export const GET: APIRoute = () => {

@@ -1,10 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
-import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { brandIds } from './config/brands.config';
-import { docTypes } from './config/docs.config';
 import { i18nConfig } from './config/i18n.config';
 
 // Locale codes come from src/config/i18n.config.ts.
@@ -37,23 +34,6 @@ const blog = defineCollection({
         .object({ src: image(), alt: z.string(), address: z.string() })
         .optional(),
     }),
-});
-
-const docs = defineCollection({
-  loader: docsLoader(),
-  schema: docsSchema({
-    extend: z.object({
-      /** One-sentence summary shown under the title and on article cards. */
-      intro: z.string().optional(),
-      type: z.enum(docTypes).optional(),
-    }),
-  }),
-});
-
-// Starlight UI string overrides (src/content/i18n/<lang>.json).
-const i18n = defineCollection({
-  loader: i18nLoader(),
-  schema: i18nSchema(),
 });
 
 const pageSectionSchema = z.object({
@@ -191,8 +171,6 @@ const settings = defineCollection({
 
 export const collections = {
   blog,
-  docs,
-  i18n,
   pages,
   services,
   settings,

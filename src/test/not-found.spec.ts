@@ -17,12 +17,15 @@ test.describe('404 page', () => {
     await expect(page).toHaveURL(/:\d+\/$/);
   });
 
-  test('the Spanish one stays in Spanish and out of the site search', async ({
+  test('the Spanish one stays in Spanish and out of search engines', async ({
     page,
   }) => {
     await page.goto('/es/404.html');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.locator('main[data-pagefind-body]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex',
+    );
     await page.getByRole('link', { name: 'Ir a la página de inicio' }).click();
     await expect(page).toHaveURL(/\/es\/$/);
   });

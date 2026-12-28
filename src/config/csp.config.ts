@@ -41,12 +41,7 @@ const connectHosts = [
 ].filter((value): value is string => Boolean(value));
 
 export const cspSources = {
-  scriptSources: [
-    "'self'",
-    // Pagefind search runs its index as WebAssembly.
-    "'wasm-unsafe-eval'",
-    ...scriptHosts,
-  ],
+  scriptSources: ["'self'", ...scriptHosts],
   directives: [
     "default-src 'self'",
     "img-src 'self' data: https:",

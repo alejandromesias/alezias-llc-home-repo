@@ -40,17 +40,6 @@ test.describe('navigation chrome', () => {
     expect(after).toBe(!before);
   });
 
-  test('Ctrl+K opens the search modal', async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.goto('/about/', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
-    await page.keyboard.press('Control+k');
-    const dialog = page.locator('#search-modal').first();
-    await expect(dialog).toBeVisible({ timeout: 30_000 });
-    await page.keyboard.press('Escape');
-    await expect(dialog).not.toBeVisible({ timeout: 30_000 });
-  });
-
   test('mobile menu toggle opens the panel', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 375, height: 800 });

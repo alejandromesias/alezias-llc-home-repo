@@ -17,7 +17,7 @@ describe('cspSources', () => {
     vi.stubEnv('PUBLIC_GA_MEASUREMENT_ID', '');
     vi.stubEnv('PUBLIC_GTM_ID', '');
     const csp = await load();
-    expect(csp.scriptSources).toEqual(["'self'", "'wasm-unsafe-eval'"]);
+    expect(csp.scriptSources).toEqual(["'self'"]);
     expect(connectSrc(csp.directives)).toBe("connect-src 'self'");
   });
 
@@ -51,10 +51,7 @@ describe('cspSources', () => {
         throw new Error('missing');
       },
     }));
-    expect((await load()).scriptSources).toEqual([
-      "'self'",
-      "'wasm-unsafe-eval'",
-    ]);
+    expect((await load()).scriptSources).toEqual(["'self'"]);
   });
 
   it('keeps the fixed directives (maps frame, no objects)', async () => {

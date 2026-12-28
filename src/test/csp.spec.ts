@@ -26,9 +26,6 @@ const PAGES = [
   '/es/privacy/',
   '/sections/',
   '/pages/',
-  '/docs/',
-  '/docs/getting-started/overview/',
-  '/docs/guides/',
   '/404.html',
   '/es/404.html',
 ];
@@ -64,32 +61,6 @@ test.describe('content security policy', () => {
       expect(violations).toEqual([]);
     });
   }
-
-  test('search (Pagefind WebAssembly) works under CSP', async ({ page }) => {
-    const violations = await collectViolations(page);
-    await page.goto('/about/', { waitUntil: 'networkidle' });
-    await page.keyboard.press('Control+k');
-    const input = page.locator('#search-modal input').first();
-    await expect(input).toBeVisible();
-    await input.fill('astro');
-    await expect(
-      page.locator('#search-modal .pagefind-ui__result').first(),
-    ).toBeVisible();
-    expect(violations).toEqual([]);
-  });
-
-  test('docs search (Starlight) works under CSP', async ({ page }) => {
-    const violations = await collectViolations(page);
-    await page.goto('/docs/', { waitUntil: 'networkidle' });
-    await page.locator('button[data-open-modal]').first().click();
-    const input = page.locator('site-search dialog input').first();
-    await expect(input).toBeVisible();
-    await input.fill('guide');
-    await expect(
-      page.locator('site-search .pagefind-ui__result').first(),
-    ).toBeVisible();
-    expect(violations).toEqual([]);
-  });
 
   test('contact map iframe is allowed by frame-src', async ({ page }) => {
     const violations = await collectViolations(page);

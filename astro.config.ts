@@ -1,14 +1,11 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField } from 'astro/config';
 import icon from 'astro-icon';
 import { cspSources } from './src/config/csp.config';
-import { docsConfig } from './src/config/docs.config';
 import { i18nConfig } from './src/config/i18n.config';
 import { siteConfig } from './src/config/site.config';
-import cspInlineScriptHashes from './src/integrations/csp-inline-script-hashes';
 import localizedNotFound from './src/integrations/localized-not-found';
 
 export default defineConfig({
@@ -25,42 +22,6 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   integrations: [
-    starlight({
-      title: siteConfig.name,
-      // The site ships its own branded 404 (src/pages/404.astro).
-      disable404Route: true,
-      customCss: ['./src/styles/starlight.css'],
-      components: {
-        SiteTitle: './src/components/docs/SiteTitle.astro',
-        Header: './src/components/docs/Header.astro',
-        PageTitle: './src/components/docs/PageTitle.astro',
-        Sidebar: './src/components/docs/Sidebar.astro',
-        Footer: './src/components/docs/Footer.astro',
-      },
-      editLink: {
-        baseUrl:
-          'https://github.com/alejandromesias/alezias-llc-home-repo/edit/main',
-      },
-      social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/alejandromesias/alezias-llc-home-repo',
-        },
-      ],
-      // One section per docs group (src/config/docs.config.ts); the Sidebar override
-      // shows only the current tab's sections. Entries come from each group's folder.
-      sidebar: docsConfig.groups.map((g) => ({
-        label: g.title[i18nConfig.defaultLocale],
-        collapsed: false,
-        translations: Object.fromEntries(
-          Object.entries(g.title).filter(
-            ([code]) => code !== i18nConfig.defaultLocale,
-          ),
-        ),
-        items: [{ autogenerate: { directory: `docs/${g.id}` } }],
-      })),
-    }),
     mdx(),
     sitemap({
       i18n: {
@@ -73,15 +34,6 @@ export default defineConfig({
       locales: i18nConfig.locales.filter(
         (code) => code !== i18nConfig.defaultLocale,
       ),
-    }),
-    // Starlight renders a few is:inline bootstraps that Astro's CSP doesn't hash.
-    cspInlineScriptHashes({
-      paths: [
-        '/docs/',
-        ...i18nConfig.locales
-          .filter((code) => code !== i18nConfig.defaultLocale)
-          .map((code) => `/${code}/docs/`),
-      ],
     }),
   ],
   env: {
@@ -151,8 +103,8 @@ export default defineConfig({
       styleDirective: {
         resources: [
           { resource: "'self'", kind: 'element' },
-          // Inline style *attributes* only: Starlight, expressive-code and
-          // Shiki set CSS variables via style="". <style> elements stay
+          // Inline style *attributes* only: components and Shiki set
+          // CSS variables via style="". <style> elements stay
           // hash-locked. (Astro still prints a generic "Shiki + CSP" warning
           // at build; it's expected with this setup.)
           { resource: "'unsafe-inline'", kind: 'attribute' },

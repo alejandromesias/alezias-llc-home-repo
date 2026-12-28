@@ -97,15 +97,6 @@ const githubUrl = siteConfig.socialLinks.find(
           </a>
         )
       }
-      <button
-        type="button"
-        class="header__icon-button header__search"
-        data-search-trigger
-        aria-label={t(effectiveLocale, "aria.searchButton")}
-      >
-        <Icon name="lucide:search" class="header__icon" aria-hidden="true" />
-        <kbd class="header__kbd">⌘K</kbd>
-      </button>
       <LanguageSwitcher
         currentLocale={effectiveLocale}
         currentPath={currentPath}
@@ -330,10 +321,6 @@ const githubUrl = siteConfig.socialLinks.find(
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .header__search {
-    padding-inline: 0.75rem;
-  }
-
   .header__github {
     width: 2.5rem;
     padding-inline: 0;
@@ -344,16 +331,6 @@ const githubUrl = siteConfig.socialLinks.find(
     height: 1.05rem;
   }
 
-  .header__kbd {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1;
-    padding: 0.2rem 0.35rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-tertiary);
-    color: var(--color-text-secondary);
-  }
 
   .header__icon-button:hover {
     border-color: var(--color-brand-primary);
@@ -388,13 +365,6 @@ const githubUrl = siteConfig.socialLinks.find(
 
   .header__menu-button[aria-expanded="true"] .header__icon--close {
     display: inline-block;
-  }
-
-  /* Hide the keyboard hint where horizontal space is tight. */
-  @media (max-width: 30rem) {
-    .header__kbd {
-      display: none;
-    }
   }
 
   .header__mobile {
