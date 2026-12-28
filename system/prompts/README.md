@@ -12,6 +12,5 @@ These are **design/quality** audits — distinct from the workflow prompts in
 | `tokens.md` | Hardcoded colors / off-token usage |
 | `accessibility.md` | WCAG AA, keyboard, focus, alt, landmarks |
 | `responsive.md` | 375–1920 layout integrity |
-| `darkmode.md` | Dark-mode parity & contrast |
 | `performance.md` | Islands, assets, Lighthouse |
 | `seo.md` | Metadata, OG, sitemap, structured data |

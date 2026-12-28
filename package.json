@@ -2,7 +2,7 @@
   "name": "alezias-home",
   "version": "0.1.0",
   "private": true,
-  "description": "Alezias. Where online brands are built, housed and scaled.",
+  "description": "The home site of Alezias LLC.",
   "license": "SEE LICENSE IN LICENSE",
   "packageManager": "pnpm@12.21.0",
   "type": "module",

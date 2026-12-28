@@ -1,8 +1,8 @@
 # Alezias
 
-Alezias. Where online brands are built, housed and scaled.
+Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand.
 
-The home site of Alezias LLC: a landing page, a blog, docs and a page for each product or line. Static Astro, no UI framework, hosted on Cloudflare Workers. English for now; the i18n engine is ready for more languages.
+The home site of Alezias LLC: a landing page, a page for each brand, a blog and a privacy policy, in English and Spanish. Static Astro, no UI framework, hosted on Cloudflare Workers.
 
 ## Develop
 
@@ -19,7 +19,7 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 | Command | What it does |
 | --- | --- |
 | `pnpm run dev` | Dev server |
-| `pnpm run build` | Production build to `dist/` (with the Pagefind search index) |
+| `pnpm run build` | Production build to `dist/` |
 | `pnpm run preview` | Serve the production build |
 | `pnpm run check` | Every quality gate (lint, types, tests and coverage, architecture, design and content checks) |
 | `pnpm run test:e2e` | Playwright end-to-end and CSP tests against `dist/` |
@@ -29,23 +29,23 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 
 | Area | Tooling |
 | --- | --- |
-| Framework | Astro 7 (static output), Starlight docs, MDX |
+| Framework | Astro 7 (static output), MDX |
 | Styling | Tailwind CSS 4, OKLCH design tokens (`system/globals/`) |
-| Search | Pagefind, built from `dist/` |
-| Quality | Biome (TS, JS, CSS), ESLint for `.astro` markup, `astro check`, Knip, dependency-cruiser, `check:kpis` design guardrails, i18n, registry and docs validators |
+| Quality | Biome (TS, JS, CSS), ESLint for `.astro` markup, `astro check`, Knip, dependency-cruiser, `check:kpis` design guardrails, i18n validator |
 | Tests | Vitest (unit, with coverage floors), Playwright (e2e and CSP) |
 | Hosting | Cloudflare Workers, static assets (`wrangler.jsonc`) |
 
 ## Where things are
 
-- `src/config/*.config.ts`: the site, i18n, navigation, docs and CSP settings, one source of truth each.
-- `src/content/`: the content collections (blog, services, pages, FAQs, authors, docs, i18n strings).
-- `src/components/ui` → `src/components/sections` → `src/pages`: components, sections, pages. `src/registry.json` catalogs them.
-- `src/lib/`: the logic (SEO, schema, blog, CSP, content validation), tested next to each module.
+- `src/config/*.config.ts`: the site, brands, i18n, navigation and CSP settings, one source of truth each.
+- `src/content/`: the blog, the privacy policy and the analytics settings.
+- `src/components/house` → `src/layouts/HouseLayout.astro` → `src/pages`: the page components, their shell and the routes.
+- `src/i18n/`: the copy in both languages.
+- `src/lib/`: the logic (SEO, blog, consent, movement), tested next to each module.
 
 ## Credits
 
-Built from the [astro-cloudflare-starter](https://github.com/milzamsz/astro-cloudflare-starter) by Milzam Shidqi Z (MIT, see [LICENSE-MIT-STARTER](LICENSE-MIT-STARTER)). Its design system, components, i18n engine and docs setup are the starter's work.
+Built from the [astro-cloudflare-starter](https://github.com/milzamsz/astro-cloudflare-starter) by Milzam Shidqi Z (MIT, see [LICENSE-MIT-STARTER](LICENSE-MIT-STARTER)). Its foundations, among them the i18n engine, are the starter's work.
 
 ## License
 

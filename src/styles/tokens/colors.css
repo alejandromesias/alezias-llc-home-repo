@@ -1,7 +1,7 @@
 /**
- * Color tokens — Semantic design tokens for light and dark modes
+ * Color tokens — Semantic design tokens. The site has no dark mode
  * The palette is the one of the Alezias design system (brand.css): navy on white, mist for quiet surfaces, and
- * emerald as the one accent, which in dark mode carries the main buttons.
+ * emerald as the one accent.
  * These map to Tailwind via @theme block in global.css.
  */
 
