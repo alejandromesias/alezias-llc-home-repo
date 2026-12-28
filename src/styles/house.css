@@ -1131,10 +1131,10 @@ html:has(.alz-bar--sticky) {
   padding-top: var(--hero-pad);
 }
 .alz-hero__text h1 {
-  font-size: clamp(30px, min(2.6vw + 20px, 7.6svh), 58px);
+  font-size: clamp(1.875rem, min(2.6vw + 1.25rem, 4svh + 1.25rem), 3.625rem);
 }
 .alz-hero__text :is(.alz-lead, .alz-intro) {
-  font-size: clamp(15px, min(1vw + 12px, 2.6svh), 19px);
+  font-size: clamp(0.9375rem, min(1vw + 0.75rem, 1.6svh + 0.4rem), 1.1875rem);
   line-height: 1.55;
 }
 /* The picture has no height of its own: it is fitted into the box it is given */
@@ -1152,7 +1152,7 @@ html:has(.alz-bar--sticky) {
   width: min(100cqw, 100cqh * var(--hero-ratio), 600px);
   height: auto;
 }
-@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+@media (min-width: 900px), (min-width: 560px) and (orientation: landscape) {
   .alz-hero__in {
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--hero-share, 1fr));
     grid-template-rows: minmax(min(var(--hero-room), 520px), auto);
@@ -1183,14 +1183,33 @@ html:has(.alz-bar--sticky) {
     --hero-gap: 8px;
   }
   .alz-hero__in {
-    --hero-share: 0.7fr;
+    --hero-share: 0.5fr;
+    column-gap: var(--space-3);
+  }
+  .alz-hero .alz-actions {
+    gap: var(--space-1);
+  }
+  .alz-hero .alz-btn {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 15px;
   }
   .alz-hero__text h1 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .alz-hero__text :is(.alz-lead, .alz-intro) {
     max-width: none;
-    font-size: 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+/* The narrowest phones */
+@media (max-width: 340px) {
+  .alz-hero__text h1 {
+    font-size: 1.625rem;
+  }
+  .alz-hero__text :is(.alz-lead, .alz-intro) {
+    font-size: 0.875rem;
     line-height: 1.45;
   }
 }

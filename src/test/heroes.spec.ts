@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-/** Smallest phone, a phone on its side, a tablet and two laptop screens. */
+/** Small phones upright and on their side, a tablet and two laptop screens. */
 const SCREENS = [
   { width: 360, height: 640 },
+  { width: 640, height: 360 },
+  { width: 667, height: 375 },
   { width: 844, height: 390 },
   { width: 768, height: 1024 },
   { width: 1280, height: 640 },
@@ -14,6 +16,8 @@ const PAGES = [
   '/es/whiskerfolk/',
   '/anangkecms/',
   '/zirqi/',
+  '/es/zirqi/',
+  '/es/anangkecms/',
   '/es/404.html',
 ];
 

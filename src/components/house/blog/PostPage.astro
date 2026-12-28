@@ -193,12 +193,20 @@ const others = (await getPosts(locale))
 
   .head h1 {
     max-width: 20ch;
-    font-size: clamp(30px, min(2.6vw + 20px, 7.6svh), 58px);
+    font-size: clamp(
+      1.875rem,
+      min(2.6vw + 1.25rem, 4svh + 1.25rem),
+      3.625rem
+    );
   }
 
   .head__about {
     max-width: 58ch;
-    font-size: clamp(15px, min(1vw + 12px, 2.6svh), 20px);
+    font-size: clamp(
+      0.9375rem,
+      min(1vw + 0.75rem, 1.6svh + 0.4rem),
+      1.25rem
+    );
     line-height: 1.55;
   }
 
