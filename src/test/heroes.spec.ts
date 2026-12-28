@@ -43,6 +43,19 @@ test.describe('page openings', () => {
     });
   }
 
+  test('the store picture stays readable above its caption on a short phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/es/zirqi/');
+    const shot = await page.locator('.alz-hero img').boundingBox();
+    const caption = await page.locator('.alz-hero figcaption').boundingBox();
+    expect(shot?.height ?? 0).toBeGreaterThanOrEqual(64);
+    expect((shot?.y ?? 0) + (shot?.height ?? 0)).toBeLessThanOrEqual(
+      caption?.y ?? 0,
+    );
+  });
+
   test('the article shows below the opening of a post on a phone', async ({
     page,
   }) => {

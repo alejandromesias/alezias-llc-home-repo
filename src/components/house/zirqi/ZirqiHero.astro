@@ -84,6 +84,7 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
 
   .opening {
     --hero-share: 1.2fr;
+    --hero-picture-min: 128px;
   }
 
   /* The text starts below the awning. */
@@ -126,5 +127,48 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
 
   .opening__picture .alz-caption {
     margin-top: var(--space-1);
+  }
+
+  /* Narrow and short: the words give up some room and the address bar goes, so the store stays readable. */
+  @media (max-width: 559px) and (max-height: 800px) {
+    .opening__text {
+      gap: var(--space-1);
+    }
+
+    .opening h1 {
+      font-size: 1.625rem;
+    }
+
+    .opening__text > p {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .opening__picture {
+      margin-block: var(--space-1);
+    }
+
+    .opening__picture .alz-browser__address {
+      display: none;
+    }
+
+    .opening__picture .alz-caption {
+      margin-top: 4px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+  }
+
+  /* No room for a readable picture: the words stand alone. */
+  @media (max-width: 559px) and (max-height: 600px) {
+    .opening .alz-hero__in {
+      grid-template-rows: auto;
+      min-height: 0;
+      padding-bottom: var(--hero-pad);
+    }
+
+    .opening__picture {
+      display: none;
+    }
   }
 </style>

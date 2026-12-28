@@ -1118,7 +1118,7 @@ html:has(.alz-bar--sticky) {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(96px, 1fr);
+  grid-template-rows: auto minmax(var(--hero-picture-min, 96px), 1fr);
   min-height: var(--hero-room);
   column-gap: 40px;
 }
