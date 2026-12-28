@@ -58,6 +58,10 @@
 
   /* === Movement === */
   --time-fast: 160ms;
+  --time-press: 200ms;
+  /* What a block fades and rises from as it arrives */
+  --reveal-opacity: 0.1;
+  --reveal-shift: 48px;
   --time-base: 400ms;
   --time-rise: 700ms;
   --time-step: 90ms;

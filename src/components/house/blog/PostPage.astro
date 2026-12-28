@@ -78,7 +78,7 @@ const others = (await getPosts(locale))
       </div>
     </header>
     {screenshot && (
-      <div class="alz-wrap screenshot alz-reveal">
+      <div class="alz-wrap screenshot">
         <div class="alz-browser">
           <div class="alz-browser__address">{screenshot.address}</div>
           <Image
@@ -140,7 +140,7 @@ const others = (await getPosts(locale))
     <section class="alz-section alz-band">
       <div class="alz-wrap">
         <h2 class="alz-title">{t(locale, "blog.more")}</h2>
-        <div class="alz-grid alz-rise">
+        <div class="alz-grid">
           {others.map((other) => (
             <PostCard post={other} locale={locale} />
           ))}

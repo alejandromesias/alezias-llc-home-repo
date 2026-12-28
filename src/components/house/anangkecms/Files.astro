@@ -12,11 +12,11 @@ const promises = ["source", "preview", "commit", "machine"];
 
 <section class="alz-section alz-band">
   <div class="alz-wrap files">
-    <div class="files__text alz-intro alz-rise">
+    <div class="files__text alz-intro">
       <h2 class="alz-title">{t(locale, "anangkecms.files.title")}</h2>
       {[1, 2, 3].map((n) => <p>{t(locale, `anangkecms.files.text${n}`)}</p>)}
     </div>
-    <div class="alz-questions files__list alz-rise">
+    <div class="alz-questions files__list">
       {
         promises.map((id) => (
           <div>

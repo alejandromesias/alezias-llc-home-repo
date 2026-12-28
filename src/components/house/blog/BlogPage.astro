@@ -37,7 +37,7 @@ const [newest, ...others] = await getPosts(locale);
     <div class="alz-wrap posts__in">
       {newest && <PostCard post={newest} locale={locale} heading="h2" first />}
       {others.length > 0 && (
-        <div class="alz-grid alz-rise">
+        <div class="alz-grid">
           {others.map((post) => (
             <PostCard post={post} locale={locale} heading="h2" />
           ))}

@@ -21,7 +21,7 @@ const { title, description, brand, cover, minutes, publishDate } = post.data;
 ---
 
 <article class:list={["alz-postcard", { "alz-postcard--first": first }]}>
-  <div class:list={["alz-postcard__picture", { "alz-reveal": first }]}>
+  <div class="alz-postcard__picture">
     <img src={cover.src} width="288" height="200" alt="" />
   </div>
   <div class="alz-postcard__text text">

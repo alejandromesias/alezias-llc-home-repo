@@ -19,7 +19,7 @@ const { locale } = Astro.props;
       width={480}
       alt={t(locale, "whiskerfolk.story.picture")}
     />
-    <div class="story__text alz-intro alz-rise">
+    <div class="story__text alz-intro">
       <h2 class="alz-title">{t(locale, "whiskerfolk.story.title")}</h2>
       {[1, 2, 3].map((n) => <p>{t(locale, `whiskerfolk.story.text${n}`)}</p>)}
       <p class="story__name">Alex</p>

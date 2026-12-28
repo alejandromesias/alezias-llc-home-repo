@@ -18,11 +18,11 @@ const posts = (await getPosts(locale)).slice(0, 3);
     <div class="alz-wrap">
       <h2 class="alz-title">{t(locale, "home.posts.title")}</h2>
       {posts.length === 1 ? (
-        <div class="alz-rise">
+        <div>
           <PostCard post={posts[0]} locale={locale} first />
         </div>
       ) : (
-        <div class="alz-grid alz-rise">
+        <div class="alz-grid">
           {posts.map((post) => (
             <PostCard post={post} locale={locale} />
           ))}
