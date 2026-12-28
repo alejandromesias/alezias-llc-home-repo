@@ -102,6 +102,11 @@ const date = effectiveDate?.toLocaleDateString(locale, {
     color: var(--ink);
   }
 
+  .policy__text :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .policy__text :global(li) {
     position: relative;
     padding-left: 22px;

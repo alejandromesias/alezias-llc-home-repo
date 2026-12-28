@@ -851,6 +851,15 @@
   padding-block: 3px;
   text-underline-offset: 4px;
 }
+/* Room for a finger. A mouse gets the shorter list, which fits beside the text without scrolling. */
+@media (pointer: coarse) {
+  .alz-contents {
+    gap: 0;
+  }
+  .alz-contents a {
+    padding-block: 10.5px;
+  }
+}
 .alz-quote {
   padding: 6px 0 6px 28px;
   border-left: 6px solid var(--accent);
