@@ -29,6 +29,7 @@ const TRANSLATED_PATHS: ReadonlySet<string> = new Set([
   '/anangkecms',
   '/zirqi',
   '/blog',
+  '/privacy',
 ]);
 
 /**

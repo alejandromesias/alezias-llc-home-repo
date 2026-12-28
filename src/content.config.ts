@@ -86,6 +86,8 @@ const pages = defineCollection({
     description: z.string(),
     sections: z.array(pageSectionSchema).default([]),
     isLegal: z.boolean().default(false),
+    /** The day a legal page starts to apply. Without it the page says that it is a draft. */
+    effectiveDate: z.date().optional(),
     order: z.number().default(0),
     translationKey: z.string().optional(),
   }),

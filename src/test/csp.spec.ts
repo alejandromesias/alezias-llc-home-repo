@@ -23,6 +23,7 @@ const PAGES = [
   '/pricing/',
   '/contact/',
   '/privacy/',
+  '/es/privacy/',
   '/sections/',
   '/pages/',
   '/docs/',
