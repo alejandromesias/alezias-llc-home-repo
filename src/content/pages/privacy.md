@@ -4,6 +4,7 @@ slug: privacy
 title: Privacy Policy
 description: What alezias.com collects, why, and how to ask about it. No forms, no advertising and no tracking.
 isLegal: true
+effectiveDate: 2026-12-28
 order: 5
 translationKey: privacy
 ---
