@@ -67,7 +67,11 @@ describe('repository content', () => {
     const names = (locale: string) =>
       posts
         .filter(({ data }) => data.locale === locale)
-        .map(({ id }) => id.replace(`${locale}/`, ''))
+        // A draft in one language only would leave a link to a missing page.
+        .map(({ id, data }) => {
+          const name = id.replace(`${locale}/`, '');
+          return String(data.draft) === 'true' ? `${name} (draft)` : name;
+        })
         .toSorted();
     expect(names('en').length).toBeGreaterThan(0);
     expect(names('es')).toEqual(names('en'));

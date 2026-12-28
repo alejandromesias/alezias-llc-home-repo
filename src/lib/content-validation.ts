@@ -7,7 +7,7 @@
  * src/__tests__/lib/content-validation.test.ts, so a duplicate fails CI.
  */
 import { readdir, readFile } from 'node:fs/promises';
-import { basename, extname, join, relative } from 'node:path';
+import { basename, extname, join, relative, sep } from 'node:path';
 
 export interface ContentEntry {
   /** Collection-relative id, e.g. "getting-started" */
@@ -121,10 +121,11 @@ export async function loadCollection(dir: string): Promise<ContentEntry[]> {
         extname(file) === '.json'
           ? JSON.parse(source)
           : parseFrontmatter(source);
-      const id = relative(dir, file).replace(
-        basename(file),
-        basename(file, extname(file)),
-      );
+      // Ids use forward slashes on every system, as Astro's own do.
+      const id = relative(dir, file)
+        .split(sep)
+        .join('/')
+        .replace(basename(file), basename(file, extname(file)));
       return { id, data };
     }),
   );
