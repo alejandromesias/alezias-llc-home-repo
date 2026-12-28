@@ -1,0 +1,99 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ways = ["seo", "aeo"];
+---
+
+<section class="alz-section alz-tint">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "zirqi.found.title")}</h2>
+      <p class="alz-intro">{t(locale, "zirqi.found.text")}</p>
+    </div>
+    <div class="found">
+      <div class="found__ways alz-rise">
+        {ways.map((id) => (
+          <div class="alz-item">
+            <h3 class="alz-item-title">
+              {t(locale, `zirqi.found.${id}.title`)}
+            </h3>
+            <p>{t(locale, `zirqi.found.${id}.text`)}</p>
+          </div>
+        ))}
+        <p class="alz-small">{t(locale, "zirqi.found.honest")}</p>
+      </div>
+      <figure class="found__example">
+        <div class="found__window">
+          <strong class="alz-small">
+            {t(locale, "zirqi.found.example.name")}
+          </strong>
+          <div class="alz-chat alz-rise">
+            <p class="is-customer">
+              {t(locale, "zirqi.found.example.question")}
+            </p>
+            <p class="found__answer">
+              {t(locale, "zirqi.found.example.intro")}
+              <br />
+              <br />
+              <strong>{t(locale, "zirqi.found.example.store")}</strong>{" "}
+              {t(locale, "zirqi.found.example.answer")}
+              <br />
+              <br />
+              2. …
+            </p>
+          </div>
+        </div>
+        <figcaption class="alz-caption">
+          {t(locale, "zirqi.found.example.caption")}
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .found {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .found__ways {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .found__example {
+    flex: 1 1 400px;
+    min-width: 0;
+    max-width: 520px;
+  }
+
+  .found__window {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: var(--space-4);
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+  }
+
+  .found__window .alz-chat > p {
+    max-width: 340px;
+  }
+
+  .found__window .found__answer {
+    background: var(--tint);
+    border-color: var(--tint);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const questions = ["domain", "account", "ads"];
+---
+
+<section class="alz-section alz-band">
+  <div class="alz-wrap owner">
+    <div class="owner__text alz-intro">
+      <h2 class="alz-title">{t(locale, "zirqi.owner.title")}</h2>
+      {[1, 2].map((n) => (
+        <p>{t(locale, `zirqi.owner.text${n}`)}</p>
+      ))}
+    </div>
+    <div class="alz-questions alz-rise owner__questions">
+      {questions.map((id) => (
+        <div>
+          <h3>{t(locale, `zirqi.owner.${id}.question`)}</h3>
+          <p>{t(locale, `zirqi.owner.${id}.answer`)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .alz-section > .owner {
+    flex-flow: row wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .owner__text {
+    flex: 1 1 380px;
+    min-width: 0;
+    max-width: 50ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .owner__questions {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+</style>

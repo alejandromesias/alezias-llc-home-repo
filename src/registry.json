@@ -604,6 +604,76 @@
       "path": "src/components/house/anangkecms/TryIt.astro",
       "props": ["locale"],
       "i18nAware": true
+    },
+    {
+      "name": "ZirqiHero",
+      "tier": "section",
+      "path": "src/components/house/zirqi/ZirqiHero.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "OrderSteps",
+      "tier": "section",
+      "path": "src/components/house/zirqi/OrderSteps.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Gains",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Gains.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Found",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Found.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Compare",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Compare.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Payments",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Payments.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Included",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Included.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Opening",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Opening.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "Owner",
+      "tier": "section",
+      "path": "src/components/house/zirqi/Owner.astro",
+      "props": ["locale"],
+      "i18nAware": true
+    },
+    {
+      "name": "StartBand",
+      "tier": "section",
+      "path": "src/components/house/zirqi/StartBand.astro",
+      "props": ["locale"],
+      "i18nAware": true
     }
   ],
   "pages": [
@@ -635,6 +705,16 @@
     {
       "name": "AnangkeCMS (other languages)",
       "path": "src/pages/[locale]/anangkecms.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "Zirqi",
+      "path": "src/pages/zirqi.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Zirqi (other languages)",
+      "path": "src/pages/[locale]/zirqi.astro",
       "locales": ["es"]
     },
     {

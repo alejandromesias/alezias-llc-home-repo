@@ -1,0 +1,102 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const rows = ["speed", "upkeep", "custom", "ownership", "found"];
+const others = ["wix", "wordpress"];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "zirqi.compare.title")}</h2>
+      <p class="alz-intro">{t(locale, "zirqi.compare.text")}</p>
+    </div>
+    <div class="alz-compare compare">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th class="is-ours" scope="col">
+              {t(locale, "zirqi.compare.ours")}
+            </th>
+            {others.map((id) => (
+              <th scope="col">{t(locale, `zirqi.compare.${id}`)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="alz-rise">
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">{t(locale, `zirqi.compare.${row}.name`)}</th>
+              <td class="is-ours" data-label={t(locale, "zirqi.compare.ours")}>
+                {t(locale, `zirqi.compare.${row}.ours`)}
+              </td>
+              {others.map((id) => (
+                <td data-label={t(locale, `zirqi.compare.${id}`)}>
+                  {t(locale, `zirqi.compare.${row}.${id}`)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare tbody .is-ours {
+    font-weight: 600;
+  }
+
+  /* On a phone each row becomes a small list, so nothing has to be scrolled sideways. */
+  @media (max-width: 760px) {
+    .compare table {
+      min-width: 0;
+      display: block;
+    }
+
+    .compare :is(tbody, tr, th, td) {
+      display: block;
+    }
+
+    .compare thead {
+      display: none;
+    }
+
+    .compare tbody tr + tr {
+      margin-top: var(--space-5);
+    }
+
+    .compare tbody th {
+      position: static;
+      width: auto;
+      padding: 0 0 var(--space-1);
+      border-top: 0;
+      font-size: 19px;
+    }
+
+    .compare tbody td {
+      width: auto;
+      padding: 12px var(--space-2);
+    }
+
+    .compare td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .compare .is-ours::before {
+      color: var(--accent);
+    }
+  }
+</style>

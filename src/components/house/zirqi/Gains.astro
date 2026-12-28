@@ -1,0 +1,28 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const gains = ["face", "social", "changes"];
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <div class="alz-heading">
+      <h2 class="alz-title">{t(locale, "zirqi.gains.title")}</h2>
+      <p class="alz-intro">{t(locale, "zirqi.gains.text")}</p>
+    </div>
+    <div class="alz-grid alz-rise">
+      {gains.map((id) => (
+        <div class="alz-item alz-item--step">
+          <h3 class="alz-item-title">{t(locale, `zirqi.gains.${id}.title`)}</h3>
+          <p>{t(locale, `zirqi.gains.${id}.text`)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

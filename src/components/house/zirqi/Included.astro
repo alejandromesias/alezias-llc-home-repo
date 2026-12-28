@@ -1,0 +1,57 @@
+---
+import { t } from "../../../i18n/ui";
+import type { Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const lists = ["open", "month"];
+const items = [1, 2, 3, 4, 5];
+---
+
+<section class="alz-section alz-tint included">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{t(locale, "zirqi.included.title")}</h2>
+    <div class="alz-grid included__lists">
+      {lists.map((id) => (
+        <div>
+          <h3 class="alz-item-title">
+            {t(locale, `zirqi.included.${id}.title`)}
+          </h3>
+          <ul class="alz-rows alz-rise">
+            {items.map((n) => (
+              <li>{t(locale, `zirqi.included.${id}.item${n}`)}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="alz-intro included__leave">{t(locale, "zirqi.included.leave")}</p>
+  </div>
+</section>
+
+<style>
+  .included {
+    --line: color-mix(in srgb, var(--tint), var(--ink) 22%);
+
+    color: var(--ink);
+  }
+
+  .included__lists {
+    --min: 340px;
+
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .included__lists > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .included__leave {
+    max-width: 68ch;
+  }
+</style>
