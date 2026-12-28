@@ -1113,16 +1113,6 @@ html:has(.alz-bar--sticky) {
   stroke-width: 1.2;
   fill: none;
 }
-/* The strip at the foot of the home opening takes its height out of the room. A phone on its side, or a small wide window, has none to give. */
-.alz-hero--ticker {
-  --ticker-height: 46px;
-  --hero-room: calc(
-    100svh -
-    var(--bar-height) -
-    var(--ticker-height) -
-    clamp(40px, 9svh, 128px)
-  );
-}
 /* One column: the picture takes the height the text leaves */
 .alz-hero__in {
   position: relative;
@@ -1666,8 +1656,8 @@ html:has(.alz-bar--sticky) {
 .alz-ticker {
   position: relative;
   display: flex;
-  height: var(--ticker-height);
-  border-top: 1px solid var(--line);
+  height: 46px;
+  border-block: 1px solid var(--line);
   background: var(--band);
 }
 .alz-ticker__window {
@@ -1772,16 +1762,6 @@ html:has(.alz-bar--sticky) {
   }
   html:has(body.alz) {
     scroll-behavior: smooth;
-  }
-}
-/* Also in a small wide window, where the words already fill the screen */
-@media (max-height: 500px),
-  (min-width: 560px) and (max-width: 899px) and (max-height: 600px) {
-  .alz-hero--ticker {
-    --ticker-height: 0px;
-  }
-  .alz-ticker {
-    display: none;
   }
 }
 @keyframes alz-loop {
