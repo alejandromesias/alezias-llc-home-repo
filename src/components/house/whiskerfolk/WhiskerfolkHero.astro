@@ -42,7 +42,8 @@ const sizes = "(max-width: 960px) 60vw, 360px";
         <ArrowOut />
       </a>
     </div>
-    <div class="opening__tees alz-reveal">
+    <div class="alz-hero__picture opening__tees alz-reveal">
+      <div class="opening__pair">
       <Image
         src={zoomies}
         width={720}
@@ -58,6 +59,7 @@ const sizes = "(max-width: 960px) 60vw, 360px";
         alt={t(locale, "whiskerfolk.hero.coven")}
         loading="eager"
       />
+      </div>
     </div>
   </div>
 </section>
@@ -76,34 +78,52 @@ const sizes = "(max-width: 960px) 60vw, 360px";
   }
 
   .opening__logo {
-    width: min(100%, 400px);
+    width: clamp(170px, min(48vw, 26svh), 360px);
     height: auto;
     animation: alz-settle var(--time-rise) var(--ease-settle) backwards;
   }
 
-  .opening__tees {
-    flex: 1 1 410px;
-    max-width: 640px;
-    align-self: center;
-    padding-block: var(--space-7);
+  @media (max-height: 500px) {
+    .opening__logo {
+      width: 120px;
+    }
   }
 
-  .opening__tees :global(img) {
-    width: 64%;
+  /* A short box holds the two shirts side by side, a taller one stacks them. */
+  .opening__tees {
+    --hero-ratio: 2;
+
+    align-items: center;
+    margin-block: var(--hero-gap) var(--hero-pad);
+  }
+
+  .opening__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .opening__pair :global(img) {
+    width: 100%;
     height: auto;
   }
 
-  /* Covers a corner of the first shirt and leaves its cat in view. */
-  .opening__tees :global(img + img) {
-    --i: 1;
+  @container (max-aspect-ratio: 3 / 2) {
+    .opening__pair {
+      display: block;
+      width: min(100cqw, 96cqh, 600px);
+    }
 
-    margin: -32% 0 0 36%;
-    outline: 8px solid var(--tint);
-  }
+    .opening__pair :global(img) {
+      width: 64%;
+    }
 
-  @media (max-width: 960px) {
-    .opening__tees {
-      padding-top: 0;
+    /* Covers a corner of the first shirt and leaves its cat in view. */
+    .opening__pair :global(img + img) {
+      --i: 1;
+
+      margin: -32% 0 0 36%;
+      outline: 8px solid var(--tint);
     }
   }
 </style>

@@ -158,12 +158,13 @@ const others = (await getPosts(locale))
   .head__in {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    padding-block: var(--space-4) var(--space-6);
+    gap: clamp(8px, 1.8svh, var(--space-3));
+    padding-block: clamp(10px, 2.6svh, var(--space-4))
+      clamp(16px, 5svh, var(--space-6));
   }
 
   .head--picture .head__in {
-    padding-bottom: clamp(100px, 13vw, 180px);
+    padding-bottom: clamp(40px, 9svh, 110px);
   }
 
   .head__where {
@@ -192,12 +193,20 @@ const others = (await getPosts(locale))
 
   .head h1 {
     max-width: 20ch;
-    font-size: clamp(36px, 4.6vw, 60px);
+    font-size: clamp(
+      1.875rem,
+      min(2.6vw + 1.25rem, 4svh + 1.25rem),
+      3.625rem
+    );
   }
 
   .head__about {
     max-width: 58ch;
-    font-size: clamp(18px, 1.6vw, 20px);
+    font-size: clamp(
+      0.9375rem,
+      min(1vw + 0.75rem, 1.6svh + 0.4rem),
+      1.25rem
+    );
     line-height: 1.55;
   }
 
@@ -213,15 +222,19 @@ const others = (await getPosts(locale))
   }
 
   .screenshot {
-    margin-top: calc(-1 * clamp(76px, 10vw, 140px));
+    margin-top: calc(-1 * clamp(28px, 7svh, 90px));
   }
 
   .screenshot .alz-browser {
     max-width: 920px;
   }
 
+  /* Only the top of the picture on a short screen, so the article still shows below it. */
   .screenshot :global(img) {
     height: auto;
+    max-height: clamp(96px, 100svh - 520px, 440px);
+    object-fit: cover;
+    object-position: top;
   }
 
   .body {
@@ -229,7 +242,7 @@ const others = (await getPosts(locale))
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--space-6) var(--space-8);
-    padding-block: clamp(var(--space-6), 5vw, 72px)
+    padding-block: clamp(var(--space-4), min(5vw, 5svh), 72px)
       clamp(var(--space-7), 6vw, 84px);
   }
 
