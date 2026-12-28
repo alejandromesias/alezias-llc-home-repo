@@ -39,6 +39,8 @@
   --space-7: 52px;
   --space-8: 72px;
   --space-9: 92px;
+  /* Above and below a section, kept close to the space under its heading */
+  --section-space: clamp(36px, 3.6vw, 56px);
 
   /* === Shape and size === */
   --corner: 0px;
