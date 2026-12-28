@@ -620,13 +620,6 @@
       "i18nAware": true
     },
     {
-      "name": "Gains",
-      "tier": "section",
-      "path": "src/components/house/zirqi/Gains.astro",
-      "props": ["locale"],
-      "i18nAware": true
-    },
-    {
       "name": "Found",
       "tier": "section",
       "path": "src/components/house/zirqi/Found.astro",
@@ -641,30 +634,9 @@
       "i18nAware": true
     },
     {
-      "name": "Payments",
-      "tier": "section",
-      "path": "src/components/house/zirqi/Payments.astro",
-      "props": ["locale"],
-      "i18nAware": true
-    },
-    {
       "name": "Included",
       "tier": "section",
       "path": "src/components/house/zirqi/Included.astro",
-      "props": ["locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "Opening",
-      "tier": "section",
-      "path": "src/components/house/zirqi/Opening.astro",
-      "props": ["locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "Owner",
-      "tier": "section",
-      "path": "src/components/house/zirqi/Owner.astro",
       "props": ["locale"],
       "i18nAware": true
     },

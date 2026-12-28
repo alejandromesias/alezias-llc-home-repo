@@ -55,6 +55,7 @@ const pictures = [
         <p>{t(locale, "zirqi.order.send.text")}</p>
       </li>
     </ol>
+    <p class="alz-intro steps__later">{t(locale, "zirqi.order.later")}</p>
   </div>
 </section>
 
@@ -73,6 +74,13 @@ const pictures = [
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
+  }
+
+  .steps__later {
+    max-width: 68ch;
+    padding-left: var(--space-3);
+    border-left: 6px solid var(--accent);
+    color: var(--ink);
   }
 
   .steps__picture {

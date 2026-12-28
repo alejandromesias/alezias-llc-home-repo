@@ -7,12 +7,8 @@ import type { Locale } from "../../../lib/site-config";
 import RoomLinks from "../RoomLinks.astro";
 import Compare from "./Compare.astro";
 import Found from "./Found.astro";
-import Gains from "./Gains.astro";
 import Included from "./Included.astro";
-import Opening from "./Opening.astro";
 import OrderSteps from "./OrderSteps.astro";
-import Owner from "./Owner.astro";
-import Payments from "./Payments.astro";
 import StartBand from "./StartBand.astro";
 import ZirqiHero from "./ZirqiHero.astro";
 
@@ -33,13 +29,9 @@ const { locale } = Astro.props;
 >
   <ZirqiHero locale={locale} />
   <OrderSteps locale={locale} />
-  <Gains locale={locale} />
   <Found locale={locale} />
   <Compare locale={locale} />
-  <Payments locale={locale} />
   <Included locale={locale} />
-  <Opening locale={locale} />
-  <Owner locale={locale} />
   <StartBand locale={locale} />
   <RoomLinks locale={locale} current="zirqi" />
 </HouseLayout>
