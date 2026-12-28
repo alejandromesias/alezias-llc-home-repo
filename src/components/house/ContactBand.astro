@@ -1,4 +1,5 @@
 ---
+import { WHISKERFOLK_HELP } from "../../config/brands.config";
 import { siteConfig } from "../../config/site.config";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
@@ -16,7 +17,7 @@ const { locale } = Astro.props;
     <div class="alz-contact__text">
       <h2 class="alz-title">
         {t(locale, "home.contact.before")}{" "}
-        <span class="alz-room">{t(locale, "home.contact.room")}</span>{" "}
+        <span class="alz-room">{t(locale, "home.contact.room")}</span>
         {t(locale, "home.contact.after")}
       </h2>
       <p class="alz-intro contact__invitation">
@@ -25,6 +26,21 @@ const { locale } = Astro.props;
       <a class="alz-btn alz-btn--light" href={`mailto:${siteConfig.email}`}>
         {siteConfig.email}
       </a>
+      <ul class="contact__routes">
+        <li>
+          <a
+            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(t(locale, "home.contact.companySubject"))}`}
+          >
+            {t(locale, "home.contact.company")}
+          </a>
+        </li>
+        <li>
+          {t(locale, "home.contact.orders")}{" "}
+          <a href={WHISKERFOLK_HELP}>
+            {t(locale, "home.contact.ordersLink")}
+          </a>
+        </li>
+      </ul>
     </div>
     <div class="alz-contact__picture">
       <ContactRoofs label={t(locale, "home.contact.picture")} />
@@ -35,5 +51,22 @@ const { locale } = Astro.props;
 <style>
   .contact__invitation {
     max-width: 40ch;
+  }
+
+  .contact__routes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 48ch;
+    margin-top: var(--space-4);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* On the dark band a link takes the color of its sentence, and the line says it is one. */
+  .contact__routes a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>

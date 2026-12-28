@@ -6,14 +6,19 @@ export interface Props {
   locale: Locale;
   /** How far along the brand is. Change it only on the day it becomes true. */
   status: "live" | "opening" | "development";
+  /** What the brand is, said before the label where there is room for it. */
+  kind?: string;
 }
 
-const { locale, status } = Astro.props;
+const { locale, status, kind } = Astro.props;
 ---
 
 <span class:list={["alz-status", { "alz-status--live": status === "live" }]}>
   <svg viewBox="0 0 12 11" width="12" height="11" aria-hidden="true">
     <path d="M6 1L11 10H1Z"></path>
   </svg>
-  {t(locale, `status.${status}`)}
+  <span>
+    {kind && <span class="alz-status__kind">{kind} · </span>}
+    {t(locale, `status.${status}`)}
+  </span>
 </span>

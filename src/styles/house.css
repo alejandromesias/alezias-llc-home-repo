@@ -1176,6 +1176,35 @@ html:has(.alz-bar--sticky) {
     font-size: 15px;
   }
 }
+/* A short phone, or a small window that is short: the words shrink so the next section still shows */
+@media (max-width: 559px) and (max-height: 700px) {
+  .alz-hero {
+    --hero-pad: 12px;
+    --hero-gap: 8px;
+  }
+  .alz-hero__text h1 {
+    font-size: 1.625rem;
+  }
+  .alz-hero__text :is(.alz-lead, .alz-intro) {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+@media (min-width: 560px) and (max-width: 1200px) and (min-height: 501px) and (
+    max-height: 760px
+  ) {
+  .alz-hero {
+    --hero-pad: 16px;
+    --hero-gap: 10px;
+  }
+  .alz-hero__text h1 {
+    font-size: 2rem;
+  }
+  .alz-hero__text :is(.alz-lead, .alz-intro) {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+}
 /* A phone on its side: smaller type, and more of the width for the words */
 @media (max-height: 500px) {
   .alz-hero {
@@ -1372,6 +1401,7 @@ html:has(.alz-bar--sticky) {
 }
 .alz-stack__strip::before {
   content: "";
+  flex: none;
   width: 12px;
   height: 11px;
   background: var(--accent);
@@ -1422,6 +1452,18 @@ html:has(.alz-bar--sticky) {
   height: 330px;
   object-fit: cover;
 }
+/* The strip keeps one line, so a narrow screen says only how far along the brand is. */
+@media (max-width: 600px) {
+  .alz-status__kind {
+    display: none;
+  }
+}
+@media (min-width: 351px) and (max-width: 560px) {
+  .alz-stack__strip .alz-status {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 350px) {
   .alz-stack__strip {
     gap: 8px;
@@ -1430,7 +1472,6 @@ html:has(.alz-bar--sticky) {
     padding-inline: 8px;
     gap: 6px;
     font-size: 12px;
-    white-space: nowrap;
   }
 }
 @media (max-width: 760px), (max-height: 560px) {

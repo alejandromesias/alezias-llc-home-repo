@@ -51,7 +51,8 @@ describe('jsonLdWebSite', () => {
       '@type': 'WebSite',
       name: 'Alezias',
       url: 'https://alezias.com',
-      description: 'Alezias. Where online brands are built, housed and scaled.',
+      description:
+        'Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand.',
       inLanguage: 'en',
     });
   });
