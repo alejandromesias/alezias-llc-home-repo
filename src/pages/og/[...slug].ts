@@ -3,12 +3,7 @@ import { getCollection } from 'astro:content';
 import { siteConfig } from '../../config/site.config';
 
 type OgKind =
-  | 'home'
-  | 'page'
-  | 'blog'
-  | 'service'
-  | 'blog-list'
-  | 'services-list';
+  'home' | 'page' | 'blog' | 'service' | 'blog-list' | 'services-list';
 
 function escapeXml(value: string) {
   return value
