@@ -7,7 +7,10 @@ export interface SeoMeta {
   description: string;
   locale: Locale;
   path: string;
+  /** Address of the share picture: absolute, or a path on this site. */
   image?: string;
+  /** Size of the picture, when it is not the 1200x630 of the generated ones. */
+  imageSize?: { width: number; height: number };
 }
 
 /**
@@ -60,11 +63,12 @@ export function jsonLdWebSite(meta: SeoMeta) {
  */
 export function ogMeta(meta: SeoMeta) {
   const url = canonicalUrl(meta.locale, meta.path);
-  const imageUrl =
-    meta.image ||
-    (meta.path
-      ? canonicalUrl(meta.locale, meta.path.replace(/^\//, '/'))
-      : undefined);
+  // Crawlers of social networks need the whole address: they do not resolve a path against the page.
+  const imageUrl = meta.image
+    ? new URL(meta.image, siteConfig.url).href
+    : meta.path
+      ? canonicalUrl(meta.locale, meta.path)
+      : undefined;
 
   const base: Record<string, string> = {
     'og:title': meta.title,
@@ -79,11 +83,11 @@ export function ogMeta(meta: SeoMeta) {
   };
 
   if (imageUrl) {
-    // The site is served over HTTPS, so the secure URL is the image URL. The size is the OG image size (1200x630).
+    // The site is served over HTTPS, so the secure URL is the image URL. The size defaults to the one of the generated pictures.
     base['og:image'] = imageUrl;
     base['og:image:secure_url'] = imageUrl;
-    base['og:image:width'] = '1200'; // Default to hero preset size
-    base['og:image:height'] = '630';
+    base['og:image:width'] = String(meta.imageSize?.width ?? 1200);
+    base['og:image:height'] = String(meta.imageSize?.height ?? 630);
   }
 
   return base;

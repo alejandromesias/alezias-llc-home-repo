@@ -3,6 +3,7 @@
  * The shell of the pages drawn with the Alezias design system. They have one set of colors per brand and no dark
  * mode, so this layout has neither the theme switch nor its script.
  */
+import type { ImageMetadata } from "astro";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import LegalFooter from "../components/house/LegalFooter.astro";
 import TopBar from "../components/house/TopBar.astro";
@@ -20,7 +21,7 @@ export interface Props {
   /** Path of the page without its locale, such as "/" or "/zirqi". */
   path: string;
   /** Picture for shared links. The drawn one of the company without it. */
-  shareImage?: string;
+  shareImage?: ImageMetadata;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
 }
 
@@ -30,7 +31,7 @@ const {
   locale,
   path,
   theme = "alezias",
-  shareImage = `/og/home/${locale}`,
+  shareImage,
 } = Astro.props;
 ---
 
@@ -53,7 +54,8 @@ const {
       description={description}
       locale={locale}
       path={path}
-      ogImage={shareImage}
+      ogImage={shareImage?.src ?? `/og/home/${locale}`}
+      ogImageSize={shareImage}
     />
   </head>
   <body class="alz" data-theme={theme}>

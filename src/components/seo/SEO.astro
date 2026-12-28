@@ -22,6 +22,8 @@ export interface Props {
   locale: Locale;
   path: string;
   ogImage?: string;
+  /** Only for a picture that is not 1200x630. */
+  ogImageSize?: { width: number; height: number };
   canonical?: string;
   article?: SEOArticle;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -33,6 +35,7 @@ const {
   locale,
   path,
   ogImage,
+  ogImageSize,
   canonical,
   article,
   jsonLd,
@@ -49,6 +52,7 @@ const og = ogMeta({
   locale,
   path,
   image: ogImage,
+  imageSize: ogImageSize,
 });
 const verification = siteConfig.verification;
 const schema =

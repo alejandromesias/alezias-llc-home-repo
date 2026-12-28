@@ -13,6 +13,9 @@ Always use a semantic token.
 - **Brand pages:** the pages built from `src/components/house/` use the roles of
   `brand.css` (`--ink`, `--text`, `--band`, `--accent`, …). `data-theme` sets them for
   one brand: `alezias`, `whiskerfolk`, `zirqi`, `anangkecms`. These pages are light only.
+- **`--accent` means two things:** under `data-theme` it is the brand color (emerald,
+  orange, lime or sky), elsewhere the quiet mint highlight of `colors.css`. A starter
+  component placed on a themed page takes the brand color.
 - **Dark mode:** class strategy (`.dark` on `<html>`). Every semantic token has a
   light and dark value; components reference the token, never a mode-specific color.
 
