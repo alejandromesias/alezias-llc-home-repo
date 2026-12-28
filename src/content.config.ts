@@ -62,16 +62,10 @@ const settings = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   schema: z.object({
-    name: z.string(),
-    description: z.string().optional(),
-    url: z.string().optional(),
-    defaultLocale: localeSchema.default('en'),
     analyticsProvider: z.enum(['none', 'gtm', 'umami']).default('none'),
     gtmId: z.string().optional(),
     umamiUrl: z.string().optional(),
     umamiId: z.string().optional(),
-    orgName: z.string().optional(),
-    orgEmail: z.string().optional(),
   }),
 });
 

@@ -26,7 +26,6 @@ const SCAN_EXT = new Set(['.astro', '.tsx', '.ts', '.jsx', '.js', '.css']);
 
 // Files allowed to contain otherwise-flagged patterns (config, generators, SVG).
 const ALLOWLIST = [
-  'src/config/site.config.ts', // brand color hex source-of-truth
   'src/lib/og.ts', // OG image SVG generation needs literal colors
   'src/pages/og/', // OG endpoints render literal SVG
   'src/styles/tokens/', // token definitions

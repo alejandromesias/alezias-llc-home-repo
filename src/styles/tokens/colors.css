@@ -57,58 +57,6 @@
   --surface-invert-border: #47648a;
 }
 
-.dark {
-  /* === Core surfaces === */
-  --background: var(--dark-navy);
-  --foreground: var(--white);
-  --card: #1a3558;
-  --card-foreground: var(--white);
-  --popover: #1a3558;
-  --popover-foreground: var(--white);
-
-  /* === Primary — emerald === */
-  --primary: var(--emerald);
-  --primary-foreground: var(--dark-navy);
-  --primary-hover: var(--mint);
-  --primary-active: var(--mint);
-  --primary-muted: #24426a;
-
-  /* === Secondary === */
-  --secondary: #24426a;
-  --secondary-foreground: var(--white);
-  --secondary-hover: #365680;
-
-  /* === Accent === */
-  --accent: #24426a;
-  --accent-foreground: var(--white);
-  --accent-hover: #365680;
-
-  /* === Muted === */
-  --muted: #24426a;
-
-  --muted-foreground: #c9d6e4;
-
-  /* === Border & Ring === */
-  --border: #365680;
-  --ring: var(--emerald);
-  --ring-offset: var(--dark-navy);
-
-  /* === Semantic (functional status — kept chromatic) === */
-  --destructive: oklch(0.704 0.191 22.216deg);
-  --destructive-foreground: oklch(0.985 0 0deg);
-  --success: oklch(0.7 0.15 150deg);
-  --success-foreground: oklch(0.145 0 0deg);
-  --warning: oklch(0.8 0.15 80deg);
-  --warning-foreground: oklch(0.145 0 0deg);
-  --info: oklch(0.708 0 0deg);
-  --info-foreground: oklch(0.145 0 0deg);
-
-  /* === Surface invert (for light sections on dark bg) === */
-  --surface-invert: var(--white);
-  --surface-invert-foreground: var(--navy);
-  --surface-invert-border: #d3dae1;
-}
-
 /* === Radius: corners are square; only a pill or a circle stays round === */
 :root {
   --radius-xs: var(--corner);
@@ -120,36 +68,10 @@
   --radius-full: 9999px;
 }
 
-/**
- * === Legacy color aliases (compatibility bridge) ===
- * The component layer references an earlier token scheme that was never
- * migrated. These aliases map the old names onto the current semantic tokens.
- * Because custom properties resolve at use-time, a single :root definition
- * automatically tracks light/dark (the semantic tokens swap under .dark).
- */
-:root {
-  --color-bg-primary: var(--background);
-  --color-bg-secondary: var(--secondary);
-  --color-bg-tertiary: var(--accent);
-  --color-text-primary: var(--foreground);
-  --color-text-secondary: var(--muted-foreground);
-  --color-brand-primary: var(--primary);
-  --color-brand-secondary: var(--info);
-  --color-border: var(--border);
-}
-
-/* === Shadow scale (subtle, dark-mode aware) === */
+/* === Shadow scale (subtle) === */
 :root {
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 5%);
   --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 8%), 0 2px 4px -2px rgb(0 0 0 / 5%);
   --shadow-lg:
     0 12px 28px -6px rgb(0 0 0 / 12%), 0 4px 8px -4px rgb(0 0 0 / 6%);
-}
-
-.dark {
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 40%);
-  --shadow-md:
-    0 4px 12px -2px rgb(0 0 0 / 50%), 0 2px 4px -2px rgb(0 0 0 / 40%);
-  --shadow-lg:
-    0 12px 28px -6px rgb(0 0 0 / 60%), 0 4px 8px -4px rgb(0 0 0 / 45%);
 }

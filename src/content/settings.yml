@@ -1,13 +1,6 @@
 # Site Settings
-# Edit this file in Git.
-name: "Alezias"
-description: "Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand."
-url: "https://alezias.com"
-defaultLocale: en
+# Edit this file in Git. Analytics stays off while these are empty.
 analyticsProvider: none
 gtmId: ""
 umamiUrl: ""
 umamiId: ""
-orgName: "Alezias LLC"
-orgEmail: ""
-socialLinks: []

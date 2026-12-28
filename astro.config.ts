@@ -2,7 +2,6 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField } from 'astro/config';
-import icon from 'astro-icon';
 import { cspSources } from './src/config/csp.config';
 import { i18nConfig } from './src/config/i18n.config';
 import { siteConfig } from './src/config/site.config';
@@ -29,7 +28,6 @@ export default defineConfig({
         locales: i18nConfig.localeTags,
       },
     }),
-    icon(),
     localizedNotFound({
       locales: i18nConfig.locales.filter(
         (code) => code !== i18nConfig.defaultLocale,
