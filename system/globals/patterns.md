@@ -62,7 +62,7 @@ align the CTA with `margin-top: auto` inside a flex column.
 </Card>
 ```
 
-Used by `BlogCard` and `ServiceCard`. Radius/border/shadow come from the `Card`
+Used by `ServiceCard`. Radius/border/shadow come from the `Card`
 primitive — don't override them per-card.
 
 ## Inverted CTA band
@@ -104,16 +104,6 @@ state inverts to the primary tone.
   color: var(--primary-foreground);
 }
 ```
-
-## Monochrome cover
-
-Blog covers are generated deterministically from the slug so they are stable,
-on-system, and need no asset pipeline. See `blog/BlogImageSVG.astro`.
-
-- Hash the `slug` to seed an abstract pattern.
-- Paint with tokens only (`var(--color-text-primary)`, `var(--color-bg-secondary)`,
-  `currentColor`) — **never** inline hex or gradients with hue.
-- No text inside the SVG (the card/article renders the title).
 
 ## Hover arrow affordance
 

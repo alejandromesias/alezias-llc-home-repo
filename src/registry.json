@@ -198,78 +198,6 @@
       "description": "Presentational CTA block; use the CTA section in pages (it localizes hrefs)."
     },
     {
-      "name": "BlogCard",
-      "tier": "component",
-      "path": "src/components/blog/BlogCard.astro",
-      "props": ["post", "variant", "locale", "headingLevel"],
-      "i18nAware": true
-    },
-    {
-      "name": "ArticleHero",
-      "tier": "component",
-      "path": "src/components/blog/ArticleHero.astro",
-      "props": ["post", "locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "RelatedPosts",
-      "tier": "component",
-      "path": "src/components/blog/RelatedPosts.astro",
-      "props": ["currentPost", "allPosts", "limit", "locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "ShareButtons",
-      "tier": "component",
-      "path": "src/components/blog/ShareButtons.astro",
-      "props": ["url", "title", "locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "BlogImageSVG",
-      "tier": "component",
-      "path": "src/components/blog/BlogImageSVG.astro",
-      "props": ["slug", "title"],
-      "i18nAware": false
-    },
-    {
-      "name": "BlogListing",
-      "tier": "component",
-      "path": "src/components/blog/BlogListing.astro",
-      "props": [
-        "locale",
-        "posts",
-        "featured",
-        "totalCount",
-        "currentPage",
-        "totalPages",
-        "tags",
-        "currentTag"
-      ],
-      "i18nAware": true
-    },
-    {
-      "name": "TagList",
-      "tier": "component",
-      "path": "src/components/blog/TagList.astro",
-      "props": ["tags", "basePath", "locale"],
-      "i18nAware": true
-    },
-    {
-      "name": "TableOfContents",
-      "tier": "component",
-      "path": "src/components/blog/TableOfContents.astro",
-      "props": [
-        "headings",
-        "layout",
-        "maxDepth",
-        "minHeadings",
-        "title",
-        "locale"
-      ],
-      "i18nAware": true
-    },
-    {
       "name": "ServiceCard",
       "tier": "component",
       "path": "src/components/services/ServiceCard.astro",
@@ -323,6 +251,41 @@
       "tier": "component",
       "path": "src/components/house/ArrowOut.astro",
       "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "PostCard",
+      "tier": "component",
+      "path": "src/components/house/blog/PostCard.astro",
+      "props": ["post", "locale", "first", "heading"],
+      "i18nAware": true
+    },
+    {
+      "name": "PostQuote",
+      "tier": "component",
+      "path": "src/components/house/blog/PostQuote.astro",
+      "props": [],
+      "i18nAware": false
+    },
+    {
+      "name": "PostNote",
+      "tier": "component",
+      "path": "src/components/house/blog/PostNote.astro",
+      "props": ["title"],
+      "i18nAware": false
+    },
+    {
+      "name": "PostMessage",
+      "tier": "component",
+      "path": "src/components/house/blog/PostMessage.astro",
+      "props": ["text", "lang"],
+      "i18nAware": false
+    },
+    {
+      "name": "PostPicture",
+      "tier": "component",
+      "path": "src/components/house/blog/PostPicture.astro",
+      "props": ["src", "alt", "caption"],
       "i18nAware": false
     }
   ],
@@ -690,6 +653,26 @@
       "locales": ["es"]
     },
     {
+      "name": "Blog",
+      "path": "src/pages/blog.astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Blog (other languages)",
+      "path": "src/pages/[locale]/blog.astro",
+      "locales": ["es"]
+    },
+    {
+      "name": "Blog post",
+      "path": "src/pages/blog/[slug].astro",
+      "locales": ["en", "es"]
+    },
+    {
+      "name": "Blog post (other languages)",
+      "path": "src/pages/[locale]/blog/[slug].astro",
+      "locales": ["es"]
+    },
+    {
       "name": "About",
       "path": "src/pages/about.astro",
       "locales": ["en"]
@@ -707,26 +690,6 @@
     {
       "name": "Contact",
       "path": "src/pages/contact.astro",
-      "locales": ["en"]
-    },
-    {
-      "name": "Blog",
-      "path": "src/pages/blog.astro",
-      "locales": ["en"]
-    },
-    {
-      "name": "Blog (paginated)",
-      "path": "src/pages/blog/page/[page].astro",
-      "locales": ["en"]
-    },
-    {
-      "name": "Blog tag",
-      "path": "src/pages/blog/tag/[tag].astro",
-      "locales": ["en"]
-    },
-    {
-      "name": "Blog tag (paginated)",
-      "path": "src/pages/blog/tag/[tag]/page/[page].astro",
       "locales": ["en"]
     },
     {

@@ -1,0 +1,36 @@
+---
+/** A narrow picture of a post, such as part of a screen, with its caption. */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+export interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="alz-rise">
+  <div class="ground">
+    <Image src={src} alt={alt} width={600} sizes="380px" />
+  </div>
+  <figcaption class="alz-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .ground {
+    display: flex;
+    justify-content: center;
+    padding: clamp(20px, 5vw, 48px);
+    background: var(--tint);
+  }
+
+  .ground :global(img) {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    border: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from "astro";
+import PostPage from "../../../components/house/blog/PostPage.astro";
+import {
+  defaultLocale,
+  i18nConfig,
+  type Locale,
+} from "../../../config/i18n.config";
+import { getPosts, postPath, type BlogPost } from "../../../lib/blog";
+
+export const getStaticPaths = (async () => {
+  const locales = i18nConfig.locales.filter(
+    (locale) => locale !== defaultLocale,
+  );
+  const paths = await Promise.all(
+    locales.map(async (locale) =>
+      (await getPosts(locale)).map((post) => ({
+        params: { locale, slug: postPath(post).replace("/blog/", "") },
+        props: { locale, post },
+      })),
+    ),
+  );
+  return paths.flat();
+}) satisfies GetStaticPaths;
+
+const { locale, post } = Astro.props as { locale: Locale; post: BlogPost };
+---
+
+<PostPage post={post} locale={locale} />

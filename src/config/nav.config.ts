@@ -28,16 +28,11 @@ export const mainNav: NavItem[] = [
 ] as const;
 
 /** Links of the bar on the pages of the Alezias design system */
-export interface HouseNavItem extends NavItem {
-  /** The page exists only in English, so every language links to that one. */
-  englishOnly?: boolean;
-}
-
-export const houseNav: HouseNavItem[] = [
+export const houseNav: NavItem[] = [
   { href: '/#brands', labelKey: 'nav.brands' },
   { href: '/#what-we-do', labelKey: 'nav.whatWeDo' },
   { href: '/#about', labelKey: 'nav.about' },
-  { href: '/blog', labelKey: 'nav.blog', englishOnly: true },
+  { href: '/blog', labelKey: 'nav.blog' },
   { href: '/#contact', labelKey: 'nav.contact' },
 ];
 

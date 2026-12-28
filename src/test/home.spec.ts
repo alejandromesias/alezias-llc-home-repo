@@ -39,6 +39,10 @@ test.describe('home page', () => {
     '/es/anangkecms/',
     '/zirqi/',
     '/es/zirqi/',
+    '/blog/',
+    '/es/blog/',
+    '/blog/store-that-ends-in-a-message/',
+    '/es/blog/store-that-ends-in-a-message/',
   ]) {
     for (const width of [320, 390, 820]) {
       test(`nothing is wider than a ${width}px screen on ${path}`, async ({
@@ -53,12 +57,13 @@ test.describe('home page', () => {
     }
   }
 
-  test('drafts of the blog stay off the page', async ({ page }) => {
-    await page.goto('/');
+  test('the newest posts of the blog open from the page', async ({ page }) => {
+    await page.goto('/es/');
     await expect(
-      page.getByRole('heading', { name: 'From the workshop' }),
-    ).toHaveCount(0);
-    await expect(page.getByText('Draft', { exact: true })).toHaveCount(0);
+      page.getByRole('heading', { name: 'Desde el taller' }),
+    ).toBeVisible();
+    await page.locator('.alz-postcard').first().click();
+    await expect(page).toHaveURL(/\/es\/blog\/[a-z-]+\/?$/);
   });
 
   test('the small links are large enough for a finger on a phone', async ({

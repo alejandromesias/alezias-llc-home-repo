@@ -466,18 +466,18 @@
 .alz-postcard:hover .alz-postcard__picture img {
   transform: scale(1.03);
 }
-.alz-postcard h3 {
+.alz-postcard :is(h2, h3) {
   font-size: 25px;
 }
-.alz-postcard h3 a {
+.alz-postcard :is(h2, h3) a {
   text-decoration: none;
 }
-.alz-postcard h3 a::after {
+.alz-postcard :is(h2, h3) a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.alz-postcard:hover h3 a {
+.alz-postcard:hover :is(h2, h3) a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
@@ -530,7 +530,7 @@
   justify-content: center;
   gap: 18px;
 }
-.alz-postcard--first h3 {
+.alz-postcard--first :is(h2, h3) {
   font-size: clamp(30px, 3.2vw, 42px);
 }
 

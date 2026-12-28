@@ -37,12 +37,6 @@ export interface SiteConfig {
   /* Open Graph and social image */
   ogImage: string;
 
-  /* Blog configuration */
-  blog: {
-    postsPerPage: number;
-    tagCloudLimit: number;
-  };
-
   /* Services configuration */
   services: {
     perPage: number;
@@ -60,9 +54,6 @@ export interface SiteConfig {
     };
     comments: { enabled: boolean };
   };
-
-  /* Blog image overlay */
-  blogImageOverlay: boolean;
 
   /* Branding configuration */
   branding: {
@@ -116,12 +107,6 @@ export const siteConfig: SiteConfig = {
   /* Social image */
   ogImage: '/images/og-default.jpg',
 
-  /* Blog configuration */
-  blog: {
-    postsPerPage: 10,
-    tagCloudLimit: 20,
-  },
-
   /* Services configuration */
   services: {
     perPage: 12,
@@ -139,9 +124,6 @@ export const siteConfig: SiteConfig = {
     },
     comments: { enabled: false },
   },
-
-  /* Blog image overlay */
-  blogImageOverlay: true,
 
   /* Branding */
   branding: {

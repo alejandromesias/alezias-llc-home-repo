@@ -18,7 +18,9 @@ test.describe('site search', () => {
       );
     };
 
-    expect(await resultHrefs('welcome')).toContain('/blog/welcome/');
+    expect(await resultHrefs('Madrugal')).toContain(
+      '/blog/store-that-ends-in-a-message/',
+    );
     expect(await resultHrefs('guide')).toContain('/docs/guides/first-guide/');
   });
 

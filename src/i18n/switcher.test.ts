@@ -13,6 +13,6 @@ describe('getEquivalentPath', () => {
   });
 
   it('keeps the content path of a page not in the known list', () => {
-    expect(getEquivalentPath('/blog/welcome', 'en')).toBe('/blog/welcome');
+    expect(getEquivalentPath('/blog/a-post', 'es')).toBe('/es/blog/a-post');
   });
 });

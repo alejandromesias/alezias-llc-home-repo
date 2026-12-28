@@ -41,7 +41,7 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 - `src/config/*.config.ts`: the site, i18n, navigation, docs and CSP settings, one source of truth each.
 - `src/content/`: the content collections (blog, services, pages, FAQs, authors, docs, i18n strings).
 - `src/components/ui` → `src/components/sections` → `src/pages`: components, sections, pages. `src/registry.json` catalogs them.
-- `src/lib/`: the logic (SEO, schema, blog, tags, CSP, content validation), tested next to each module.
+- `src/lib/`: the logic (SEO, schema, blog, CSP, content validation), tested next to each module.
 
 ## Credits
 

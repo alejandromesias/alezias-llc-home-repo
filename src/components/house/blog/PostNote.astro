@@ -1,0 +1,13 @@
+---
+/** A note beside the text of a post. */
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<aside class="alz-note">
+  <strong>{title}</strong>
+  <slot />
+</aside>

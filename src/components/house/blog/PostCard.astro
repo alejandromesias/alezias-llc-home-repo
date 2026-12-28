@@ -1,0 +1,65 @@
+---
+/** A post in a list. The whole card opens it. */
+import { BRANDS } from "../../../config/brands.config";
+import { resolveRoute } from "../../../i18n/routes";
+import { t } from "../../../i18n/ui";
+import { postPath, type BlogPost } from "../../../lib/blog";
+import type { Locale } from "../../../lib/site-config";
+import { formatDate } from "../../../lib/utils";
+
+export interface Props {
+  post: BlogPost;
+  locale: Locale;
+  /** The wide card, for the post that opens a list. */
+  first?: boolean;
+  /** One level below the heading the card is under. */
+  heading?: "h2" | "h3";
+}
+
+const { post, locale, first = false, heading: Heading = "h3" } = Astro.props;
+const { title, description, brand, cover, minutes, publishDate } = post.data;
+---
+
+<article class:list={["alz-postcard", { "alz-postcard--first": first }]}>
+  <div class:list={["alz-postcard__picture", { "alz-reveal": first }]}>
+    <img src={cover.src} width="288" height="200" alt="" />
+  </div>
+  <div class="alz-postcard__text text">
+    <p class="alz-postmeta">
+      <strong data-theme={brand}>{BRANDS[brand].name}</strong>
+      <time datetime={publishDate.toISOString().slice(0, 10)}>
+        {formatDate(publishDate, locale)}
+      </time>
+      <span>{minutes} min</span>
+    </p>
+    <Heading class="alz-item-title">
+      <a href={resolveRoute(locale, postPath(post))}>{title}</a>
+    </Heading>
+    <p>{description}</p>
+    {first && (
+      <span class="text__read" aria-hidden="true">
+        {t(locale, "blog.read")}
+      </span>
+    )}
+  </div>
+</article>
+
+<style>
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .text__read {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .alz-postcard:hover .text__read {
+    text-decoration-thickness: 3px;
+  }
+</style>

@@ -15,9 +15,9 @@ export interface Props {
 const { locale, path } = Astro.props;
 const links = houseNav.map((item) => ({
   label: t(locale, item.labelKey),
-  href: resolveRoute(item.englishOnly ? "en" : locale, item.href),
-  current: item.href === path,
-  hreflang: item.englishOnly && locale !== "en" ? "en" : undefined,
+  href: resolveRoute(locale, item.href),
+  // A post is part of the blog.
+  current: item.href === path || path.startsWith(`${item.href}/`),
 }));
 ---
 
@@ -26,8 +26,8 @@ const links = houseNav.map((item) => ({
     <a class="alz-bar__logo" href={resolveRoute(locale, "/")}><Wordmark /></a>
     <nav aria-label={t(locale, "nav.main")}>
       {
-        links.map(({ label, href, current, hreflang }) => (
-          <a href={href} hreflang={hreflang} aria-current={current ? "page" : undefined}>
+        links.map(({ label, href, current }) => (
+          <a href={href} aria-current={current ? "page" : undefined}>
             {label}
           </a>
         ))
@@ -63,8 +63,8 @@ const links = houseNav.map((item) => ({
       </summary>
       <nav aria-label={t(locale, "nav.phone")}>
         {
-          links.map(({ label, href, current, hreflang }) => (
-            <a href={href} hreflang={hreflang} aria-current={current ? "page" : undefined}>
+          links.map(({ label, href, current }) => (
+            <a href={href} aria-current={current ? "page" : undefined}>
               {label}
             </a>
           ))

@@ -1,32 +1,22 @@
-import { type CollectionEntry, getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
+import { BRANDS } from '../config/brands.config';
 import { siteConfig } from '../config/site.config';
+import { getPosts, postPath } from '../lib/blog';
 
 export async function GET() {
-  const posts: CollectionEntry<'blog'>[] = await getCollection('blog');
-  const publishedPosts = posts
-    .filter(
-      (post: CollectionEntry<'blog'>) =>
-        post.data.locale === siteConfig.i18n.defaultLocale && !post.data.draft,
-    )
-    .toSorted(
-      (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) =>
-        new Date(b.data.publishDate).getTime() -
-        new Date(a.data.publishDate).getTime(),
-    );
+  const posts = await getPosts(siteConfig.i18n.defaultLocale);
 
   return rss({
     title: siteConfig.name,
     description: siteConfig.description,
     site: siteConfig.url,
-    items: publishedPosts.map((post: CollectionEntry<'blog'>) => ({
+    items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
-      link: `/blog/${post.id}`,
+      link: postPath(post),
       pubDate: post.data.publishDate,
-      categories: post.data.tags ?? [],
+      categories: [BRANDS[post.data.brand].name],
       author: post.data.author,
-      customData: post.data.featured ? '<featured>true</featured>' : '',
     })),
     customData: `<language>${siteConfig.i18n.defaultLocale}</language>`,
   });
