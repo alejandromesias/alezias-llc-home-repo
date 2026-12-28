@@ -131,6 +131,12 @@ const date = effectiveDate?.toLocaleDateString(locale, {
     .policy__contents {
       position: sticky;
       top: calc(var(--bar-height) + var(--space-4));
+      /* In a short window the list scrolls by itself, so its last entries stay within reach */
+      max-height: calc(100vh - var(--bar-height) - 2 * var(--space-4));
+      overflow-y: auto;
+      /* Room for the focus outline, which the scrolling box would cut */
+      margin-inline: -6px;
+      padding-inline: 6px;
     }
   }
 

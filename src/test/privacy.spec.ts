@@ -14,7 +14,18 @@ test.describe('privacy policy', () => {
     );
   });
 
-  // The policy says so. If this fails, change the policy before the code.
+  test('the last entry of the contents can be reached in a short window', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto('/es/privacy/');
+    await page.evaluate(() => window.scrollTo(0, 900));
+    const last = page.locator('.policy__contents a').last();
+    await last.focus();
+    await expect(last).toBeInViewport({ ratio: 1 });
+  });
+
+  // The policy rules out tracking. These pages store nothing at all: if one starts to, read the policy again.
   test('the site stores nothing in the browser', async ({ page, context }) => {
     for (const path of ['/', '/whiskerfolk/', '/anangkecms/', '/zirqi/']) {
       await page.goto(path);
