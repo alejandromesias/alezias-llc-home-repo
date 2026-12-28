@@ -9,6 +9,7 @@ import { docsConfig } from './src/config/docs.config';
 import { i18nConfig } from './src/config/i18n.config';
 import { siteConfig } from './src/config/site.config';
 import cspInlineScriptHashes from './src/integrations/csp-inline-script-hashes';
+import localizedNotFound from './src/integrations/localized-not-found';
 
 export default defineConfig({
   site: siteConfig.url,
@@ -68,6 +69,11 @@ export default defineConfig({
       },
     }),
     icon(),
+    localizedNotFound({
+      locales: i18nConfig.locales.filter(
+        (code) => code !== i18nConfig.defaultLocale,
+      ),
+    }),
     // Starlight renders a few is:inline bootstraps that Astro's CSP doesn't hash.
     cspInlineScriptHashes({
       paths: [

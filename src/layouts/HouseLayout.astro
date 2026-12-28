@@ -22,6 +22,8 @@ export interface Props {
   path: string;
   /** Picture for shared links. The drawn one of the company without it. */
   shareImage?: ImageMetadata;
+  /** Off for a page that search engines and the site search should leave out, such as the 404. */
+  searchable?: boolean;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
 }
 
@@ -30,6 +32,7 @@ const {
   description,
   locale,
   path,
+  searchable = true,
   theme = "alezias",
   shareImage,
 } = Astro.props;
@@ -49,6 +52,7 @@ const {
       type="font/woff2"
       crossorigin="anonymous"
     />
+    {!searchable && <meta name="robots" content="noindex" />}
     <SEO
       title={title}
       description={description}
@@ -63,7 +67,7 @@ const {
       {t(locale, "aria.skipToContent")}
     </a>
     <TopBar locale={locale} path={path} />
-    <main id="main-content" data-pagefind-body>
+    <main id="main-content" data-pagefind-body={searchable || undefined}>
       <slot />
     </main>
     <Analytics locale={locale} />

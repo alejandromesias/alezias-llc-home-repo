@@ -1,5 +1,5 @@
 ---
-/** The way out of a brand page: the other two brands. */
+/** The way out of a page: the other two brands, or the three from a page of the company. */
 import anangkecms from "../../assets/house/card-anangkecms.svg";
 import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
 import zirqi from "../../assets/house/card-zirqi-shop.svg";
@@ -10,7 +10,7 @@ import type { Locale } from "../../lib/site-config";
 export interface Props {
   locale: Locale;
   /** The brand of this page, which is left out. */
-  current: "whiskerfolk" | "anangkecms" | "zirqi";
+  current?: "whiskerfolk" | "anangkecms" | "zirqi";
 }
 
 const { locale, current } = Astro.props;
@@ -23,8 +23,8 @@ const rooms = [
 
 <section class="alz-section" data-theme="alezias">
   <div class="alz-wrap">
-    <h2 class="alz-title">{t(locale, "rooms.title")}</h2>
-    <div class="alz-grid alz-rise rooms">
+    <h2 class="alz-title">{t(locale, current ? "rooms.title" : "notFound.rooms")}</h2>
+    <div class:list={["alz-grid alz-rise rooms", { "rooms--all": !current }]}>
       {
         rooms.map(({ id, name, drawing }) => (
           <a class="alz-roomlink" href={resolveRoute(locale, `/${id}`)}>
@@ -43,5 +43,31 @@ const rooms = [
 <style>
   .rooms {
     --min: 420px;
+  }
+
+  .rooms--all {
+    --min: 300px;
+  }
+
+  /* Three pictures one under another would make a long page on a phone. */
+  @media (max-width: 760px) {
+    .rooms--all {
+      gap: var(--space-2);
+    }
+
+    .rooms--all .alz-roomlink {
+      flex-wrap: nowrap;
+    }
+
+    .rooms--all img {
+      flex: 0 0 112px;
+      width: 112px;
+      aspect-ratio: auto;
+    }
+
+    .rooms--all .alz-roomlink span {
+      padding: var(--space-3) var(--space-2);
+      justify-content: center;
+    }
   }
 </style>
