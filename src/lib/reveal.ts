@@ -6,14 +6,15 @@
  */
 
 /**
- * The blocks: an opening's words and its picture, a section's heading and then its grid as one piece, and the
+ * The blocks: an opening's words and its picture, a section's heading and then each piece of its grid, and the
  * same parts of the pages that have no sections. The stylesheet lists the same ones.
  */
 export const BLOCKS = [
   '.alz-hero__text',
   '.head__in',
   '.alz-hero__picture',
-  '.alz-section > .alz-wrap > *:not(.alz-peek)',
+  '.alz-section > .alz-wrap > *:not(.alz-peek):not(.alz-grid)',
+  '.alz-section > .alz-wrap > .alz-grid:not(.alz-peek) > *',
   '.brands__heading',
   '.alz-stack__body',
   '.posts__in > *',

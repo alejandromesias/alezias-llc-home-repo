@@ -42,19 +42,19 @@ test.describe('Whiskerfolk page', () => {
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
 
-  test('the collections arrive as one block when they are reached', async ({
+  test('the collections arrive one by one when they are reached', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/whiskerfolk/');
-    const grid = page.locator('.alz-grid.collections');
-    await expect(grid).toHaveAttribute('data-reveal-state', 'waiting');
-    await expect(grid).toHaveCSS('opacity', '0.1');
-    await grid.evaluate((block) => {
+    const first = page.locator('.alz-grid.collections > *').first();
+    await expect(first).toHaveAttribute('data-reveal-state', 'waiting');
+    await expect(first).toHaveCSS('opacity', '0.1');
+    await first.evaluate((block) => {
       window.scrollBy(0, block.getBoundingClientRect().top - 200);
     });
-    await expect(grid).toHaveAttribute('data-reveal-state', 'done');
-    await expect(grid).toHaveCSS('opacity', '1');
+    await expect(first).toHaveAttribute('data-reveal-state', 'done');
+    await expect(first).toHaveCSS('opacity', '1');
   });
 
   test('every movement is over at the end of the page', async ({ page }) => {

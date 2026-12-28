@@ -34,13 +34,45 @@ test.describe('home page', () => {
     }
   });
 
+  test('the moving strip can be paused', async ({ page }) => {
+    await page.goto('/');
+    const track = page.locator('.alz-ticker__track');
+    await expect(track).toHaveCSS('animation-play-state', 'running');
+    await page
+      .getByRole('checkbox', { name: 'Pause the moving strip' })
+      .check();
+    await expect(track).toHaveCSS('animation-play-state', 'paused');
+  });
+
+  test('the moving strip has no empty stretch on a very wide screen', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 3840, height: 1600 });
+    for (const path of ['/', '/es/']) {
+      await page.goto(path);
+      const half = await page
+        .locator('.alz-ticker__track')
+        .evaluate((track) => track.scrollWidth / 2);
+      expect(half, path).toBeGreaterThan(3840);
+    }
+  });
+
+  test('the empty roof stops blinking by itself', async ({ page }) => {
+    await page.goto('/');
+    const roof = page.locator('.alz-roofs__empty');
+    await expect(roof).toHaveCSS('animation-iteration-count', '1');
+    await roof.scrollIntoViewIfNeeded();
+    await expect(roof).toHaveCSS('animation-iteration-count', '3');
+  });
+
   test('the brand rooms leave their names showing', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     const rooms = page.locator('.alz-stack__room');
     await expect(rooms).toHaveCount(3);
     await rooms.last().evaluate((room) => {
-      window.scrollBy(0, room.getBoundingClientRect().top - 190);
+      const top = room.getBoundingClientRect().top - 190;
+      window.scrollBy({ top, behavior: 'instant' });
     });
     const tops = await rooms.evaluateAll((all) =>
       all.map((room) => Math.round(room.getBoundingClientRect().top)),

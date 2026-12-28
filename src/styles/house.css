@@ -1113,6 +1113,16 @@ html:has(.alz-bar--sticky) {
   stroke-width: 1.2;
   fill: none;
 }
+/* The strip at the foot of the home opening takes its height out of the room. A phone on its side, or a small wide window, has none to give. */
+.alz-hero--ticker {
+  --ticker-height: 46px;
+  --hero-room: calc(
+    100svh -
+    var(--bar-height) -
+    var(--ticker-height) -
+    clamp(40px, 9svh, 128px)
+  );
+}
 /* One column: the picture takes the height the text leaves */
 .alz-hero__in {
   position: relative;
@@ -1591,7 +1601,7 @@ html:has(.alz-bar--sticky) {
   }
 }
 /*
- * Things arrive in blocks, each fading in as it rises: a heading, then its whole grid as one piece. Every block
+ * Things arrive in blocks, each fading in as it rises: a heading, then each piece of its grid in turn. Every block
  * arrives from the first paint, with no script; an opening's words move first and the rest just after, on a curve
  * that starts softly so the move is not spent while the page is still loading. src/lib/reveal.ts holds the blocks
  * below the screen until they are reached, and lists the same ones as here.
@@ -1602,7 +1612,8 @@ html:has(.alz-bar--sticky) {
       .alz-hero__text,
       .head__in,
       .alz-hero__picture,
-      .alz-section > .alz-wrap > *:not(.alz-peek),
+      .alz-section > .alz-wrap > *:not(.alz-peek):not(.alz-grid),
+      .alz-section > .alz-wrap > .alz-grid:not(.alz-peek) > *,
       .brands__heading,
       .alz-stack__body,
       .posts__in > *,
@@ -1620,7 +1631,8 @@ html:has(.alz-bar--sticky) {
       .alz-hero__text,
       .head__in,
       .alz-hero__picture,
-      .alz-section > .alz-wrap > *:not(.alz-peek),
+      .alz-section > .alz-wrap > *:not(.alz-peek):not(.alz-grid),
+      .alz-section > .alz-wrap > .alz-grid:not(.alz-peek) > *,
       .brands__heading,
       .alz-stack__body,
       .posts__in > *,
@@ -1647,6 +1659,147 @@ html:has(.alz-bar--sticky) {
   }
 }
 
+/*
+ * What keeps the page alive: the strip that loops, the empty roof that blinks as it is reached, the highlight of a headline that
+ * draws itself, and cards that lift under the pointer.
+ */
+.alz-ticker {
+  position: relative;
+  display: flex;
+  height: var(--ticker-height);
+  border-top: 1px solid var(--line);
+  background: var(--band);
+}
+.alz-ticker__window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.alz .alz-ticker__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.alz-ticker__track li {
+  display: flex;
+  align-items: center;
+  font: 500 13px / 1 var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.alz-ticker__track li::after {
+  content: "";
+  width: 12px;
+  height: 10px;
+  margin-inline: 28px;
+  background: var(--mark);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.alz-ticker__pause {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  fill: currentColor;
+  cursor: pointer;
+}
+.alz-ticker__pause input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.alz-ticker__pause span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.alz-ticker__pause:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.alz-ticker__play,
+.alz-ticker__pause:has(:checked) .alz-ticker__bars {
+  display: none;
+}
+.alz-ticker__pause:has(:checked) .alz-ticker__play {
+  display: block;
+}
+.alz-roofs {
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .alz-ticker__track {
+    animation: alz-loop var(--time-loop) linear infinite;
+  }
+  .alz-ticker__pause {
+    display: grid;
+  }
+  .alz-ticker:has(:checked) .alz-ticker__track,
+  .alz-ticker__window:hover .alz-ticker__track {
+    animation-play-state: paused;
+  }
+  /* Three blinks and it rests: what blinks for longer than five seconds would need a way to stop it */
+  .alz-roofs__empty {
+    animation: alz-blink var(--time-blink) ease-in-out 3;
+  }
+  .alz [data-reveal-state="waiting"] .alz-roofs__empty {
+    animation: none;
+  }
+  .alz .alz-room {
+    animation: alz-draw var(--time-draw) var(--ease-settle) 250ms backwards;
+  }
+  .alz [data-reveal-state="waiting"] .alz-room {
+    animation: none;
+    clip-path: polygon(0.6em 0, 0.6em 0, 0 100%, 0 100%);
+  }
+  /* transform, not translate, which a card uses to arrive */
+  .alz :is(.alz-card, .alz-roomlink) {
+    transition:
+      border-color var(--time-fast),
+      transform var(--time-press) var(--ease-settle);
+  }
+  .alz :is(.alz-card, .alz-roomlink, .alz-postcard):hover {
+    transform: translateY(-4px);
+  }
+  html:has(body.alz) {
+    scroll-behavior: smooth;
+  }
+}
+/* Also in a small wide window, where the words already fill the screen */
+@media (max-height: 500px),
+  (min-width: 560px) and (max-width: 899px) and (max-height: 600px) {
+  .alz-hero--ticker {
+    --ticker-height: 0px;
+  }
+  .alz-ticker {
+    display: none;
+  }
+}
+@keyframes alz-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes alz-blink {
+  50% {
+    opacity: 0.1;
+  }
+}
+@keyframes alz-draw {
+  from {
+    clip-path: polygon(0.6em 0, 0.6em 0, 0 100%, 0 100%);
+  }
+}
+
 /* A button lifts under the pointer and gives way while it is held. A plain link dims while held. */
 @media (prefers-reduced-motion: no-preference) {
   .alz .alz-btn {
@@ -1665,7 +1818,8 @@ html:has(.alz-bar--sticky) {
   .alz .alz-postcard {
     transition:
       border-color var(--time-fast),
-      scale var(--time-press) var(--ease-settle);
+      scale var(--time-press) var(--ease-settle),
+      transform var(--time-press) var(--ease-settle);
   }
   .alz :is(.alz-btn:not(:disabled), .alz-bar__menu summary):active {
     scale: 0.93;
