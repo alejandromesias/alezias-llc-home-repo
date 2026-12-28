@@ -86,6 +86,18 @@ test.describe('home page', () => {
     expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320 - 14);
   });
 
+  test('a link shows that the pointer is over it on every brand', async ({
+    page,
+  }) => {
+    for (const path of ['/', '/whiskerfolk/', '/anangkecms/', '/zirqi/']) {
+      await page.goto(path);
+      const link = page.locator('.alz-footer a').last();
+      await link.hover();
+      await expect(link, path).toHaveCSS('text-decoration-line', 'underline');
+      await expect(link, path).toHaveCSS('text-decoration-thickness', '3px');
+    }
+  });
+
   test('the phone menu closes over the section it opens', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
