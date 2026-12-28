@@ -16,7 +16,6 @@ const places = [
   },
   { id: "outside", parts: ["repository", "developers", "website"], look: "outside" },
 ];
-const steps = ["type", "preview", "save", "commit", "publish", "live"];
 ---
 
 <section class="alz-section alz-tint">
@@ -39,18 +38,6 @@ const steps = ["type", "preview", "save", "commit", "publish", "live"];
         ))
       }
     </div>
-    <ol class="alz-grid alz-rise">
-      {
-        steps.map((id, index) => (
-          <li class="alz-item">
-            <h3 class="alz-item-title">
-              {index + 1}. {t(locale, `anangkecms.steps.${id}.title`)}
-            </h3>
-            <p>{t(locale, `anangkecms.steps.${id}.text`)}</p>
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </section>
 
