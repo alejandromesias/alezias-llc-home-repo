@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getEquivalentPath } from './switcher';
 
 describe('getEquivalentPath', () => {
-  it('maps a known page to the same page in the target locale', () => {
+  it('maps a page to the same page in the target locale', () => {
     expect(getEquivalentPath('/services', 'en')).toBe('/services');
     expect(getEquivalentPath('/about', 'en')).toBe('/about');
   });
@@ -12,7 +12,7 @@ describe('getEquivalentPath', () => {
     expect(getEquivalentPath('/', 'es')).toBe('/es/');
   });
 
-  it('keeps the content path of a page not in the known list', () => {
+  it('keeps the content path of a post', () => {
     expect(getEquivalentPath('/blog/a-post', 'es')).toBe('/es/blog/a-post');
   });
 });
