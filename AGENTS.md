@@ -44,24 +44,21 @@ From the astro-cloudflare-starter this site is built on. They apply on top of th
 
 **Read before editing UI or design:**
 
-- `system/globals/`: the design knowledge (colors, typography, spacing, interaction, imagery, effects, responsiveness, accessibility, components, patterns). One source of truth for design decisions; `components.md` and `patterns.md` describe the component library.
-- `src/config/site.config.ts`: the brand input; translate it into tokens, never inline.
+- `system/globals/`: the design knowledge (colors, typography, spacing, interaction, imagery, effects, responsiveness, accessibility).
+- `src/config/site.config.ts`: name, URL and contact address. `src/config/brands.config.ts`: the brands and the company facts.
 - `src/config/i18n.config.ts`: the only place locales are defined.
-- `src/registry.json`: the machine-readable catalog of components, sections and pages.
 
-**Architecture (three tiers):** components (`src/components/ui/**`) → sections (`src/components/sections/**`, barrel `src/components/sections/index.ts`) → pages (`src/pages/**`). Build pages by composing sections, and sections from components. Register new components and sections in `src/registry.json`.
-
-**Docs (`/docs`):** layout, tabs, groups, sidebar links and UI strings come from `src/config/docs.config.ts`; components are in `src/components/docs/`, brand hooks (`--docs-accent`, `--sl-font`) in `src/styles/starlight.css`. Each group is a folder in `src/content/docs/docs/<id>/` with an `index.mdx`; every article needs `intro` and `type`. `pnpm run validate:docs` enforces this.
+**Architecture:** the routes in `src/pages/**` are thin: each renders a page component from `src/components/house/**`, and every page uses `src/layouts/HouseLayout.astro`. Shared page styles are in `src/styles/house.css`, tokens in `src/styles/tokens/`.
 
 **Hard rules:**
 
-- Colors, spacing and typography come from design tokens only. No hardcoded hex or rgb and no Tailwind palette utilities (`bg-blue-500`). Use semantic tokens (`bg-primary`, `text-foreground`, `var(--muted-foreground)`). A `style` attribute may only set CSS custom properties (`style={{ "--x": value }}`).
-- Dark mode must keep working (class strategy). Never hand-invert colors.
-- No UI-framework runtime. Interactivity is a bundled `<script>` or a custom element (see `src/components/landing/FeatureTabs.astro`); its logic goes in a `.ts` module under `src/` so tests reach it.
-- CSP stays strict: no inline event handlers, no `is:inline` scripts unless they must run before paint (then register the hash, see `src/lib/csp.ts`). Third-party origins go in `src/config/csp.config.ts`.
-- Preserve i18n routing (English default at `/`), Cloudflare Workers, SEO, OG, RSS, sitemap, `llms.txt`, Pagefind and the Starlight docs.
-- Links go through `resolveRoute(locale, path)`; UI copy through `t(locale, key)`. When a second locale is added, every route also needs `src/pages/[locale]/x.astro`.
+- Colors, spacing and typography come from design tokens only. No hardcoded hex or rgb and no Tailwind palette utilities (`bg-blue-500`). Use the tokens (`var(--accent)`, `var(--muted-foreground)`). A `style` attribute may only set CSS custom properties (`style={{ "--x": value }}`).
+- One set of colors per brand and no dark mode ([docs/decisions.md](docs/decisions.md)).
+- No UI-framework runtime. Interactivity is a bundled `<script>` or a custom element; its logic goes in a `.ts` module under `src/` so tests reach it (see `src/lib/reveal.ts`).
+- CSP stays strict: no inline event handlers and no `is:inline` scripts. Third-party origins go in `src/config/csp.config.ts`.
+- Preserve i18n routing (English default at `/`), Cloudflare Workers, SEO, OG, RSS, sitemap and `llms.txt`.
+- Links go through `resolveRoute(locale, path)`; UI copy through `t(locale, key)`. Every route exists in both languages: `src/pages/x.astro` and `src/pages/[locale]/x.astro`.
 
-**Verify before done:** `pnpm run check` (it includes `check:kpis`, the source of truth for design conventions, and the i18n, registry and docs validators), `pnpm run build`, and `pnpm run test:e2e` for UI changes.
+**Verify before done:** `pnpm run check` (it includes `check:kpis`, the source of truth for design conventions, and the i18n validator), `pnpm run build`, and `pnpm run test:e2e` for UI changes.
 
 **Portable self-audit prompts:** `system/prompts/`.

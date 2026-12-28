@@ -23,10 +23,9 @@ reports/
 /.claude/settings.local.json
 /CLAUDE.local.md
 
-# Cloudflare: local secrets for Pages Functions, wrangler state, generated types (`pnpm cf:types`)
+# Cloudflare: local secrets and wrangler state
 .dev.vars
 .wrangler/
-functions/worker-configuration.d.ts
 
 # Playwright output
 test-results/

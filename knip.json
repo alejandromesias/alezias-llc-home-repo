@@ -5,16 +5,9 @@
     "scripts/*.{ts,mjs}",
     "scripts/**/*.test.ts",
     "tooling/**/*.{ts,mjs,cjs}",
-    "vitest.*.ts",
-    "src/components/**/index.ts"
+    "vitest.*.ts"
   ],
-  "ignoreDependencies": [
-    "@swc/core",
-    "@iconify-json/lucide",
-    "@iconify-json/simple-icons",
-    "astro-eslint-parser",
-    "pagefind"
-  ],
+  "ignoreDependencies": ["@swc/core", "astro-eslint-parser"],
   "stryker": {
     "config": ["tooling/stryker/stryker.*.{json,mjs}"]
   },

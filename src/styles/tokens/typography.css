@@ -1,6 +1,6 @@
 /**
  * Typography tokens — Font families, fluid type scale, heading weights
- * Fontsource variable fonts: Manrope (body and headings), JetBrains Mono (code)
+ * Fontsource variable fonts: Manrope (body and headings), IBM Plex Mono (labels and code, declared in house.css)
  */
 
 :root {
@@ -10,8 +10,8 @@
     blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace,
-    sfmono-regular, "SF Mono", menlo, consolas, "Liberation Mono", monospace;
+    "IBM Plex Mono", ui-monospace, sfmono-regular, "SF Mono", menlo, consolas,
+    "Liberation Mono", monospace;
 
   /* === Fluid type scale (clamp: min, preferred, max) === */
 

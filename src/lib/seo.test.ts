@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  canonicalUrl,
-  hreflangLinks,
-  jsonLdFAQ,
-  jsonLdService,
-  jsonLdWebSite,
-  ogMeta,
-} from './seo';
+import { canonicalUrl, hreflangLinks, jsonLdWebSite, ogMeta } from './seo';
 
 describe('canonicalUrl', () => {
   it('joins the site URL and the path, without a trailing slash', () => {
@@ -108,42 +101,5 @@ describe('ogMeta', () => {
 
   it('sets no image when there is neither an image nor a path', () => {
     expect(ogMeta({ ...meta, path: '' })['og:image']).toBeUndefined();
-  });
-});
-
-describe('jsonLdService', () => {
-  it('names Alezias as the provider', () => {
-    expect(
-      jsonLdService({
-        name: 'Example',
-        description: 'An example line',
-        locale: 'en',
-        url: 'https://alezias.com/services/example-line',
-      }),
-    ).toEqual({
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Example',
-      description: 'An example line',
-      url: 'https://alezias.com/services/example-line',
-      inLanguage: 'en',
-      provider: { '@type': 'Organization', name: 'Alezias' },
-    });
-  });
-});
-
-describe('jsonLdFAQ', () => {
-  it('turns each question into a Question with its accepted Answer', () => {
-    expect(jsonLdFAQ([{ question: 'Q1?', answer: 'A1' }])).toEqual({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Q1?',
-          acceptedAnswer: { '@type': 'Answer', text: 'A1' },
-        },
-      ],
-    });
   });
 });

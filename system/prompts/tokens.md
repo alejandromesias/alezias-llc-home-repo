@@ -11,6 +11,5 @@ Audit this repository for off-system color/spacing/typography usage.
 3. Run `node scripts/check-kpis.mjs` and reconcile findings.
 4. For each violation: propose the exact semantic token replacement
    (`bg-primary`, `text-foreground`, `var(--muted-foreground)`, `--space-*`, `--radius-*`).
-5. Confirm dark mode still resolves (tokens swap under `.dark`).
 
 Output: a table of `file:line → issue → fix`, then the patch.

@@ -2,10 +2,10 @@
 
 ## Components
 
-- Use Astro `Image`/`Picture` (or the project `Img` wrapper) for raster assets —
+- Use Astro `Image`/`Picture` for raster assets —
   never a raw `<img>` for content images (optimization, sizing, CLS).
-- Icons: `astro-icon` with Lucide (`lucide:*`) and Simple Icons (`simple-icons:*`).
-  Icons are inline SVG, currentColor-driven, sized in `rem`.
+- Icons are inline SVG components (such as `src/components/house/Arrow.astro`),
+  currentColor-driven.
 
 ## Requirements
 
@@ -17,5 +17,5 @@
 
 ## OG / social images
 
-- Generated dynamically at `/og/[...slug]` from `src/lib/og.ts` using brand colors
-  from `site.config.ts` (the one place literal color values belong for imagery).
+- Drawn pictures in `src/assets/house/`: one per language for the company, and a
+  page or post may pass its own to `HouseLayout` (`shareImage`).

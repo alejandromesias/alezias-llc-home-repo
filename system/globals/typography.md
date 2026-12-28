@@ -8,9 +8,10 @@ Tokens in `src/styles/tokens/typography.css`, mapped to Tailwind in `global.css`
 | --- | --- | --- |
 | `--font-sans` | Manrope Variable | body text |
 | `--font-heading` | same as `--font-sans` | headings |
-| `--font-mono` | JetBrains Mono Variable | code |
+| `--font-mono` | IBM Plex Mono | labels and code |
 
-Fonts are **self-hosted** via Fontsource (no CDN). Metric-adjusted fallback
+Fonts are **self-hosted** (no CDN): Manrope from Fontsource, IBM Plex Mono from
+`src/assets/fonts/`. Metric-adjusted fallback
 `@font-face` rules prevent layout shift (CLS).
 
 ## Fluid type scale

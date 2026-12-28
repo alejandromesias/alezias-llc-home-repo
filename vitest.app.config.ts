@@ -9,8 +9,7 @@ import { getViteConfig } from 'astro/config';
 export default getViteConfig({
   test: {
     name: 'app',
-    // functions/ holds the Cloudflare Pages Functions; their tests sit next to them.
-    include: ['src/**/*.test.{ts,tsx}', 'functions/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
     // `astro:content` exists only inside an Astro build. The stub lets modules that import it load in a test.
     alias: {
       'astro:content': fileURLToPath(

@@ -24,7 +24,7 @@ export interface Props {
   path: string;
   /** Picture for shared links. The one of the company without it. */
   shareImage?: ImageMetadata;
-  /** Off for a page that search engines and the site search should leave out, such as the 404. */
+  /** Off for a page that search engines should leave out, such as the 404. */
   searchable?: boolean;
   theme?: "alezias" | "whiskerfolk" | "zirqi" | "anangkecms";
   /** Author and dates, on a page that is an article. */
@@ -79,7 +79,7 @@ const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs
       {t(locale, "aria.skipToContent")}
     </a>
     <TopBar locale={locale} path={path} />
-    <main id="main-content" data-pagefind-body={searchable || undefined}>
+    <main id="main-content">
       <slot />
     </main>
     <Analytics locale={locale} />

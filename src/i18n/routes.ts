@@ -59,16 +59,3 @@ export function stripLocale(path: string): string {
   }
   return path;
 }
-
-/**
- * Detect locale from a path. Falls back to defaultLocale.
- */
-export function detectLocale(path: string): Locale {
-  for (const loc of SITE_CONFIG.locales) {
-    const prefix = localePrefix(loc);
-    // The default locale has no prefix, and an empty one would match every path.
-    if (!prefix) continue;
-    if (path === prefix || path.startsWith(`${prefix}/`)) return loc;
-  }
-  return SITE_CONFIG.defaultLocale;
-}
