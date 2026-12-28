@@ -37,8 +37,8 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
     <path class="opening__piece" d={`M696 0h${side}l${-side / 2} ${height}z`}
     ></path>
   </svg>
-  <div class="alz-wrap opening__in">
-    <div class="opening__text">
+  <div class="alz-wrap alz-hero__in">
+    <div class="alz-hero__text opening__text">
       <h1 class="alz-page">{t(locale, "anangkecms.hero.title")}</h1>
       <p class="alz-intro">{t(locale, "anangkecms.hero.lead")}</p>
       <div class="opening__actions">
@@ -49,7 +49,7 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
         <StatusLabel locale={locale} status="development" />
       </div>
     </div>
-    <div class="opening__picture alz-reveal">
+    <div class="alz-hero__picture opening__picture alz-reveal">
       <Image
         class="opening__editor"
         src={editor}
@@ -95,26 +95,14 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
     animation: alz-settle var(--time-rise) var(--ease-settle) 700ms backwards;
   }
 
-  .opening__in {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-6) var(--space-7);
-    padding-block: clamp(var(--space-7), 5vw, 68px);
+  .opening {
+    --hero-share: 1.3fr;
   }
 
+  /* The text starts below the piece that hangs from the top edge. */
   .opening__text {
-    flex: 1 1 400px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    padding-top: calc(var(--hero-pad) + var(--space-4));
     color: var(--dark-navy);
-  }
-
-  .opening__text > h1 {
-    font-size: clamp(36px, 3.9vw, 52px);
   }
 
   .opening__text > p {
@@ -125,8 +113,7 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px var(--space-4);
-    margin-top: var(--space-1);
+    gap: var(--space-2);
   }
 
   .opening__actions :global(.alz-status) {
@@ -134,14 +121,17 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
   }
 
   .opening__picture {
-    flex: 1.4 1 480px;
-    min-width: 0;
-    max-width: 640px;
+    align-items: center;
+    margin-block: var(--hero-gap) var(--hero-pad);
   }
 
+  /* Cut from the bottom when the box is too short for the whole editor. */
   .opening__editor {
-    width: 100%;
-    height: auto;
+    flex: none;
+    width: min(100cqw, 640px);
+    height: min(100cqh, 100cqw * 0.6143, 393px);
+    object-fit: cover;
+    object-position: top left;
     outline: 1px solid var(--line-strong);
   }
 </style>

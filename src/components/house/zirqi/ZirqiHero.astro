@@ -23,8 +23,8 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
       <path d={`M${x} 0h132l-18.6 34h-94.8z`} />
     ))}
   </svg>
-  <div class="alz-wrap opening__in">
-    <div class="opening__text">
+  <div class="alz-wrap alz-hero__in">
+    <div class="alz-hero__text opening__text">
       <h1 class="alz-page">{t(locale, "zirqi.hero.title")}</h1>
       <p class="alz-intro">{t(locale, "zirqi.hero.lead")}</p>
       <div class="alz-actions opening__actions">
@@ -40,7 +40,7 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
         </a>
       </div>
     </div>
-    <div class="opening__picture alz-reveal">
+    <div class="alz-hero__picture opening__picture alz-reveal">
       <figure>
         <div class="alz-browser">
           <div class="alz-browser__address">madrugal.zirqi.com</div>
@@ -82,47 +82,49 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
     fill: color-mix(in srgb, var(--bar), var(--on-bar) 5%);
   }
 
-  .opening__in {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-6) var(--space-7);
-    padding-block: calc(34px + clamp(var(--space-6), 4vw, 52px))
-      clamp(var(--space-6), 4vw, 52px);
+  .opening {
+    --hero-share: 1.2fr;
   }
 
+  /* The text starts below the awning. */
   .opening__text {
-    flex: 1 1 400px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .opening__text > h1 {
-    font-size: clamp(36px, 3.9vw, 52px);
+    padding-top: calc(24px + var(--hero-pad));
   }
 
   .opening__text > p {
     max-width: 46ch;
   }
 
-  .opening__actions {
-    margin-top: var(--space-1);
-  }
-
   .opening__picture {
-    flex: 1.3 1 460px;
-    min-width: 0;
-    max-width: 620px;
+    align-items: center;
+    margin-block: var(--hero-gap) var(--hero-pad);
   }
 
+  .opening__picture figure {
+    display: flex;
+    flex-direction: column;
+    width: min(100cqw, 620px);
+    height: min(100cqh, 56cqw + 100px, 450px);
+  }
+
+  /* A short box shows the top of the store, as a small window would. */
   .opening__picture .alz-browser {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
     border-color: transparent;
   }
 
   .opening__picture :global(img) {
-    height: auto;
+    flex: 1;
+    min-height: 0;
+    height: 0;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .opening__picture .alz-caption {
+    margin-top: var(--space-1);
   }
 </style>

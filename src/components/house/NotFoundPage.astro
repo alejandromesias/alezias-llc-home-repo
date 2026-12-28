@@ -22,9 +22,9 @@ const { locale } = Astro.props;
   path="/404"
   searchable={false}
 >
-  <section class="alz-band lost">
-    <div class="alz-wrap lost__in">
-      <div class="lost__text">
+  <section class="alz-hero lost">
+    <div class="alz-wrap alz-hero__in">
+      <div class="alz-hero__text">
         <p class="lost__code">404. {t(locale, "notFound.title")}</p>
         <h1 class="alz-page">
           {t(locale, "notFound.before")}{" "}
@@ -45,11 +45,8 @@ const { locale } = Astro.props;
         </div>
       </div>
       {/* The big A of the home page, with nothing in it but one triangle on the floor. */}
-      <svg
-        class="lost__picture alz-raise"
-        viewBox="0 0 760 592"
-        aria-hidden="true"
-      >
+      <div class="alz-hero__picture lost__picture">
+        <svg class="alz-raise" viewBox="0 0 760 592" aria-hidden="true">
         <path fill="var(--white)" d="M324 197.3L540 592H108Z"></path>
         <path
           class="lost__empty"
@@ -65,28 +62,16 @@ const { locale } = Astro.props;
           style={{ "--i": 4 }}
           d="M652 592h108L706 493.3Z"
         ></path>
-      </svg>
+        </svg>
+      </div>
     </div>
   </section>
   <RoomLinks locale={locale} />
 </HouseLayout>
 
 <style>
-  .lost__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--space-5) var(--space-7);
-  }
-
-  .lost__text {
-    flex: 1.4 1 460px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding-block: clamp(var(--space-6), 5vw, 72px);
+  .lost {
+    background: var(--band);
   }
 
   .lost__code {
@@ -95,9 +80,11 @@ const { locale } = Astro.props;
   }
 
   .lost__picture {
-    flex: 1 1 280px;
-    min-width: 0;
-    max-width: 440px;
+    --hero-ratio: 1.284;
+  }
+
+  .lost__picture svg {
+    max-width: 480px;
   }
 
   .lost__empty {
@@ -105,15 +92,5 @@ const { locale } = Astro.props;
     stroke: var(--line-strong);
     stroke-width: 3;
     stroke-dasharray: 10 10;
-  }
-
-  @media (max-width: 760px) {
-    .lost__text {
-      padding-bottom: 0;
-    }
-
-    .lost__picture {
-      max-width: 280px;
-    }
   }
 </style>

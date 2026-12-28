@@ -43,11 +43,15 @@ const { locale } = Astro.props;
         </a>
       </div>
     </div>
-    <div class="alz-hero__picture"><BigA /></div>
+    <div class="alz-hero__picture picture"><BigA /></div>
   </div>
 </section>
 
 <style>
+  .picture {
+    --hero-ratio: 1.093;
+  }
+
   .hero__name {
     margin-inline-end: 0.08em;
     font-size: 1.7em;

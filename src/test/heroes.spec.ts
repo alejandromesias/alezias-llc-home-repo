@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+/** Smallest phone, a phone on its side, a tablet and two laptop screens. */
+const SCREENS = [
+  { width: 360, height: 640 },
+  { width: 844, height: 390 },
+  { width: 768, height: 1024 },
+  { width: 1280, height: 640 },
+  { width: 1440, height: 800 },
+];
+
+const PAGES = [
+  '/',
+  '/es/whiskerfolk/',
+  '/anangkecms/',
+  '/zirqi/',
+  '/es/404.html',
+];
+
+test.describe('page openings', () => {
+  for (const screen of SCREENS) {
+    const size = `${screen.width}x${screen.height}`;
+
+    test(`the next section shows below each one at ${size}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(screen);
+      for (const path of PAGES) {
+        await page.goto(path);
+        const opening = await page.locator('.alz-hero').boundingBox();
+        expect(opening?.y ?? 0, path).toBeGreaterThan(0);
+        expect(
+          (opening?.y ?? 0) + (opening?.height ?? screen.height),
+          path,
+        ).toBeLessThan(screen.height - 20);
+        const picture = await page.locator('.alz-hero__picture').boundingBox();
+        expect(picture?.height ?? 0, path).toBeGreaterThanOrEqual(90);
+      }
+    });
+  }
+
+  test('the article shows below the opening of a post on a phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/blog/store-that-ends-in-a-message/');
+    await expect(page.getByText('In this post')).toBeInViewport();
+  });
+});

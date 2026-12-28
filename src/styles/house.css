@@ -1088,8 +1088,12 @@ html:has(.alz-bar--sticky) {
   text-underline-offset: 5px;
 }
 
-/* Hero */
+/* Hero: sized by the height of the screen as well as its width, so the next section always shows below it */
 .alz-hero {
+  /* What is left of the screen under the top bar, less the strip of the next section */
+  --hero-room: calc(100svh - var(--bar-height) - clamp(40px, 9svh, 128px));
+  --hero-pad: clamp(16px, min(4vw, 5svh), 64px);
+  --hero-gap: clamp(10px, 2svh, 24px);
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
@@ -1109,29 +1113,86 @@ html:has(.alz-bar--sticky) {
   stroke-width: 1.2;
   fill: none;
 }
+/* One column: the picture takes the height the text leaves */
 .alz-hero__in {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 44px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(96px, 1fr);
+  min-height: var(--hero-room);
+  column-gap: 40px;
 }
 .alz-hero__text {
-  flex: 1 1 460px;
-  padding-block: clamp(44px, 6vw, 92px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 26px;
+  gap: var(--hero-gap);
+  min-width: 0;
+  padding-top: var(--hero-pad);
 }
+.alz-hero__text h1 {
+  font-size: clamp(30px, min(2.6vw + 20px, 7.6svh), 58px);
+}
+.alz-hero__text :is(.alz-lead, .alz-intro) {
+  font-size: clamp(15px, min(1vw + 12px, 2.6svh), 19px);
+  line-height: 1.55;
+}
+/* The picture has no height of its own: it is fitted into the box it is given */
 .alz-hero__picture {
-  flex: 1 1 420px;
-  max-width: 600px;
-  align-self: flex-end;
+  --hero-ratio: 1.6;
+  container-type: size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  margin-top: var(--hero-gap);
 }
 .alz-hero__picture > * {
-  width: 100%;
+  flex: none;
+  width: min(100cqw, 100cqh * var(--hero-ratio), 600px);
   height: auto;
+}
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .alz-hero__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--hero-share, 1fr));
+    grid-template-rows: minmax(min(var(--hero-room), 520px), auto);
+    min-height: 0;
+  }
+  .alz-hero__text {
+    justify-content: center;
+    padding-block: var(--hero-pad);
+  }
+  .alz-hero__picture {
+    margin-top: var(--hero-pad);
+  }
+}
+@media (max-width: 480px) {
+  .alz-hero .alz-actions {
+    gap: var(--space-1);
+  }
+  .alz-hero .alz-btn {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
+/* A phone on its side: smaller type, and more of the width for the words */
+@media (max-height: 500px) {
+  .alz-hero {
+    --hero-pad: 12px;
+    --hero-gap: 8px;
+  }
+  .alz-hero__in {
+    --hero-share: 0.7fr;
+  }
+  .alz-hero__text h1 {
+    font-size: 26px;
+  }
+  .alz-hero__text :is(.alz-lead, .alz-intro) {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.45;
+  }
 }
 
 /* ContactBand */
