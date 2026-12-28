@@ -1,0 +1,148 @@
+---
+/** The privacy policy. Its text is in src/content/pages, one file per language. */
+import { getEntry, render } from "astro:content";
+import { t } from "../../../i18n/ui";
+import HouseLayout from "../../../layouts/HouseLayout.astro";
+import { SITE_CONFIG, type Locale } from "../../../lib/site-config";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const id =
+  locale === SITE_CONFIG.defaultLocale ? "privacy" : `${locale}/privacy`;
+const policy = await getEntry("pages", id);
+if (!policy) throw new Error(`src/content/pages/${id}.md is missing`);
+
+const { Content, headings } = await render(policy);
+const { title, description, effectiveDate } = policy.data;
+const sections = headings.filter(({ depth }) => depth === 2);
+const date = effectiveDate?.toLocaleDateString(locale, {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<HouseLayout
+  title={`${title} | Alezias`}
+  description={description}
+  locale={locale}
+  path="/privacy"
+>
+  <section class="alz-band head">
+    <div class="alz-wrap head__in">
+      <h1 class="alz-page">{title}</h1>
+      <p>
+        {date
+          ? `${t(locale, "legal.effective")} ${date}`
+          : t(locale, "legal.draft")}
+      </p>
+    </div>
+  </section>
+  <div class="alz-section">
+    <div class="alz-wrap policy">
+      <nav
+        class="alz-contents policy__contents"
+        aria-labelledby="policy-contents"
+      >
+        <h2 id="policy-contents">{t(locale, "legal.contents")}</h2>
+        {sections.map(({ slug, text }) => (
+          <a href={`#${slug}`}>{text}</a>
+        ))}
+      </nav>
+      <article class="policy__text">
+        <Content />
+      </article>
+    </div>
+  </div>
+</HouseLayout>
+
+<style>
+  .head__in {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-block: clamp(var(--space-6), 5vw, var(--space-7));
+  }
+
+  .alz-section > .policy {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .policy__contents {
+    flex: 1 1 240px;
+    max-width: 300px;
+  }
+
+  .policy__text {
+    flex: 1 1 520px;
+    min-width: 0;
+    max-width: 68ch;
+  }
+
+  .policy__text :global(h2) {
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .policy__text :global(p + p),
+  .policy__text :global(p + ul),
+  .policy__text :global(ul + p) {
+    margin-top: var(--space-2);
+  }
+
+  .policy__text :global(strong) {
+    color: var(--ink);
+  }
+
+  .policy__text :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .policy__text :global(li) {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .policy__text :global(li + li) {
+    margin-top: var(--space-1);
+  }
+
+  .policy__text :global(li::before) {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 12px;
+    height: 11px;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  @media (min-width: 960px) {
+    .policy__contents {
+      position: sticky;
+      top: calc(var(--bar-height) + var(--space-4));
+      /* In a short window the list scrolls by itself, so its last entries stay within reach */
+      max-height: calc(100vh - var(--bar-height) - 2 * var(--space-4));
+      overflow-y: auto;
+      /* Room for the focus outline, which the scrolling box would cut */
+      margin-inline: -6px;
+      padding-inline: 6px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .policy__contents {
+      display: none;
+    }
+  }
+</style>

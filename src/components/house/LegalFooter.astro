@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 <footer class="alz-wrap alz-footer">
   <span>© {year} Alezias LLC, {t(locale, "footer.place")}</span>
   <nav aria-label={t(locale, "nav.footer")}>
-    <a href={resolveRoute("en", "/privacy")} hreflang="en">{t(locale, "footer.privacyShort")}</a>
+    <a href={resolveRoute(locale, "/privacy")}>{t(locale, "footer.privacyShort")}</a>
     <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
   </nav>
 </footer>

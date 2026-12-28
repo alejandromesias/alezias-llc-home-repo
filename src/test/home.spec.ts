@@ -39,6 +39,8 @@ test.describe('home page', () => {
     '/es/anangkecms/',
     '/zirqi/',
     '/es/zirqi/',
+    '/privacy/',
+    '/es/privacy/',
   ]) {
     for (const width of [320, 390, 820]) {
       test(`nothing is wider than a ${width}px screen on ${path}`, async ({
