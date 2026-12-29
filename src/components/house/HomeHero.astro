@@ -1,15 +1,15 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { siteConfig } from "../../config/site.config";
-import { t } from "../../i18n/ui";
-import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
 import BigA from "./BigA.astro";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"home">["data"]["hero"];
 }
 
-const { locale } = Astro.props;
+const { before, room, after, lead, brandsAction, contactAction } =
+  Astro.props.content;
 ---
 
 <section class="alz-hero">
@@ -25,21 +25,21 @@ const { locale } = Astro.props;
   <div class="alz-wrap alz-hero__in">
     <div class="alz-hero__text">
       <h1 class="alz-home">
-        {t(locale, "home.hero.before")}{" "}
-        <span class="alz-room">{t(locale, "home.hero.room")}</span>{" "}
-        {t(locale, "home.hero.after")}
+        {before}{" "}
+        <span class="alz-room">{room}</span>{" "}
+        {after}
       </h1>
       <p class="alz-lead">
         <strong class="hero__name">{siteConfig.name}</strong>{" "}
-        {t(locale, "home.hero.lead")}
+        {lead}
       </p>
       <div class="alz-actions">
-        <a class="alz-btn" href="#brands">
-          {t(locale, "home.hero.brands")}
+        <a class="alz-btn" href={brandsAction.href}>
+          {brandsAction.label}
           <Arrow />
         </a>
-        <a class="alz-btn alz-btn--outline" href="#contact">
-          {t(locale, "home.hero.write")}
+        <a class="alz-btn alz-btn--outline" href={contactAction.href}>
+          {contactAction.label}
         </a>
       </div>
     </div>

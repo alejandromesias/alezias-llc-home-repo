@@ -1,22 +1,22 @@
 ---
 /** The newest posts of the blog. Without a published post there is no section. */
-import { t } from "../../i18n/ui";
 import { getPosts } from "../../lib/blog";
 import type { Locale } from "../../lib/site-config";
 import PostCard from "./blog/PostCard.astro";
 
 export interface Props {
   locale: Locale;
+  title: string;
 }
 
-const { locale } = Astro.props;
+const { locale, title } = Astro.props;
 const posts = (await getPosts(locale)).slice(0, 3);
 ---
 
 {posts.length > 0 && (
   <section class="alz-section">
     <div class="alz-wrap">
-      <h2 class="alz-title">{t(locale, "home.posts.title")}</h2>
+      <h2 class="alz-title">{title}</h2>
       {posts.length === 1 ? (
         <div>
           <PostCard post={posts[0]} locale={locale} first />

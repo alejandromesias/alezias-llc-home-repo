@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "Alezias: we build online stores and the tools behind them",
+    "description": "Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand."
+  },
+  "hero": {
+    "before": "We build",
+    "room": "online stores",
+    "after": "and the tools behind them",
+    "lead": "is a Wyoming company with operations in Ecuador. We make stores for businesses, an open-source website editor, and Whiskerfolk, our own illustrated shirt brand.",
+    "brandsAction": {
+      "label": "See our work",
+      "href": "#brands"
+    },
+    "contactAction": {
+      "label": "Talk about your store",
+      "href": "#contact"
+    }
+  },
+  "brands": {
+    "title": "Three brands under one roof",
+    "intro": "A shirt store that is open, a website editor we are building in public, and online stores for businesses in Ecuador.",
+    "cards": [
+      {
+        "brand": "whiskerfolk",
+        "kind": "Apparel",
+        "title": "Cat people, dressed accordingly",
+        "text": "Illustrated T-shirts for people owned by cats. Every design starts from the cat’s point of view and is printed to order in the US.",
+        "moreLabel": "Whiskerfolk, in detail",
+        "visitLabel": "Shop Whiskerfolk",
+        "picture": {
+          "src": "../../assets/house/card-whiskerfolk-cat.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "anangkecms",
+        "kind": "Open-source software",
+        "title": "Edit your site and watch it change live",
+        "text": "A visual editor for websites made with Astro. Type in a form, watch the real page change, and publish. Free and open source.",
+        "moreLabel": "AnangkeCMS, in detail",
+        "visitLabel": "See it on GitHub",
+        "picture": {
+          "src": "../../assets/house/card-anangkecms.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "zirqi",
+        "kind": "Online stores",
+        "title": "Your store, open all night",
+        "text": "Custom online stores for businesses in Ecuador. The customer browses and fills a cart, and the order arrives written out on WhatsApp.",
+        "moreLabel": "Zirqi, in detail",
+        "visitLabel": "Open the demo store",
+        "picture": {
+          "src": "../../assets/house/card-zirqi-shop.svg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "strip": [
+    {
+      "brand": "whiskerfolk",
+      "text": "Whiskerfolk, illustrated shirts"
+    },
+    {
+      "brand": "anangkecms",
+      "text": "AnangkeCMS, website editor"
+    },
+    {
+      "brand": "zirqi",
+      "text": "Zirqi, online stores"
+    }
+  ],
+  "services": {
+    "title": "What it takes to open a store and keep it open",
+    "intro": "Usually that means three providers, three passwords and you in the middle, passing messages. Here it is one conversation, from the first sketch to the hundredth order.",
+    "cards": [
+      {
+        "title": "Build the store",
+        "text": "We design the brand, the store and the tools its owner will use every day.",
+        "points": [
+          "Name, logo, colors and voice",
+          "A custom store, drawn for its products",
+          "Photos, texts and catalog in order",
+          "A short training so you can run it"
+        ],
+        "picture": {
+          "src": "../../assets/house/home-build.svg",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Host and look after it",
+        "text": "We host it, look after it and keep every page easy to edit.",
+        "points": [
+          "Hosting, backups and technical care",
+          "Pages published ready-made, so they open fast",
+          "Code, domain and accounts in the owner’s name",
+          "Up to 4 hours of changes a month (Zirqi stores)"
+        ],
+        "picture": {
+          "src": "../../assets/house/home-house.svg",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Get it found",
+        "text": "We help people find it, then add products, channels and payments as it grows.",
+        "points": [
+          "Google, Maps and AI assistants",
+          "Measurement for social media and ads",
+          "New payment methods without a new store"
+        ],
+        "picture": {
+          "src": "../../assets/house/home-scale.svg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "about": {
+    "title": "Who you will be working with",
+    "intro": "Alejandro Mesías, a software developer with experience at international companies, founded Alezias to help small businesses run their online stores.",
+    "profileLabel": "LinkedIn",
+    "paragraphs": [
+      "You can check the work yourself. The code of AnangkeCMS is public, and Whiskerfolk is a store open to anyone, run by us.",
+      "What we learn running our own goes into yours."
+    ],
+    "facts": [
+      {
+        "label": "Company",
+        "value": "Alezias LLC, registered in Wyoming, United States"
+      },
+      {
+        "label": "Operations",
+        "value": "Ecuador"
+      },
+      {
+        "label": "Founder",
+        "companyFact": "founder"
+      },
+      {
+        "label": "Business inquiries",
+        "companyFact": "email"
+      },
+      {
+        "label": "Phone",
+        "companyFact": "phone"
+      },
+      {
+        "label": "Mailing address",
+        "companyFact": "address"
+      },
+      {
+        "label": "Languages",
+        "value": "English and Spanish"
+      }
+    ],
+    "reasons": [
+      {
+        "title": "We keep a shop too",
+        "text": "Whiskerfolk is a real shop, open to the public. What gets in the way there teaches us what to look for in yours."
+      },
+      {
+        "title": "What we build is yours",
+        "text": "The code, the domain and the accounts belong to the shop. If they ever leave, we help move the hosting and nothing has to be rebuilt."
+      },
+      {
+        "title": "We say what is finished",
+        "text": "Live, accepting first projects or in development: every brand carries its label, and we change it only when it is true."
+      }
+    ]
+  },
+  "posts": {
+    "title": "From the workshop"
+  },
+  "contact": {
+    "before": "Planning an",
+    "room": "online store?",
+    "after": "",
+    "text": "Tell us what you sell and where you sell it today. A link and two lines are enough, in English or in Spanish.",
+    "pictureAlt": "The logo in the colors of the three brands, and an empty one drawn with a dashed line",
+    "company": {
+      "label": "A company or partnership question? Same address, subject “Company”.",
+      "subject": "Company"
+    },
+    "orders": {
+      "question": "Waiting on a Whiskerfolk order?",
+      "linkLabel": "Its shipping and help page answers that."
+    }
+  }
+}

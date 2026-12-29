@@ -1,45 +1,42 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { COMPANY } from "../../config/brands.config";
 import { siteConfig } from "../../config/site.config";
-import { t } from "../../i18n/ui";
-import type { Locale } from "../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"home">["data"]["about"];
 }
 
-const { locale } = Astro.props;
-const reasons = ["tried", "yours", "honest"];
-const facts: { id: string; value: string; href?: string }[] = [
-  { id: "company", value: t(locale, "home.about.facts.companyValue") },
-  { id: "operations", value: t(locale, "home.about.facts.operationsValue") },
-  { id: "founder", value: COMPANY.founder },
-  {
-    id: "email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  { id: "phone", value: COMPANY.phone, href: COMPANY.phoneHref },
-  { id: "address", value: COMPANY.address },
-  { id: "languages", value: t(locale, "home.about.facts.languagesValue") },
-];
+const { title, intro, profileLabel, paragraphs, facts, reasons } =
+  Astro.props.content;
+type CompanyFact = NonNullable<(typeof facts)[number]["companyFact"]>;
+const company: Record<CompanyFact, { value: string; href?: string }> = {
+  founder: { value: COMPANY.founder },
+  email: { value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  phone: { value: COMPANY.phone, href: COMPANY.phoneHref },
+  address: { value: COMPANY.address },
+};
+const lines = facts.map(({ label, value, companyFact }) => ({
+  label,
+  ...(companyFact ? company[companyFact] : { value, href: undefined }),
+}));
 ---
 
 <section class="alz-section alz-band" id="about">
   <div class="alz-wrap">
     <div class="about__profile">
       <div class="about__lead">
-        <h2 class="alz-title">{t(locale, "home.about.title")}</h2>
+        <h2 class="alz-title">{title}</h2>
         <p class="alz-intro">
-          {t(locale, "home.about.text1")}{" "}
-          <a href={COMPANY.founderProfile}>LinkedIn</a>
+          {intro}{" "}
+          <a href={COMPANY.founderProfile}>{profileLabel}</a>
         </p>
-        {[2, 3].map((n) => <p>{t(locale, `home.about.text${n}`)}</p>)}
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <dl class="alz-facts about__facts">
-        {facts.map(({ id, value, href }) => (
+        {lines.map(({ label, value, href }) => (
           <div>
-            <dt>{t(locale, `home.about.facts.${id}`)}</dt>
+            <dt>{label}</dt>
             <dd>{href ? <a href={href}>{value}</a> : value}</dd>
           </div>
         ))}
@@ -47,10 +44,10 @@ const facts: { id: string; value: string; href?: string }[] = [
     </div>
     <div class="alz-grid">
       {
-        reasons.map((id) => (
+        reasons.map((reason) => (
           <div class="alz-item">
-            <h3 class="alz-item-title">{t(locale, `home.about.${id}.title`)}</h3>
-            <p>{t(locale, `home.about.${id}.text`)}</p>
+            <h3 class="alz-item-title">{reason.title}</h3>
+            <p>{reason.text}</p>
           </div>
         ))
       }

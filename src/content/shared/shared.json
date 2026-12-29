@@ -1,0 +1,31 @@
+{
+  "rooms": {
+    "title": "The other rooms in the house",
+    "links": [
+      {
+        "brand": "whiskerfolk",
+        "text": "Tees for people owned by cats",
+        "picture": {
+          "src": "../../assets/house/card-whiskerfolk-cat.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "anangkecms",
+        "text": "A visual editor for Astro websites",
+        "picture": {
+          "src": "../../assets/house/card-anangkecms.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "zirqi",
+        "text": "Online stores for businesses in Ecuador",
+        "picture": {
+          "src": "../../assets/house/card-zirqi-shop.svg",
+          "alt": ""
+        }
+      }
+    ]
+  }
+}
