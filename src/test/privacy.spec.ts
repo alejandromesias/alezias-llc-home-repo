@@ -30,23 +30,36 @@ test.describe('privacy policy', () => {
     test.describe(hasTouch ? 'with a touch screen' : 'with a mouse', () => {
       test.use({ hasTouch });
 
-      test('the last entry of the contents shows its whole focus outline', async ({
+      test('every entry of the contents shows its whole focus outline', async ({
         page,
       }) => {
         await page.setViewportSize({ width: 1280, height: 600 });
         await page.goto('/es/privacy/');
         await page.evaluate(() => window.scrollTo(0, 900));
-        const last = page.locator('.policy__contents a').last();
-        await last.focus();
-        await expect(last).toHaveCSS('outline-style', 'solid');
-        const spare = await last.evaluate((link) => {
-          const { outlineWidth, outlineOffset } = getComputedStyle(link);
-          const reach = parseFloat(outlineWidth) + parseFloat(outlineOffset);
-          const listBottom =
-            link.parentElement?.getBoundingClientRect().bottom ?? 0;
-          return listBottom - link.getBoundingClientRect().bottom - reach;
-        });
-        expect(spare).toBeGreaterThanOrEqual(-0.5);
+        const links = page.locator('.policy__contents a');
+        const count = await links.count();
+        const down = [...Array(count).keys()];
+        const up = [...down].reverse().slice(1);
+        await links.first().focus();
+        for (const [step, index] of [...down, ...up].entries()) {
+          if (step > 0) {
+            await page.keyboard.press(step < count ? 'Tab' : 'Shift+Tab');
+          }
+          const link = links.nth(index);
+          await expect(link).toBeFocused();
+          await expect(link).toHaveCSS('outline-style', 'solid');
+          const spare = await link.evaluate((entry) => {
+            const { outlineWidth, outlineOffset } = getComputedStyle(entry);
+            const reach = parseFloat(outlineWidth) + parseFloat(outlineOffset);
+            const box = entry.getBoundingClientRect();
+            const list = entry.parentElement;
+            const top =
+              (list?.getBoundingClientRect().top ?? 0) + (list?.clientTop ?? 0);
+            const bottom = top + (list?.clientHeight ?? 0);
+            return Math.min(box.top - top, bottom - box.bottom) - reach;
+          });
+          expect(spare, `entry ${index + 1}`).toBeGreaterThanOrEqual(-1);
+        }
       });
     });
   }
