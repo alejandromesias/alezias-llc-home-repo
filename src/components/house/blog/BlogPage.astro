@@ -85,6 +85,11 @@ const { meta, heading, intro } = await getPageContent("blogPage", locale);
     max-width: 58ch;
   }
 
+  /* Set here so the order in which the style sheets load cannot change the gap of the first card. */
+  .posts :global(.alz-postcard--first .alz-postcard__text) {
+    gap: 18px;
+  }
+
   .posts__in {
     display: flex;
     flex-direction: column;

@@ -26,15 +26,15 @@ export const notFoundSchema = () =>
       }),
     lead: text('Introduction', 'The paragraph under the heading.'),
     home: text(
-      'Button text',
+      'Home button',
       'The words on the button that leads to the home page.',
     ),
     write: text(
-      'Button text',
+      'Email button',
       'The words on the button that opens an email to us.',
     ),
     rooms: text(
-      'Heading',
+      'Brand links heading',
       'The heading above the links to the brands, at the bottom of the page.',
     ),
   });
