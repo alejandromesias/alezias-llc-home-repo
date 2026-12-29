@@ -43,7 +43,7 @@ const {
   article,
   jsonLd,
 } = Astro.props;
-// The picture of the company, 1200x630, is the one shared links show when a page has none.
+// The picture of the company is the one shared links show when a page has none.
 const { sharePicture } = await getPageContent("shared", locale);
 ---
 
@@ -68,7 +68,7 @@ const { sharePicture } = await getPageContent("shared", locale);
       locale={locale}
       path={path}
       ogImage={(shareImage ?? sharePicture).src}
-      ogImageSize={shareImage}
+      ogImageSize={shareImage ?? sharePicture}
       article={article}
       jsonLd={jsonLd}
     />
