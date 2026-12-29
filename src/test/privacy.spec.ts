@@ -25,6 +25,32 @@ test.describe('privacy policy', () => {
     await expect(last).toBeInViewport({ ratio: 1 });
   });
 
+  // The focus outline sits outside the link, and a scrolling list hides whatever passes its edges.
+  for (const hasTouch of [false, true]) {
+    test.describe(hasTouch ? 'with a touch screen' : 'with a mouse', () => {
+      test.use({ hasTouch });
+
+      test('the last entry of the contents shows its whole focus outline', async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 1280, height: 600 });
+        await page.goto('/es/privacy/');
+        await page.evaluate(() => window.scrollTo(0, 900));
+        const last = page.locator('.policy__contents a').last();
+        await last.focus();
+        await expect(last).toHaveCSS('outline-style', 'solid');
+        const spare = await last.evaluate((link) => {
+          const { outlineWidth, outlineOffset } = getComputedStyle(link);
+          const reach = parseFloat(outlineWidth) + parseFloat(outlineOffset);
+          const listBottom =
+            link.parentElement?.getBoundingClientRect().bottom ?? 0;
+          return listBottom - link.getBoundingClientRect().bottom - reach;
+        });
+        expect(spare).toBeGreaterThanOrEqual(-0.5);
+      });
+    });
+  }
+
   // The policy rules out tracking. These pages store nothing at all: if one starts to, read the policy again.
   test('the site stores nothing in the browser', async ({ page, context }) => {
     for (const path of ['/', '/whiskerfolk/', '/anangkecms/', '/zirqi/']) {
