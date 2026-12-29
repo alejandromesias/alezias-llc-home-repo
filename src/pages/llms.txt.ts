@@ -74,9 +74,12 @@ export const GET: APIRoute = async () => {
       .map((l) => `- [${l.label}](${toUrl(l.path)}): ${l.description}`)
       .join('\n');
 
+  // The home page's description is the summary of the site.
+  const summary = (await getPageContent('home', locale)).meta.description;
+
   const body = `# ${siteConfig.name}
 
-> ${siteConfig.description}
+> ${summary}
 
 ## Core Pages
 

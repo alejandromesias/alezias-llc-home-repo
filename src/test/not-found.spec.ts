@@ -17,6 +17,20 @@ test.describe('404 page', () => {
     await expect(page).toHaveURL(/:\d+\/$/);
   });
 
+  test('neither page names an address or another language to search engines', async ({
+    page,
+  }) => {
+    for (const path of ['/404', '/es/404']) {
+      await page.goto(path);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
+      await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+      await expect(
+        page.locator('meta[property="og:locale:alternate"]'),
+      ).toHaveCount(0);
+    }
+  });
+
   test('the Spanish one stays in Spanish and out of search engines', async ({
     page,
   }) => {

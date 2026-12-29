@@ -29,7 +29,7 @@ export interface Props {
   /** Author and dates, on a page that is an article. */
   article?: SEOArticle;
   /** Describes the page to search engines. The website itself without it. */
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
@@ -69,6 +69,7 @@ const { sharePicture } = await getPageContent("shared", locale);
       path={path}
       ogImage={(shareImage ?? sharePicture).src}
       ogImageSize={shareImage ?? sharePicture}
+      searchable={searchable}
       article={article}
       jsonLd={jsonLd}
     />

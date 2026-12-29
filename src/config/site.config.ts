@@ -9,7 +9,6 @@ export interface SiteConfig {
   /* Core site metadata */
   url: string;
   name: string;
-  description: string;
   email: string;
 
   /* Search engine verification */
@@ -26,8 +25,6 @@ export const siteConfig: SiteConfig = {
   /* Core configuration — single source of truth for canonical/OG/sitemap/llms.txt. */
   url: 'https://alezias.com',
   name: 'Alezias',
-  description:
-    'Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand.',
   email: 'contact@alezias.com',
 
   /* Search engine verification */
