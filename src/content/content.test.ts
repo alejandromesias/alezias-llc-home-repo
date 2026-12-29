@@ -21,7 +21,8 @@ const read = (file: string): unknown =>
 
 /** Values that decide what a page shows or where it leads, so no language may differ in them. */
 function fixed(key: string, value: string): string | undefined {
-  if (key === 'brand' || key === 'companyFact') return value;
+  // A collection's address in the store decides where its link leads.
+  if (key === 'brand' || key === 'companyFact' || key === 'slug') return value;
   // The same picture, written from a folder one level deeper.
   if (key === 'src') return value.slice(value.lastIndexOf('/') + 1);
   // A section of the page. A full address may lead elsewhere in another language.

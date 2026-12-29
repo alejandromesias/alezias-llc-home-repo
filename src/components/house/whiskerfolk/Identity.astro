@@ -1,43 +1,37 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import icon from "../../../assets/whiskerfolk/whiskerfolk-icon.png";
-import logo from "../../../assets/whiskerfolk/whiskerfolk-logo.png";
-import share from "../../../assets/whiskerfolk/whiskerfolk-share-image.jpg";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["identity"];
 }
 
-const { locale } = Astro.props;
+const { title, intro, logo, icon, share } = Astro.props.content;
 const pieces = [
-  { id: "logo", image: logo, width: 300 },
-  { id: "icon", image: icon, width: 180 },
-  { id: "share", image: share, width: 340 },
+  { id: "logo", piece: logo, width: 300 },
+  { id: "icon", piece: icon, width: 180 },
+  { id: "share", piece: share, width: 340 },
 ];
 ---
 
 <section class="alz-section">
   <div class="alz-wrap">
     <div class="alz-heading">
-      <h2 class="alz-title">{t(locale, "whiskerfolk.identity.title")}</h2>
-      <p class="alz-intro">{t(locale, "whiskerfolk.identity.intro")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{intro}</p>
     </div>
     <div class="alz-grid">
       {
-        pieces.map(({ id, image, width }) => (
+        pieces.map(({ id, piece, width }) => (
           <figure>
             <div class:list={["plate", `plate--${id}`]}>
               <Image
-                src={image}
+                src={piece.picture.src}
                 width={width}
-                alt={t(locale, `whiskerfolk.identity.${id}.picture`)}
+                alt={piece.picture.alt}
               />
             </div>
-            <figcaption class="alz-caption">
-              {t(locale, `whiskerfolk.identity.${id}.text`)}
-            </figcaption>
+            <figcaption class="alz-caption">{piece.text}</figcaption>
           </figure>
         ))
       }

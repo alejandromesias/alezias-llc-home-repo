@@ -1,55 +1,31 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import coven from "../../../assets/whiskerfolk/tee-coven-astronomers.jpg";
-import cozy from "../../../assets/whiskerfolk/tee-cozy-cat-club.jpg";
-import dark from "../../../assets/whiskerfolk/tee-dark-cats.jpg";
-import dayOff from "../../../assets/whiskerfolk/tee-day-off-rotting.jpg";
-import rage from "../../../assets/whiskerfolk/tee-rage-snail.jpg";
-import arts from "../../../assets/whiskerfolk/tee-cats-and-arts.jpg";
-import unbothered from "../../../assets/whiskerfolk/tee-unbothered-cats.jpg";
-import zoomies from "../../../assets/whiskerfolk/tee-zoomies-orange.jpg";
 import { WHISKERFOLK_STORE } from "../../../config/brands.config";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["collections"];
 }
 
-const { locale } = Astro.props;
-const link = (id: string): string => `${WHISKERFOLK_STORE}collections/${id}`;
-const collections = [
-  { id: "cozy-cat-club", name: "Cozy Cat Club", tee: cozy },
-  { id: "unbothered-cats", name: "Unbothered Cats", tee: unbothered },
-  { id: "dark-cats", name: "Dark Cats", tee: dark },
-  { id: "cats-arts", name: "Cats & Arts", tee: arts },
-  { id: "the-coven", name: "The Coven", tee: coven },
-  {
-    id: "kittens-consumed-by-rage",
-    name: "Kittens consumed by rage",
-    tee: rage,
-  },
-  { id: "day-off-cats", name: "Day Off Cats", tee: dayOff },
-  { id: "the-zoomies", name: "The Zoomies", tee: zoomies },
-];
+const { title, items } = Astro.props.content;
 ---
 
 <section class="alz-section alz-band">
   <div class="alz-wrap">
-    <h2 class="alz-title">{t(locale, "whiskerfolk.collections.title")}</h2>
+    <h2 class="alz-title">{title}</h2>
     <div class="alz-grid collections">
       {
-        collections.map(({ id, name, tee }) => (
+        items.map(({ slug, name, text, picture }) => (
           <figure class="alz-product">
             <Image
-              src={tee}
+              src={picture.src}
               width={580}
               sizes="(max-width: 900px) 45vw, 265px"
-              alt={t(locale, `whiskerfolk.collections.${id}.tee`)}
+              alt={picture.alt}
             />
             <figcaption>
-              <a href={link(id)}>{name}</a>
-              <p>{t(locale, `whiskerfolk.collections.${id}.text`)}</p>
+              <a href={`${WHISKERFOLK_STORE}collections/${slug}`}>{name}</a>
+              <p>{text}</p>
             </figcaption>
           </figure>
         ))

@@ -1,7 +1,7 @@
 /** The home page, section by section, in the order the page shows them. */
 import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
-import { brand, list, optionalText, picture, text } from './fields';
+import { brand, list, optionalText, pageMeta, picture, text } from './fields';
 
 function action(title: string, description: string) {
   return z
@@ -14,22 +14,6 @@ function action(title: string, description: string) {
     })
     .meta({ title, description });
 }
-
-const meta = z
-  .strictObject({
-    title: text(
-      'Page title',
-      'Shown in the browser tab and as the headline in search results.',
-    ),
-    description: text(
-      'Page summary',
-      'One or two sentences shown under the title in search results and shared links.',
-    ),
-  })
-  .meta({
-    title: 'Search and sharing',
-    description: 'How the page appears outside the site.',
-  });
 
 const hero = z
   .strictObject({
@@ -220,7 +204,7 @@ const contact = z
 
 export const homeSchema = ({ image }: SchemaContext) =>
   z.strictObject({
-    meta,
+    meta: pageMeta(),
     hero,
     brands: brands(image),
     strip,

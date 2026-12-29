@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Whiskerfolk by Alezias: illustrated cat tees",
+    "description": "Whiskerfolk is the cat tee brand of Alezias. Every design starts from the cat’s point of view and is printed to order in the US."
+  },
+  "hero": {
+    "logo": {
+      "src": "../../assets/whiskerfolk/whiskerfolk-logo.png",
+      "alt": "Whiskerfolk logo: a calico cat hanging over the brown lettering"
+    },
+    "title": "Cat people, dressed accordingly",
+    "lead": "Whiskerfolk draws cats the way they see themselves: important, tired and in charge. Then it prints them on shirts for the people they own.",
+    "shopLabel": "Shop Whiskerfolk",
+    "pair": {
+      "left": {
+        "src": "../../assets/whiskerfolk/tee-zoomies-tuxedo.jpg",
+        "alt": "Pink tee with a black and white cat running at full speed, all four paws off the ground"
+      },
+      "right": {
+        "src": "../../assets/whiskerfolk/tee-the-coven.jpg",
+        "alt": "Cream tee with six cats in a candlelit circle around a black cat in a box"
+      }
+    }
+  },
+  "story": {
+    "seller": "Alezias draws the designs and runs the store. Fourthwall, Inc. is the merchant of record for purchases.",
+    "picture": {
+      "src": "../../assets/whiskerfolk/whiskerfolk-calico-w.jpg",
+      "alt": "A calico cat with a bored look hugging a big brown letter W"
+    },
+    "title": "Made for people who got chosen by a cat",
+    "paragraphs": [
+      "Hi, I’m Alex. I’m fascinated by how cats look and how much personality fits in such a small body. I grew up with a cat I loved, though we only had a short time together, and I’ve been a cat person ever since.",
+      "These days a few neighborhood cats stop by my place. They’re sneaky, they’re loud, and they clearly think they’re in charge.",
+      "I started Whiskerfolk in November 2026 for people who share their home with a cat, or wish they did."
+    ],
+    "signature": "Alex"
+  },
+  "making": {
+    "title": "Every design starts from the cat’s point of view",
+    "steps": [
+      {
+        "title": "Watch",
+        "text": "A cat ignores an email, guards an empty box or stares at a wall. Somewhere in there is a joke that only cat people get."
+      },
+      {
+        "title": "Draw",
+        "text": "Alex illustrates the scene with digital tools and finishes each design personally. The cat keeps its dignity. The human rarely does."
+      },
+      {
+        "title": "Print",
+        "text": "The tee is made after the order, for one person. A strange idea can exist even if only forty people laugh at it."
+      }
+    ]
+  },
+  "collections": {
+    "title": "Eight collections, one for each mood",
+    "items": [
+      {
+        "slug": "cozy-cat-club",
+        "name": "Cozy Cat Club",
+        "text": "Popcorn, blankets, and nobody is getting up.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-cozy-cat-club.jpg",
+          "alt": "Cream tee with three wide-eyed cats sharing popcorn"
+        }
+      },
+      {
+        "slug": "unbothered-cats",
+        "name": "Unbothered Cats",
+        "text": "For anyone who has read the email and gone back to sleep.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-unbothered-cats.jpg",
+          "alt": "Purple tee with a cat reclining in an office chair"
+        }
+      },
+      {
+        "slug": "dark-cats",
+        "name": "Dark Cats",
+        "text": "The one watching you from the hallway.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-dark-cats.jpg",
+          "alt": "Navy tee with half of a cat’s face drawn in white lines"
+        }
+      },
+      {
+        "slug": "cats-arts",
+        "name": "Cats & Arts",
+        "text": "Museum pieces that shed.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-cats-and-arts.jpg",
+          "alt": "Cream tee with a cubist cat signed Picatso"
+        }
+      },
+      {
+        "slug": "the-coven",
+        "name": "The Coven",
+        "text": "Candles, cauldrons and star charts. One member always sleeps through the lesson.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-coven-astronomers.jpg",
+          "alt": "Khaki tee with a black cat at a telescope, four cats beside it and a constellation shaped like a sleeping cat"
+        }
+      },
+      {
+        "slug": "kittens-consumed-by-rage",
+        "name": "Kittens consumed by rage",
+        "text": "Very small, very soft, very angry.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-rage-snail.jpg",
+          "alt": "Pink tee with a kitten facing a snail on a mushroom and the words Rage consumes me"
+        }
+      },
+      {
+        "slug": "day-off-cats",
+        "name": "Day Off Cats",
+        "text": "The out-of-office reply, in cat form.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-day-off-rotting.jpg",
+          "alt": "Green tee with a cat lying flat and the words Rotting, respectfully"
+        }
+      },
+      {
+        "slug": "the-zoomies",
+        "name": "The Zoomies",
+        "text": "Three in the morning, full speed, no explanation.",
+        "picture": {
+          "src": "../../assets/whiskerfolk/tee-zoomies-orange.jpg",
+          "alt": "Light blue tee with an orange cat running at full speed, all four paws off the ground"
+        }
+      }
+    ]
+  },
+  "identity": {
+    "title": "A brand with ears, whiskers and a tail",
+    "intro": "Every piece had to be recognizable at its own size: a store sign, a browser tab, a link shared in a chat.",
+    "logo": {
+      "picture": {
+        "src": "../../assets/whiskerfolk/whiskerfolk-logo.png",
+        "alt": "Whiskerfolk logo on cream"
+      },
+      "text": "The logo. A calico hangs from the lettering and is about to knock the dot off the i."
+    },
+    "icon": {
+      "picture": {
+        "src": "../../assets/whiskerfolk/whiskerfolk-icon.png",
+        "alt": "Whiskerfolk icon: a cream W with whiskers and a calico tail on brown"
+      },
+      "text": "The icon. The letter keeps the whiskers and the tail, and lets go of everything else."
+    },
+    "share": {
+      "picture": {
+        "src": "../../assets/whiskerfolk/whiskerfolk-share-image.jpg",
+        "alt": "Share image with a yellow folded tee and the words Cat people, dressed accordingly"
+      },
+      "text": "The picture that travels with every shared link."
+    }
+  },
+  "facts": {
+    "title": "A whole brand with no warehouse",
+    "paragraphs": [
+      "Whiskerfolk is where Alezias practices on itself. We made the name, the drawings and the shop, and we answer the customers.",
+      "Printing to order means there is no stock to finance and nothing left over to throw away. It also means the photos, the sizes and the delivery times have to be explained well, because nobody can touch the shirt first. What gets in the way here teaches us what to look for in your store."
+    ],
+    "lines": [
+      {
+        "label": "Range",
+        "value": "45 tees in eight collections"
+      },
+      {
+        "label": "Feel",
+        "value": "Soft tees that feel better after every wash"
+      },
+      {
+        "label": "Printing",
+        "value": "Made in the US after each order"
+      },
+      {
+        "label": "Shipping",
+        "value": "Free on every order. In the US, it arrives about 5 to 12 business days from the day you order, printing included. In other countries, about 2 to 4 weeks after printing"
+      },
+      {
+        "label": "Promise",
+        "value": "A replacement or a refund for a misprint, damage or the wrong item, within 30 days of delivery"
+      },
+      {
+        "label": "Shop",
+        "value": "Built on Fourthwall, which takes the payment and tax.",
+        "linkLabel": "Shipping and help"
+      }
+    ]
+  },
+  "shop": {
+    "title": "There is a cat in there that looks like yours",
+    "text": "Easy to give, too: cat people recognize each other quickly.",
+    "buttonLabel": "Find your cat tee"
+  }
+}
