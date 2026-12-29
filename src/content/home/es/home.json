@@ -7,7 +7,7 @@
     "before": "Construimos",
     "room": "tiendas en línea",
     "after": "y las herramientas que hay detrás",
-    "lead": "está registrada en Wyoming, EE. UU., y opera en Ecuador. Construimos tiendas en línea para negocios, desarrollamos un editor de sitios web de código abierto y manejamos Whiskerfolk, nuestra marca de camisetas ilustradas.",
+    "lead": "vende en línea camisetas ilustradas con la marca Whiskerfolk, impresas bajo pedido en Estados Unidos. También construimos tiendas en línea para negocios y desarrollamos un editor de sitios web de código abierto. La empresa está registrada en Wyoming, EE. UU., y opera en Ecuador.",
     "brandsAction": {
       "label": "Ver nuestro trabajo",
       "href": "#brands"
@@ -73,8 +73,8 @@
     }
   ],
   "services": {
-    "title": "Lo que hace falta para abrir una tienda y mantenerla abierta",
-    "intro": "Normalmente son tres proveedores, tres contraseñas y usted en el medio llevando recados. Aquí es una sola conversación, desde el primer boceto hasta el pedido número cien.",
+    "title": "Abrir su tienda y mantenerla en marcha",
+    "intro": "Muchas veces hacen falta tres proveedores, y usted termina llevando recados entre ellos. Con nosotros tiene un solo contacto, desde el primer boceto hasta su pedido número cien.",
     "cards": [
       {
         "title": "Construir la tienda",
@@ -136,7 +136,7 @@
       },
       {
         "label": "Operaciones",
-        "value": "Ecuador"
+        "value": "Quito, Ecuador"
       },
       {
         "label": "Fundador",
