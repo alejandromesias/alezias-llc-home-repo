@@ -32,6 +32,7 @@ const jsonLd = [
   path="/"
   jsonLd={jsonLd}
 >
+  <Fragment slot="head"><slot name="head" /></Fragment>
   <HomeHero content={page.hero} />
   <BrandStack locale={locale} content={page.brands} />
   <Ticker locale={locale} items={page.strip} />
