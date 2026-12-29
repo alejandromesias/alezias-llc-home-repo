@@ -13,6 +13,13 @@ export const brandIds = [
   'zirqi',
 ] as const;
 
+/** How far along each brand is, and where its button outside the site leads. The same in every language. Change a status only on the day it becomes true. */
+export const BRAND_FACTS = {
+  whiskerfolk: { status: 'live', visit: WHISKERFOLK_STORE },
+  anangkecms: { status: 'development', visit: ANANGKECMS_REPOSITORY },
+  zirqi: { status: 'opening', visit: ZIRQI_DEMO },
+} as const;
+
 /** The name and the page of the company and of each brand. */
 export const BRANDS: Record<
   (typeof brandIds)[number],

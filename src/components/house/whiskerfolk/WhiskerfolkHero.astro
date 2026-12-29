@@ -1,18 +1,14 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import coven from "../../../assets/whiskerfolk/tee-the-coven.jpg";
-import zoomies from "../../../assets/whiskerfolk/tee-zoomies-tuxedo.jpg";
-import logo from "../../../assets/whiskerfolk/whiskerfolk-logo.png";
 import { WHISKERFOLK_STORE } from "../../../config/brands.config";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 import ArrowOut from "../ArrowOut.astro";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["hero"];
 }
 
-const { locale } = Astro.props;
+const { logo, title, lead, shopLabel, pair } = Astro.props.content;
 const sizes = "(max-width: 960px) 60vw, 360px";
 ---
 
@@ -30,33 +26,33 @@ const sizes = "(max-width: 960px) 60vw, 360px";
     <div class="alz-hero__text">
       <Image
         class="opening__logo"
-        src={logo}
+        src={logo.src}
         width={400}
-        alt={t(locale, "whiskerfolk.hero.logo")}
+        alt={logo.alt}
         loading="eager"
       />
-      <h1 class="alz-page">{t(locale, "whiskerfolk.hero.title")}</h1>
-      <p class="alz-lead">{t(locale, "whiskerfolk.hero.lead")}</p>
+      <h1 class="alz-page">{title}</h1>
+      <p class="alz-lead">{lead}</p>
       <a class="alz-btn" href={WHISKERFOLK_STORE}>
-        {t(locale, "whiskerfolk.hero.shop")}
+        {shopLabel}
         <ArrowOut />
       </a>
     </div>
     <div class="alz-hero__picture opening__tees">
       <div class="opening__pair">
       <Image
-        src={zoomies}
+        src={pair.left.src}
         width={720}
         sizes={sizes}
-        alt={t(locale, "whiskerfolk.hero.zoomies")}
+        alt={pair.left.alt}
         loading="eager"
         fetchpriority="high"
       />
       <Image
-        src={coven}
+        src={pair.right.src}
         width={720}
         sizes={sizes}
-        alt={t(locale, "whiskerfolk.hero.coven")}
+        alt={pair.right.alt}
         loading="eager"
       />
       </div>

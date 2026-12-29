@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Whiskerfolk, de Alezias: camisetas ilustradas de gatos",
+    "description": "Whiskerfolk es la marca de camisetas de gatos de Alezias. Cada diseño parte del punto de vista del gato y se imprime bajo pedido en Estados Unidos."
+  },
+  "hero": {
+    "logo": {
+      "src": "../../../assets/whiskerfolk/whiskerfolk-logo.png",
+      "alt": "Logo de Whiskerfolk: una gata calicó asomada sobre las letras cafés"
+    },
+    "title": "Gente de gatos, vestida como corresponde",
+    "lead": "Whiskerfolk dibuja a los gatos como ellos se ven: importantes, cansados y al mando. Después los imprime en camisetas para la gente que les pertenece.",
+    "shopLabel": "Ir a la tienda",
+    "pair": {
+      "left": {
+        "src": "../../../assets/whiskerfolk/tee-zoomies-tuxedo.jpg",
+        "alt": "Camiseta rosada con un gato blanco y negro que corre a toda velocidad, con las cuatro patas en el aire"
+      },
+      "right": {
+        "src": "../../../assets/whiskerfolk/tee-the-coven.jpg",
+        "alt": "Camiseta crema con seis gatos en círculo, a la luz de las velas, alrededor de un gato negro en una caja"
+      }
+    }
+  },
+  "story": {
+    "seller": "Alezias crea los diseños y maneja la tienda. Fourthwall, Inc. es el vendedor registrado (merchant of record) de las compras.",
+    "picture": {
+      "src": "../../../assets/whiskerfolk/whiskerfolk-calico-w.jpg",
+      "alt": "Una gata calicó con cara de aburrida abrazada a una gran letra W café"
+    },
+    "title": "Para quienes fueron elegidos por un gato",
+    "paragraphs": [
+      "Hola, soy Alex. Me fascina cómo se ven los gatos y cuánta personalidad cabe en un cuerpo tan pequeño. Crecí con un gato al que quise mucho, aunque lo tuve poco tiempo, y desde entonces soy de gatos.",
+      "Hoy me visitan algunos gatos del barrio. Son sigilosos, son ruidosos y están convencidos de que mandan.",
+      "Empecé Whiskerfolk en noviembre de 2026 para quienes comparten su casa con un gato, o quisieran hacerlo."
+    ],
+    "signature": "Alex"
+  },
+  "making": {
+    "title": "Cada diseño parte del punto de vista del gato",
+    "steps": [
+      {
+        "title": "Observar",
+        "text": "Un gato ignora un correo, vigila una caja vacía o mira fijo la pared. Ahí adentro hay un chiste que solo entiende la gente de gatos."
+      },
+      {
+        "title": "Dibujar",
+        "text": "Alex ilustra la escena con herramientas digitales y termina cada diseño personalmente. El gato conserva la dignidad. El humano, pocas veces."
+      },
+      {
+        "title": "Imprimir",
+        "text": "La camiseta se hace después del pedido, para una persona. Una idea rara puede existir aunque solo haga reír a cuarenta."
+      }
+    ]
+  },
+  "collections": {
+    "title": "Ocho colecciones, una para cada humor",
+    "items": [
+      {
+        "slug": "cozy-cat-club",
+        "name": "Cozy Cat Club",
+        "text": "Canguil, cobijas, y nadie se va a levantar.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-cozy-cat-club.jpg",
+          "alt": "Camiseta crema con tres gatos de ojos enormes que comparten canguil"
+        }
+      },
+      {
+        "slug": "unbothered-cats",
+        "name": "Unbothered Cats",
+        "text": "Para quien leyó el correo y se volvió a dormir.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-unbothered-cats.jpg",
+          "alt": "Camiseta morada con un gato recostado en una silla de oficina"
+        }
+      },
+      {
+        "slug": "dark-cats",
+        "name": "Dark Cats",
+        "text": "El que lo observa desde el pasillo.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-dark-cats.jpg",
+          "alt": "Camiseta azul marino con media cara de gato en líneas blancas"
+        }
+      },
+      {
+        "slug": "cats-arts",
+        "name": "Cats & Arts",
+        "text": "Piezas de museo que sueltan pelo.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-cats-and-arts.jpg",
+          "alt": "Camiseta crema con un gato cubista firmado Picatso"
+        }
+      },
+      {
+        "slug": "the-coven",
+        "name": "The Coven",
+        "text": "Velas, calderos y cartas astrales. Siempre hay uno que se duerme en clase.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-coven-astronomers.jpg",
+          "alt": "Camiseta caqui con un gato negro en un telescopio, cuatro gatos a su lado y una constelación con forma de gato dormido"
+        }
+      },
+      {
+        "slug": "kittens-consumed-by-rage",
+        "name": "Kittens consumed by rage",
+        "text": "Muy pequeños, muy suaves, muy furiosos.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-rage-snail.jpg",
+          "alt": "Camiseta rosada con un gatito frente a un caracol sobre un hongo y la frase Rage consumes me"
+        }
+      },
+      {
+        "slug": "day-off-cats",
+        "name": "Day Off Cats",
+        "text": "La respuesta automática de vacaciones, en versión gato.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-day-off-rotting.jpg",
+          "alt": "Camiseta verde con un gato echado a lo largo y la frase Rotting, respectfully"
+        }
+      },
+      {
+        "slug": "the-zoomies",
+        "name": "The Zoomies",
+        "text": "Tres de la mañana, a toda velocidad y sin explicaciones.",
+        "picture": {
+          "src": "../../../assets/whiskerfolk/tee-zoomies-orange.jpg",
+          "alt": "Camiseta celeste con un gato naranja que corre a toda velocidad, con las cuatro patas en el aire"
+        }
+      }
+    ]
+  },
+  "identity": {
+    "title": "Una marca con orejas, bigotes y cola",
+    "intro": "Cada pieza tenía que reconocerse a su tamaño: el letrero de la tienda, la pestaña del navegador, un enlace enviado por chat.",
+    "logo": {
+      "picture": {
+        "src": "../../../assets/whiskerfolk/whiskerfolk-logo.png",
+        "alt": "Logo de Whiskerfolk sobre crema"
+      },
+      "text": "El logo. Una calicó cuelga de las letras y está a punto de botar el punto de la i."
+    },
+    "icon": {
+      "picture": {
+        "src": "../../../assets/whiskerfolk/whiskerfolk-icon.png",
+        "alt": "Ícono de Whiskerfolk: una W crema con bigotes y cola calicó sobre café"
+      },
+      "text": "El ícono. La letra se queda con los bigotes y la cola, y suelta todo lo demás."
+    },
+    "share": {
+      "picture": {
+        "src": "../../../assets/whiskerfolk/whiskerfolk-share-image.jpg",
+        "alt": "Imagen para compartir con una camiseta amarilla doblada y la frase Cat people, dressed accordingly"
+      },
+      "text": "La imagen que acompaña cada enlace compartido."
+    }
+  },
+  "facts": {
+    "title": "Una marca completa, sin bodega",
+    "paragraphs": [
+      "Whiskerfolk es donde Alezias practica consigo misma. Hicimos el nombre, los dibujos y la tienda, y atendemos a los clientes.",
+      "Imprimir bajo pedido significa que no hay inventario que financiar ni sobrantes que botar. También obliga a explicar bien las fotos, las tallas y los tiempos de entrega, porque nadie puede tocar la camiseta antes. Lo que estorba aquí nos enseña qué cuidar en su tienda."
+    ],
+    "lines": [
+      {
+        "label": "Catálogo",
+        "value": "45 camisetas en ocho colecciones"
+      },
+      {
+        "label": "Tela",
+        "value": "Camisetas suaves que mejoran con cada lavada"
+      },
+      {
+        "label": "Impresión",
+        "value": "En Estados Unidos, después de cada pedido"
+      },
+      {
+        "label": "Envío",
+        "value": "Gratis en todos los pedidos. En Estados Unidos llega en unos 5 a 12 días hábiles desde el día del pedido, con la impresión incluida. En otros países, unas 2 a 4 semanas después de imprimir"
+      },
+      {
+        "label": "Garantía",
+        "value": "Cambio o devolución del dinero por falla de impresión, daño o artículo equivocado, dentro de los 30 días después de la entrega"
+      },
+      {
+        "label": "Tienda",
+        "value": "Funciona con Fourthwall, que cobra el pago y los impuestos.",
+        "linkLabel": "Envíos y ayuda"
+      }
+    ]
+  },
+  "shop": {
+    "title": "Ahí hay un gato que se parece al suyo",
+    "text": "También es un regalo fácil: la gente de gatos se reconoce rápido.",
+    "buttonLabel": "Buscar su camiseta"
+  }
+}

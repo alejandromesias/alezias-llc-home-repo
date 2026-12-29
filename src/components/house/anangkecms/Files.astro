@@ -1,27 +1,25 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"anangkecms">["data"]["files"];
 }
 
-const { locale } = Astro.props;
-const promises = ["source", "preview", "commit", "machine"];
+const { title, paragraphs, cards } = Astro.props.content;
 ---
 
 <section class="alz-section alz-band">
   <div class="alz-wrap files">
     <div class="files__text alz-intro">
-      <h2 class="alz-title">{t(locale, "anangkecms.files.title")}</h2>
-      {[1, 2, 3].map((n) => <p>{t(locale, `anangkecms.files.text${n}`)}</p>)}
+      <h2 class="alz-title">{title}</h2>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
     <div class="alz-questions files__list">
       {
-        promises.map((id) => (
+        cards.map((card) => (
           <div>
-            <h3>{t(locale, `anangkecms.files.${id}.title`)}</h3>
-            <p>{t(locale, `anangkecms.files.${id}.text`)}</p>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
           </div>
         ))
       }

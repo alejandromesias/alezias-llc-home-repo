@@ -1,30 +1,31 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { siteConfig } from "../../../config/site.config";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"zirqi">["data"]["start"];
+  writeLabel: CollectionEntry<"zirqi">["data"]["writeLabel"];
 }
 
-const { locale } = Astro.props;
+const { content, writeLabel } = Astro.props;
+const { title, text, owner } = content;
 ---
 
 <section class="alz-section start">
   <div class="alz-wrap start__in">
     <div class="start__text">
-      <h2 class="alz-title">{t(locale, "zirqi.start.title")}</h2>
-      <p class="alz-intro">{t(locale, "zirqi.start.text")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{text}</p>
       <a
         class="alz-btn start__write"
         href={`mailto:${siteConfig.email}?subject=Zirqi`}
       >
-        {t(locale, "zirqi.write")}
+        {writeLabel}
       </a>
     </div>
     <div class="alz-item start__owner">
-      <h3 class="alz-item-title">{t(locale, "zirqi.start.owner.title")}</h3>
-      <p>{t(locale, "zirqi.start.owner.text")}</p>
+      <h3 class="alz-item-title">{owner.title}</h3>
+      <p>{owner.text}</p>
     </div>
   </div>
 </section>

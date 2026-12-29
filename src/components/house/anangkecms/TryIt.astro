@@ -1,13 +1,12 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { ANANGKECMS_REPOSITORY } from "../../../config/brands.config";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"anangkecms">["data"]["tryIt"];
 }
 
-const { locale } = Astro.props;
+const { title, text } = Astro.props.content;
 const commands = `git clone ${ANANGKECMS_REPOSITORY}.git
 cd AnangkeCMS
 npm ci
@@ -17,8 +16,8 @@ npm run demo`;
 <section class="alz-section alz-dark">
   <div class="alz-wrap try">
     <div class="try__text">
-      <h2 class="alz-title">{t(locale, "anangkecms.try.title")}</h2>
-      <p class="alz-intro">{t(locale, "anangkecms.try.text")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{text}</p>
     </div>
     <pre class="alz-code try__code">{commands}</pre>
   </div>

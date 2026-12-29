@@ -1,37 +1,30 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"anangkecms">["data"]["parts"];
 }
 
-const { locale } = Astro.props;
+const { title, browser, machine, outside } = Astro.props.content;
 const places = [
-  { id: "browser", parts: ["editor", "preview"], look: "" },
-  {
-    id: "machine",
-    parts: ["server", "clone", "render"],
-    look: "alz-flow__panel--accent",
-  },
-  { id: "outside", parts: ["repository", "developers", "website"], look: "outside" },
+  { place: browser, look: "" },
+  { place: machine, look: "alz-flow__panel--accent" },
+  { place: outside, look: "outside" },
 ];
 ---
 
 <section class="alz-section alz-tint">
   <div class="alz-wrap">
-    <h2 class="alz-title">{t(locale, "anangkecms.parts.title")}</h2>
+    <h2 class="alz-title">{title}</h2>
     <div class="alz-flow__row">
       {
-        places.map(({ id, parts, look }) => (
+        places.map(({ place, look }) => (
           <div class:list={["alz-flow__panel", look]}>
-            <h3 class="alz-item-title">
-              {t(locale, `anangkecms.parts.${id}.title`)}
-            </h3>
-            <p>{t(locale, `anangkecms.parts.${id}.text`)}</p>
+            <h3 class="alz-item-title">{place.title}</h3>
+            <p>{place.text}</p>
             <ul>
-              {parts.map((part) => (
-                <li>{t(locale, `anangkecms.parts.${id}.${part}`)}</li>
+              {place.parts.map((part) => (
+                <li>{part}</li>
               ))}
             </ul>
           </div>

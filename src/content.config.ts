@@ -74,6 +74,21 @@ const shared = defineCollection({
   schema: pageSchemas.shared,
 });
 
+const whiskerfolk = defineCollection({
+  loader: pageFiles('whiskerfolk'),
+  schema: pageSchemas.whiskerfolk,
+});
+
+const anangkecms = defineCollection({
+  loader: pageFiles('anangkecms'),
+  schema: pageSchemas.anangkecms,
+});
+
+const zirqi = defineCollection({
+  loader: pageFiles('zirqi'),
+  schema: pageSchemas.zirqi,
+});
+
 const settings = defineCollection({
   loader: glob({
     pattern: 'settings.yml',
@@ -94,4 +109,7 @@ export const collections = {
   pages,
   settings,
   shared,
+  whiskerfolk,
+  anangkecms,
+  zirqi,
 };

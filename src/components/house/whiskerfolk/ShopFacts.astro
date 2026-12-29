@@ -1,35 +1,31 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { WHISKERFOLK_HELP } from "../../../config/brands.config";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["facts"];
 }
 
-const { locale } = Astro.props;
-const facts = ["range", "feel", "printing", "shipping", "promise", "shop"];
+const { title, paragraphs, lines } = Astro.props.content;
 ---
 
 <section class="alz-section alz-band">
   <div class="alz-wrap facts">
     <div class="facts__text alz-intro">
-      <h2 class="alz-title">{t(locale, "whiskerfolk.facts.title")}</h2>
-      {[1, 2].map((n) => <p>{t(locale, `whiskerfolk.facts.text${n}`)}</p>)}
+      <h2 class="alz-title">{title}</h2>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
     <dl class="alz-facts facts__list">
       {
-        facts.map((id) => (
+        lines.map(({ label, value, linkLabel }) => (
           <div>
-            <dt>{t(locale, `whiskerfolk.facts.${id}.name`)}</dt>
+            <dt>{label}</dt>
             <dd>
-              {t(locale, `whiskerfolk.facts.${id}.value`)}
-              {id === "shop" && (
+              {value}
+              {linkLabel && (
                 <>
                   {" "}
-                  <a href={WHISKERFOLK_HELP}>
-                    {t(locale, "whiskerfolk.facts.shop.help")}
-                  </a>
+                  <a href={WHISKERFOLK_HELP}>{linkLabel}</a>
                 </>
               )}
             </dd>

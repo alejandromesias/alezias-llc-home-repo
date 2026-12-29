@@ -1,47 +1,36 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"zirqi">["data"]["compare"];
 }
 
-const { locale } = Astro.props;
-const rows = ["speed", "upkeep", "custom", "ownership", "found"];
-const others = ["wix", "wordpress"];
+const { title, text, columns, rows } = Astro.props.content;
 ---
 
 <section class="alz-section">
   <div class="alz-wrap">
     <div class="alz-heading">
-      <h2 class="alz-title">{t(locale, "zirqi.compare.title")}</h2>
-      <p class="alz-intro">{t(locale, "zirqi.compare.text")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{text}</p>
     </div>
     <div class="alz-compare compare">
       <table>
         <thead>
           <tr>
             <td></td>
-            <th class="is-ours" scope="col">
-              {t(locale, "zirqi.compare.ours")}
-            </th>
-            {others.map((id) => (
-              <th scope="col">{t(locale, `zirqi.compare.${id}`)}</th>
-            ))}
+            <th class="is-ours" scope="col">{columns.ours}</th>
+            <th scope="col">{columns.wix}</th>
+            <th scope="col">{columns.wordpress}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr>
-              <th scope="row">{t(locale, `zirqi.compare.${row}.name`)}</th>
-              <td class="is-ours" data-label={t(locale, "zirqi.compare.ours")}>
-                {t(locale, `zirqi.compare.${row}.ours`)}
-              </td>
-              {others.map((id) => (
-                <td data-label={t(locale, `zirqi.compare.${id}`)}>
-                  {t(locale, `zirqi.compare.${row}.${id}`)}
-                </td>
-              ))}
+              <th scope="row">{row.name}</th>
+              <td class="is-ours" data-label={columns.ours}>{row.ours}</td>
+              <td data-label={columns.wix}>{row.wix}</td>
+              <td data-label={columns.wordpress}>{row.wordpress}</td>
             </tr>
           ))}
         </tbody>

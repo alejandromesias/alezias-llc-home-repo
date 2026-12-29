@@ -1,30 +1,26 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["making"];
 }
 
-const { locale } = Astro.props;
-const steps = ["watch", "draw", "print"];
+const { title, steps } = Astro.props.content;
 ---
 
 <section class="alz-section">
   <div class="alz-wrap">
     <div class="alz-steps">
       <div class="alz-steps__intro">
-        <h2 class="alz-title">{t(locale, "whiskerfolk.making.title")}</h2>
+        <h2 class="alz-title">{title}</h2>
       </div>
       <ol>
         {
-          steps.map((id) => (
+          steps.map((step) => (
             <li>
               <span class="alz-steps__line" />
-              <h3 class="alz-item-title">
-                {t(locale, `whiskerfolk.making.${id}.title`)}
-              </h3>
-              <p>{t(locale, `whiskerfolk.making.${id}.text`)}</p>
+              <h3 class="alz-item-title">{step.title}</h3>
+              <p>{step.text}</p>
             </li>
           ))
         }

@@ -1,7 +1,8 @@
 /** Every page file exists in every language, in the same shape, and its form has words for every field. */
+
+import type { SchemaContext } from 'astro:content';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, i18nConfig } from '../config/i18n.config';
@@ -21,7 +22,8 @@ const read = (file: string): unknown =>
 
 /** Values that decide what a page shows or where it leads, so no language may differ in them. */
 function fixed(key: string, value: string): string | undefined {
-  if (key === 'brand' || key === 'companyFact') return value;
+  // A collection's address in the store decides where its link leads.
+  if (key === 'brand' || key === 'companyFact' || key === 'slug') return value;
   // The same picture, written from a folder one level deeper.
   if (key === 'src') return value.slice(value.lastIndexOf('/') + 1);
   // A section of the page. A full address may lead elsewhere in another language.
@@ -30,6 +32,8 @@ function fixed(key: string, value: string): string | undefined {
 
 /** The keys, list lengths and kinds of value of a file, without the words. */
 function shape(value: unknown, key = ''): unknown {
+  // The example chat stays in Spanish on every page.
+  if (key === 'chat') return value;
   if (Array.isArray(value)) return value.map((inner) => shape(inner));
   if (typeof value === 'string') return fixed(key, value) ?? 'string';
   if (typeof value !== 'object' || value === null) return typeof value;
@@ -96,6 +100,7 @@ describe('page content', () => {
       companyFact: 'email',
       src: '../../a.svg',
       href: '#contact',
+      chat: { reply: 'Sí' },
     };
 
     for (const [key, changed] of Object.entries({
@@ -103,6 +108,7 @@ describe('page content', () => {
       companyFact: 'phone',
       src: '../../../b.svg',
       href: '#contacto',
+      chat: { reply: 'Yes' },
     })) {
       expect(shape({ ...whole, [key]: changed }), key).not.toEqual(
         shape(whole),

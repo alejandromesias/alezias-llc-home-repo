@@ -1,7 +1,16 @@
 /** The form of every collection of page files, by the name of the collection. */
+import { anangkecmsSchema } from './anangkecms';
 import { homeSchema } from './home';
 import { sharedSchema } from './shared';
+import { whiskerfolkSchema } from './whiskerfolk';
+import { zirqiSchema } from './zirqi';
 
-export const pageSchemas = { home: homeSchema, shared: sharedSchema };
+export const pageSchemas = {
+  home: homeSchema,
+  shared: sharedSchema,
+  whiskerfolk: whiskerfolkSchema,
+  anangkecms: anangkecmsSchema,
+  zirqi: zirqiSchema,
+};
 
 export type PageCollection = keyof typeof pageSchemas;

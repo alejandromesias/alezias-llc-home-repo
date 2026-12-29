@@ -1,32 +1,30 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import calico from "../../../assets/whiskerfolk/whiskerfolk-calico-w.jpg";
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"whiskerfolk">["data"]["story"];
 }
 
-const { locale } = Astro.props;
+const { seller, picture, title, paragraphs, signature } = Astro.props.content;
 ---
 
 <section class="alz-section story">
   {/* Who sells the shirts, said before the story and not inside its voice. */}
   <p class="alz-wrap alz-small story__seller">
-    {t(locale, "whiskerfolk.hero.seller")}
+    {seller}
   </p>
   <div class="alz-wrap story__in">
     <Image
       class="story__picture alz-peek"
-      src={calico}
+      src={picture.src}
       width={480}
-      alt={t(locale, "whiskerfolk.story.picture")}
+      alt={picture.alt}
     />
     <div class="story__text alz-intro">
-      <h2 class="alz-title">{t(locale, "whiskerfolk.story.title")}</h2>
-      {[1, 2, 3].map((n) => <p>{t(locale, `whiskerfolk.story.text${n}`)}</p>)}
-      <p class="story__name">Alex</p>
+      <h2 class="alz-title">{title}</h2>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="story__name">{signature}</p>
     </div>
   </div>
 </section>

@@ -1,18 +1,21 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import home from "../../../assets/zirqi/madrugal-home.jpg";
-import { ZIRQI_DEMO } from "../../../config/brands.config";
+import { BRAND_FACTS, ZIRQI_DEMO } from "../../../config/brands.config";
 import { siteConfig } from "../../../config/site.config";
-import { t } from "../../../i18n/ui";
 import type { Locale } from "../../../lib/site-config";
 import ArrowOut from "../ArrowOut.astro";
 import StatusLabel from "../StatusLabel.astro";
 
 export interface Props {
+  content: CollectionEntry<"zirqi">["data"]["hero"];
   locale: Locale;
+  writeLabel: CollectionEntry<"zirqi">["data"]["writeLabel"];
 }
 
-const { locale } = Astro.props;
+const { content, locale, writeLabel } = Astro.props;
+const { title, lead, demoLabel, picture, caption } = content;
+const address = new URL(ZIRQI_DEMO).host;
 
 /* A quiet awning: folds with the slope of the logo, in two close greens. */
 const folds = Array.from({ length: 20 }, (_, index) => index * 132);
@@ -26,37 +29,37 @@ const folds = Array.from({ length: 20 }, (_, index) => index * 132);
   </svg>
   <div class="alz-wrap alz-hero__in">
     <div class="alz-hero__text opening__text">
-      <h1 class="alz-page">{t(locale, "zirqi.hero.title")}</h1>
-      <p class="alz-intro">{t(locale, "zirqi.hero.lead")}</p>
+      <h1 class="alz-page">{title}</h1>
+      <p class="alz-intro">{lead}</p>
       <div class="alz-actions opening__actions">
         <a class="alz-btn alz-btn--accent" href={ZIRQI_DEMO}>
-          {t(locale, "zirqi.hero.demo")}
+          {demoLabel}
           <ArrowOut />
         </a>
         <a
           class="alz-btn alz-btn--ghost"
           href={`mailto:${siteConfig.email}?subject=Zirqi`}
         >
-          {t(locale, "zirqi.write")}
+          {writeLabel}
         </a>
-        <StatusLabel locale={locale} status="opening" />
+        <StatusLabel locale={locale} status={BRAND_FACTS.zirqi.status} />
       </div>
     </div>
     <div class="alz-hero__picture opening__picture">
       <figure>
         <div class="alz-browser">
-          <div class="alz-browser__address">madrugal.zirqi.com</div>
+          <div class="alz-browser__address">{address}</div>
           <Image
-            src={home}
+            src={picture.src}
             width={1280}
             sizes="(max-width: 960px) 92vw, 620px"
-            alt={t(locale, "zirqi.hero.picture")}
+            alt={picture.alt}
             loading="eager"
             fetchpriority="high"
           />
         </div>
         <figcaption class="alz-caption">
-          {t(locale, "zirqi.hero.caption")}
+          {caption}
         </figcaption>
       </figure>
     </div>

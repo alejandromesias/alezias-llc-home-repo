@@ -24,6 +24,35 @@ export function list<T extends z.ZodType>(
   return z.array(item).min(1).meta({ title, description });
 }
 
+/** The title and the search summary of a page. */
+export function pageMeta() {
+  return z
+    .strictObject({
+      title: text(
+        'Page title',
+        'Shown in the browser tab and as the headline in search results.',
+      ),
+      description: text(
+        'Page summary',
+        'One or two sentences shown under the title in search results and shared links.',
+      ),
+    })
+    .meta({
+      title: 'Search and sharing',
+      description: 'How the page appears outside the site.',
+    });
+}
+
+/** A short block with a heading and a text, such as a card or a step. */
+export function block(title: string, description: string) {
+  return z
+    .strictObject({
+      title: text('Heading', 'The heading of the block.'),
+      text: text('Text', 'What the block says, in a sentence or two.'),
+    })
+    .meta({ title, description });
+}
+
 /** One of the three brands. Its name, page, status and outside address stay with the site. */
 export function brand() {
   return z

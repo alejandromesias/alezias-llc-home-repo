@@ -1,19 +1,18 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"anangkecms">["data"]["states"];
 }
 
-const { locale } = Astro.props;
+const { title, draft, saved, published } = Astro.props.content;
 const sheet = "M2 24h84v102H2z";
 const lines = "M18 52h40M18 72h52M18 92h30";
 ---
 
 <section class="alz-section">
   <div class="alz-wrap">
-    <h2 class="alz-title">{t(locale, "anangkecms.states.title")}</h2>
+    <h2 class="alz-title">{title}</h2>
     <ol class="states">
       <li>
         <svg viewBox="0 0 380 150" aria-hidden="true">
@@ -21,10 +20,8 @@ const lines = "M18 52h40M18 72h52M18 92h30";
           <path class="writing" d={lines}></path>
           <path class="track" stroke-dasharray="8 7" d="M108 75H380"></path>
         </svg>
-        <h3 class="alz-item-title">
-          {t(locale, "anangkecms.states.draft.title")}
-        </h3>
-        <p>{t(locale, "anangkecms.states.draft.text")}</p>
+        <h3 class="alz-item-title">{draft.title}</h3>
+        <p>{draft.text}</p>
       </li>
       <li>
         <svg viewBox="0 0 380 150" aria-hidden="true">
@@ -32,10 +29,8 @@ const lines = "M18 52h40M18 72h52M18 92h30";
           <path class="writing" d={lines}></path>
           <path class="track track--fill" d="M86 75H380"></path>
         </svg>
-        <h3 class="alz-item-title">
-          {t(locale, "anangkecms.states.saved.title")}
-        </h3>
-        <p>{t(locale, "anangkecms.states.saved.text")}</p>
+        <h3 class="alz-item-title">{saved.title}</h3>
+        <p>{saved.text}</p>
       </li>
       <li>
         <svg viewBox="0 0 380 150" aria-hidden="true">
@@ -47,10 +42,8 @@ const lines = "M18 52h40M18 72h52M18 92h30";
             <path d="M180 75l7 8 13-15"></path>
           </g>
         </svg>
-        <h3 class="alz-item-title">
-          {t(locale, "anangkecms.states.published.title")}
-        </h3>
-        <p>{t(locale, "anangkecms.states.published.text")}</p>
+        <h3 class="alz-item-title">{published.title}</h3>
+        <p>{published.text}</p>
       </li>
     </ol>
   </div>

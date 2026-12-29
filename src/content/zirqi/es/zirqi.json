@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Zirqi, de Alezias: tiendas en línea con pedidos por WhatsApp",
+    "description": "Zirqi construye tiendas en línea para negocios del Ecuador que ya venden por chat. El cliente elige por su cuenta y el pedido llega por WhatsApp."
+  },
+  "writeLabel": "Escribir a Zirqi",
+  "hero": {
+    "title": "Su tienda, abierta toda la noche, con pedidos por WhatsApp",
+    "lead": "Zirqi construye tiendas en línea para negocios del Ecuador que ya venden por chat. El cliente explora y elige por su cuenta. Usted recibe el pedido ya escrito y confirma con el cliente el stock, el pago y la entrega.",
+    "demoLabel": "Abrir la tienda de ejemplo",
+    "picture": {
+      "src": "../../../assets/zirqi/madrugal-home.jpg",
+      "alt": "Página de inicio de Madrugal, la tienda de café de ejemplo"
+    },
+    "caption": "Madrugal es una marca de café que inventamos para mostrar lo que puede hacer una tienda de Zirqi."
+  },
+  "order": {
+    "title": "El cliente elige, usted conserva la conversación",
+    "steps": [
+      {
+        "title": "Explora",
+        "text": "Cada producto tiene su foto, opciones, precio y un enlace propio para compartir. Se abre en el celular, sin descargar una aplicación.",
+        "picture": {
+          "src": "../../../assets/zirqi/madrugal-products.jpg",
+          "alt": "Dos cafés en la tienda de ejemplo, con fotos, número de tamaños y precios"
+        }
+      },
+      {
+        "title": "Arma el carrito",
+        "text": "El total y lo que falta para el envío gratis están siempre a la vista.",
+        "picture": {
+          "src": "../../../assets/zirqi/madrugal-cart.jpg",
+          "alt": "Carrito de la tienda de ejemplo con una funda de café, el total y un botón para enviar el pedido por WhatsApp"
+        }
+      }
+    ],
+    "send": {
+      "title": "Lo envía por WhatsApp",
+      "text": "El pedido llega ya escrito. El pago y la entrega siguen funcionando como siempre.",
+      "chat": {
+        "greeting": "¡Hola Madrugal! Quiero hacer este pedido:",
+        "item": "1 × Loja (250 g)",
+        "price": "$9.50",
+        "total": "Total: $9.50",
+        "reply": "¡Hola! Sí tenemos. ¿A qué dirección lo enviamos?"
+      }
+    },
+    "later": "Empiece con pedidos por WhatsApp. Cuando quiera un botón de pago como Payphone o Deuna, o una plataforma como Shopify, lo conectamos y la tienda que sus clientes ya conocen sigue igual."
+  },
+  "found": {
+    "title": "Que nuevos clientes puedan encontrarlo",
+    "text": "En las redes, un algoritmo decide quién lo ve. Una tienda propia es una dirección que Google, Maps y los asistentes de IA pueden leer, enlazar y recomendar.",
+    "ways": [
+      {
+        "title": "SEO, para aparecer en Google",
+        "text": "Completamos su perfil de empresa con ubicación, horarios, productos y enlace a la tienda, y preparamos cada página para que Google entienda qué vende y dónde."
+      },
+      {
+        "title": "AEO, para ser la respuesta",
+        "text": "Cada vez más personas le preguntan a un asistente como ChatGPT en lugar de buscar. Organizamos la información de la tienda para que un asistente la entienda y pueda recomendarla."
+      }
+    ],
+    "honest": "La visibilidad se construye poco a poco y también depende de la competencia. Nadie puede garantizar con honestidad una posición en Google ni la recomendación de una IA."
+  },
+  "compare": {
+    "title": "¿Por qué no Wix o WordPress?",
+    "text": "Los dos funcionan, y para algunos negocios bastan. Nuestras tiendas se construyen con Astro y se publican como páginas ya listas, sin base de datos ni plugins que mantener.",
+    "columns": {
+      "ours": "Su tienda con Zirqi",
+      "wix": "Wix y similares",
+      "wordpress": "WordPress"
+    },
+    "rows": [
+      {
+        "name": "Velocidad en celular",
+        "ours": "Páginas preparadas de antemano",
+        "wix": "Media, carga código de la plataforma",
+        "wordpress": "Depende de plugins y hosting"
+      },
+      {
+        "name": "Seguridad y mantenimiento",
+        "ours": "Sin base de datos ni plugins que actualizar",
+        "wix": "Lo maneja la plataforma",
+        "wordpress": "Actualizaciones constantes"
+      },
+      {
+        "name": "Personalización",
+        "ours": "Secciones hechas para su catálogo",
+        "wix": "Limitada a sus plantillas",
+        "wordpress": "Amplia, con plugins"
+      },
+      {
+        "name": "Propiedad",
+        "ours": "Código, dominio y cuentas a su nombre",
+        "wix": "No se puede llevar el sitio",
+        "wordpress": "Suya, si tiene los accesos"
+      },
+      {
+        "name": "Google, Maps e IA",
+        "ours": "Configuración incluida, sin prometer posiciones",
+        "wix": "Por su cuenta",
+        "wordpress": "Por su cuenta o con agencia"
+      }
+    ]
+  },
+  "included": {
+    "title": "Qué incluye, sin letra pequeña",
+    "open": {
+      "title": "Para abrir la tienda, unas dos semanas desde que tengamos su catálogo, precios y fotos",
+      "items": [
+        "Una tienda diseñada alrededor de sus productos, su marca y su forma de vender",
+        "Revisión conjunta del catálogo, precios, textos y fotografías",
+        "Publicación en su propio dominio, que le ayudamos a comprar, o en una dirección gratuita de zirqi.com para empezar",
+        "Configuración inicial de su perfil de Google, Search Console, Analytics y píxeles",
+        "Entrega de accesos y una breve capacitación"
+      ]
+    },
+    "monthly": {
+      "title": "Cada mes",
+      "items": [
+        "Alojamiento, mantenimiento técnico y respaldos",
+        "Hasta 4 horas de ajustes de diseño y funcionalidad",
+        "Un resumen de visitas e intentos de pedido",
+        "Una mejora concreta para aparecer en Google y en la IA",
+        "Una publicación en su perfil de Google, y sus datos revisados en Google, Bing y Apple Maps"
+      ]
+    },
+    "leave": "Puede cancelar cuando quiera, sin penalidad. La tienda, el código fuente, el dominio y las cuentas quedan bajo su control. Si usa una dirección gratuita zirqi.com, esa dirección se queda con Zirqi."
+  },
+  "start": {
+    "title": "¿Vende en Ecuador? Envíenos su catálogo",
+    "text": "Una carpeta de fotos o una página de Instagram bastan para empezar. En 15 minutos podemos recorrer la tienda de ejemplo y conversar sobre la suya, sin compromiso.",
+    "owner": {
+      "title": "¿Quién está detrás de Zirqi?",
+      "text": "Soy Alejandro Mesías, desarrollador de software con experiencia en empresas internacionales. Zirqi está recibiendo sus primeros proyectos, así que usted trata directamente conmigo."
+    }
+  }
+}
