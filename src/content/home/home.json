@@ -7,7 +7,7 @@
     "before": "We build",
     "room": "online stores",
     "after": "and the tools behind them",
-    "lead": "is registered in Wyoming and operates in Ecuador. We build online stores for businesses, develop an open-source website editor and run Whiskerfolk, our illustrated T-shirt brand.",
+    "lead": "sells illustrated T-shirts online as Whiskerfolk, printed to order in the US. We also build online stores for businesses and develop an open-source website editor. We’re registered in Wyoming and operate in Ecuador.",
     "brandsAction": {
       "label": "See our work",
       "href": "#brands"
@@ -73,8 +73,8 @@
     }
   ],
   "services": {
-    "title": "What it takes to open a store and keep it open",
-    "intro": "Usually that means three providers, three passwords and you in the middle, passing messages. Here it is one conversation, from the first sketch to the hundredth order.",
+    "title": "Opening your store and keeping it running",
+    "intro": "This often takes three providers, and you end up carrying messages between them. With us, you have a single contact, from the first sketch to your hundredth order.",
     "cards": [
       {
         "title": "Build the store",
@@ -136,7 +136,7 @@
       },
       {
         "label": "Operations",
-        "value": "Ecuador"
+        "value": "Quito, Ecuador"
       },
       {
         "label": "Founder",
