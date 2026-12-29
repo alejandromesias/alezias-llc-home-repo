@@ -428,12 +428,28 @@ function unmarkedLinksInText(): string[] {
   return plain;
 }
 
+/** Open a listed page and check that it is there: a path that stops existing would measure the 404 page instead. */
+async function open(page: Page, path: string): Promise<void> {
+  const response = await page.goto(path);
+  expect(response?.status(), path).toBe(200);
+}
+
+test('the list of pages matches the sitemap and the two 404 pages', async ({
+  request,
+}) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  const published = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1] ?? '').pathname,
+  );
+  expect([...PAGES].sort()).toEqual([...published, '/404', '/es/404'].sort());
+});
+
 test.describe('colour contrast', () => {
   for (const path of PAGES) {
     test(`text, icons and fields keep their contrast on ${path}`, async ({
       page,
     }) => {
-      await page.goto(path);
+      await open(page, path);
       await settle(page);
       const drawn = await page.evaluate(drawnOnPage);
       expect(problemsOf(drawn)).toEqual([]);
@@ -444,7 +460,7 @@ test.describe('colour contrast', () => {
     test(`the four brand themes keep their contrast on ${path}`, async ({
       page,
     }) => {
-      await page.goto(path);
+      await open(page, path);
       await settle(page);
       const problems: Record<string, string[]> = {};
       for (const theme of THEMES) {
@@ -470,7 +486,7 @@ test.describe('keyboard focus', () => {
     test(`every stop of the keyboard path shows a focus ring on ${path}`, async ({
       page,
     }) => {
-      await page.goto(path);
+      await open(page, path);
       await settle(page);
       const problems: string[] = [];
       let stops = 0;
@@ -501,6 +517,10 @@ test.describe('keyboard focus', () => {
         if (stop.text) problems.push(...problemsOf([stop.text]));
       }
       expect(stops).toBeGreaterThan(1);
+      // Reaching the limit would leave the rest of the path unchecked
+      expect(stops, 'the keyboard path is longer than the limit').toBeLessThan(
+        90,
+      );
       expect(problems).toEqual([]);
     });
   }
@@ -518,7 +538,7 @@ test.describe('touch screen', () => {
   }) => {
     const small: string[] = [];
     for (const path of PAGES) {
-      await page.goto(path);
+      await open(page, path);
       small.push(
         ...(await page.evaluate(smallControls)).map(
           (item) => `${path}: ${item}`,
@@ -535,7 +555,7 @@ test.describe('narrow screen', () => {
   test('no page scrolls sideways at 320px', async ({ page }) => {
     const wide: string[] = [];
     for (const path of PAGES) {
-      await page.goto(path);
+      await open(page, path);
       const extra = await page.evaluate(
         () =>
           document.documentElement.scrollWidth -
@@ -555,7 +575,7 @@ test.describe('reduced motion', () => {
   }) => {
     const moving: string[] = [];
     for (const path of PAGES) {
-      await page.goto(path);
+      await open(page, path);
       await page.evaluate(() =>
         window.scrollTo(0, document.documentElement.scrollHeight),
       );
@@ -590,7 +610,7 @@ test.describe('color is not the only sign', () => {
   }) => {
     const plain: string[] = [];
     for (const path of PAGES) {
-      await page.goto(path);
+      await open(page, path);
       plain.push(
         ...(await page.evaluate(unmarkedLinksInText)).map(
           (item) => `${path}: ${item}`,
