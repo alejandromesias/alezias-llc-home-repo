@@ -8,11 +8,17 @@ import { type PageCollection, pageSchemas } from './content/schemas';
 // Locale codes come from src/config/i18n.config.ts.
 const localeSchema = z.enum(i18nConfig.locales);
 
+// No collection sets `generateId`: with it the content editor can only show the files, not save, create or delete
+// them. Without it a `slug` written in a file would replace its id, language folder included, so no file has one.
+
+// The content editor writes a date back as text in quotes, so dates are read from text too. The floor refuses a
+// blank one, which would otherwise be read as 1970.
+const date = z.coerce.date().min(new Date('2000-01-01'));
+
 const blog = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
     base: './src/content/blog',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   // A post and its translation have the same file name: a-post.mdx and es/a-post.mdx.
   schema: ({ image }) =>
@@ -20,8 +26,8 @@ const blog = defineCollection({
       title: z.string(),
       description: z.string(),
       locale: localeSchema,
-      publishDate: z.date(),
-      updatedAt: z.date().optional(),
+      publishDate: date,
+      updatedAt: date.optional(),
       draft: z.boolean().default(false),
       author: z.string(),
       /** Gives the post its colors. */
@@ -38,19 +44,14 @@ const blog = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({
-    pattern: '**/*.md',
-    base: './src/content/pages',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     locale: localeSchema,
-    slug: z.string(),
     title: z.string(),
     description: z.string(),
     isLegal: z.boolean().default(false),
     /** The day a legal page starts to apply. Without it the page says that it is a draft. */
-    effectiveDate: z.date().optional(),
+    effectiveDate: date.optional(),
     order: z.number().default(0),
     translationKey: z.string().optional(),
   }),
@@ -58,11 +59,7 @@ const pages = defineCollection({
 
 // A page file and its translation have the same name: home.json and es/home.json.
 const pageFiles = (collection: PageCollection) =>
-  glob({
-    pattern: '**/*.json',
-    base: `./src/content/${collection}`,
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  });
+  glob({ pattern: '**/*.json', base: `./src/content/${collection}` });
 
 const home = defineCollection({
   loader: pageFiles('home'),
@@ -100,11 +97,7 @@ const notFound = defineCollection({
 });
 
 const settings = defineCollection({
-  loader: glob({
-    pattern: 'settings.yml',
-    base: './src/content',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
+  loader: glob({ pattern: 'settings.yml', base: './src/content' }),
   schema: z.object({
     analyticsProvider: z.enum(['none', 'gtm', 'umami']).default('none'),
     gtmId: z.string().optional(),

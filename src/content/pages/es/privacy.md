@@ -1,6 +1,5 @@
 ---
 locale: es
-slug: privacy
 title: Política de privacidad
 description: Qué recopila alezias.com, para qué y cómo consultarlo. Sin formularios, sin publicidad y sin rastreo.
 isLegal: true

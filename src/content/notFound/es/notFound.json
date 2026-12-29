@@ -9,7 +9,7 @@
     "room": "habitación"
   },
   "lead": "La página que busca cambió de lugar o nunca existió. Si escribió la dirección, revise que no tenga un error.",
-  "home": "Ir a la página de inicio",
+  "homeLabel": "Ir a la página de inicio",
   "write": "Escríbanos",
   "rooms": "Las habitaciones de la casa"
 }

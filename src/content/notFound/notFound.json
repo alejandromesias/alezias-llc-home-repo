@@ -9,7 +9,7 @@
     "room": "room"
   },
   "lead": "The page you are looking for has moved or never existed. If you typed the address, look for a typo.",
-  "home": "Go to the home page",
+  "homeLabel": "Go to the home page",
   "write": "Write to us",
   "rooms": "The rooms of the house"
 }

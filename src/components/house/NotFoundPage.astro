@@ -13,7 +13,7 @@ export interface Props {
 }
 
 const { locale } = Astro.props;
-const { meta, label, heading, lead, home, write } = await getPageContent(
+const { meta, label, heading, lead, homeLabel, write } = await getPageContent(
   "notFound",
   locale,
 );
@@ -37,7 +37,7 @@ const { meta, label, heading, lead, home, write } = await getPageContent(
         <p class="alz-lead">{lead}</p>
         <div class="alz-actions">
           <a class="alz-btn" href={resolveRoute(locale, "/")}>
-            {home}
+            {homeLabel}
             <Arrow />
           </a>
           <a

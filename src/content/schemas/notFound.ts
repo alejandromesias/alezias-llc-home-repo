@@ -25,7 +25,7 @@ export const notFoundSchema = () =>
         description: 'The main heading. Its last word is boxed.',
       }),
     lead: text('Introduction', 'The paragraph under the heading.'),
-    home: text(
+    homeLabel: text(
       'Home button',
       'The words on the button that leads to the home page.',
     ),

@@ -42,6 +42,7 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 - `src/components/house` → `src/layouts/HouseLayout.astro` → `src/pages`: the page components, their shell and the routes.
 - `src/i18n/`: the interface labels in both languages (navigation, buttons, consent banner, footer).
 - `src/lib/`: the logic (SEO, blog, consent, movement), tested next to each module.
+- `anangke.json`: what [AnangkeCMS](https://github.com/alezias/AnangkeCMS) needs to know to open the site. A new page file needs its address there, in both languages; a test fails until it has one. A blog post needs none, but the editor opens its page from the list of documents only when it has one.
 
 ## Credits
 
