@@ -52,10 +52,29 @@ const order = (image: SchemaContext['image']) =>
         'Steps',
         'The steps with a screenshot, in the order they happen.',
       ),
-      send: block(
-        'Last step',
-        'The step after the screenshots, when the order is sent. Its chat picture stays on the page.',
-      ),
+      send: z
+        .strictObject({
+          title: text('Heading', 'The heading of the step.'),
+          text: text('Text', 'What the step says, in a sentence or two.'),
+          chat: z
+            .strictObject({
+              greeting: text('Greeting', 'How the order message starts.'),
+              item: text('Product line', 'What the customer orders.'),
+              price: text('Price line', 'The price of the product.'),
+              total: text('Total line', 'The total, shown in bold.'),
+              reply: text('Answer', 'What the store answers.'),
+            })
+            .meta({
+              title: 'Example chat',
+              description:
+                'The messages in the drawing of a chat. The demo store is in Spanish, so write them in Spanish in both languages.',
+            }),
+        })
+        .meta({
+          title: 'Last step',
+          description:
+            'The step after the screenshots, when the order is sent.',
+        }),
       later: text(
         'Text',
         'What comes later, when the store needs a payment button or a platform.',

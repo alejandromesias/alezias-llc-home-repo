@@ -36,7 +36,14 @@
     ],
     "send": {
       "title": "Lo envía por WhatsApp",
-      "text": "El pedido llega ya escrito. El pago y la entrega siguen funcionando como siempre."
+      "text": "El pedido llega ya escrito. El pago y la entrega siguen funcionando como siempre.",
+      "chat": {
+        "greeting": "¡Hola Madrugal! Quiero hacer este pedido:",
+        "item": "1 × Loja (250 g)",
+        "price": "$9.50",
+        "total": "Total: $9.50",
+        "reply": "¡Hola! Sí tenemos. ¿A qué dirección lo enviamos?"
+      }
     },
     "later": "Empiece con pedidos por WhatsApp. Cuando quiera un botón de pago como Payphone o Deuna, o una plataforma como Shopify, lo conectamos y la tienda que sus clientes ya conocen sigue igual."
   },

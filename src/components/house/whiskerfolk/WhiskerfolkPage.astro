@@ -1,6 +1,5 @@
 ---
 /** The Whiskerfolk page. Every language renders this one component, with its own content file. */
-import shareImage from "../../../assets/whiskerfolk/whiskerfolk-share-image.jpg";
 import HouseLayout from "../../../layouts/HouseLayout.astro";
 import { getPageContent } from "../../../lib/page-content";
 import type { Locale } from "../../../lib/site-config";
@@ -27,7 +26,7 @@ const page = await getPageContent("whiskerfolk", locale);
   locale={locale}
   path="/whiskerfolk"
   theme="whiskerfolk"
-  shareImage={shareImage}
+  shareImage={page.identity.share.picture.src}
 >
   <WhiskerfolkHero content={page.hero} />
   <Story content={page.story} />

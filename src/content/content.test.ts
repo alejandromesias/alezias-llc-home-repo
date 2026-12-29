@@ -1,7 +1,8 @@
 /** Every page file exists in every language, in the same shape, and its form has words for every field. */
+
+import type { SchemaContext } from 'astro:content';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import { defaultLocale, i18nConfig } from '../config/i18n.config';

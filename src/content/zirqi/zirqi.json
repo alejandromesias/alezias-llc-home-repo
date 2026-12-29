@@ -36,7 +36,14 @@
     ],
     "send": {
       "title": "Send it by WhatsApp",
-      "text": "The order arrives written out. Payment and delivery work the way they always have."
+      "text": "The order arrives written out. Payment and delivery work the way they always have.",
+      "chat": {
+        "greeting": "¡Hola Madrugal! Quiero hacer este pedido:",
+        "item": "1 × Loja (250 g)",
+        "price": "$9.50",
+        "total": "Total: $9.50",
+        "reply": "¡Hola! Sí tenemos. ¿A qué dirección lo enviamos?"
+      }
     },
     "later": "Start with orders on WhatsApp. When you want a payment button such as Payphone or Deuna, or a platform such as Shopify, we connect it and the store your customers know stays the same."
   },

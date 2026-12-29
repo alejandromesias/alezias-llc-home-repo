@@ -32,16 +32,16 @@ const { title, steps, send, later } = Astro.props.content;
           {/* The demo store is in Spanish, so its messages stay in Spanish on every page. */}
           <div class="alz-chat" lang="es">
             <p class="is-customer">
-              ¡Hola Madrugal! Quiero hacer este pedido:
+              {send.chat.greeting}
               <br />
-              <br />1 × Loja (250 g)
+              <br />{send.chat.item}
               <br />
-              $9.50
+              {send.chat.price}
               <br />
               <br />
-              <strong>Total: $9.50</strong>
+              <strong>{send.chat.total}</strong>
             </p>
-            <p>¡Hola! Sí tenemos. ¿A qué dirección lo enviamos?</p>
+            <p>{send.chat.reply}</p>
           </div>
         </div>
         <h3 class="alz-item-title">{send.title}</h3>
