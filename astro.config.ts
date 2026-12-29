@@ -9,6 +9,8 @@ import localizedNotFound from './src/integrations/localized-not-found';
 
 export default defineConfig({
   site: siteConfig.url,
+  // Addresses have no trailing slash. The Worker serves them that way (wrangler.jsonc), and the sitemap follows.
+  trailingSlash: 'never',
   i18n: {
     defaultLocale: i18nConfig.defaultLocale,
     locales: [...i18nConfig.locales],

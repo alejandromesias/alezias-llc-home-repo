@@ -9,7 +9,7 @@ describe('getEquivalentPath', () => {
 
   it('maps the home page to the root of the target locale', () => {
     expect(getEquivalentPath('/es/', 'en')).toBe('/');
-    expect(getEquivalentPath('/', 'es')).toBe('/es/');
+    expect(getEquivalentPath('/', 'es')).toBe('/es');
   });
 
   it('keeps the content path of a post', () => {

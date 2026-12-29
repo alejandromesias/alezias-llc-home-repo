@@ -17,12 +17,12 @@ const SCREENS = [
 
 const PAGES = [
   '/',
-  '/es/',
-  '/es/whiskerfolk/',
-  '/anangkecms/',
-  '/zirqi/',
-  '/es/zirqi/',
-  '/es/anangkecms/',
+  '/es',
+  '/es/whiskerfolk',
+  '/anangkecms',
+  '/zirqi',
+  '/es/zirqi',
+  '/es/anangkecms',
   '/es/404.html',
 ];
 
@@ -59,7 +59,7 @@ test.describe('page openings', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto('/es/zirqi/');
+    await page.goto('/es/zirqi');
     const shot = await page.locator('.alz-hero img').boundingBox();
     const caption = await page.locator('.alz-hero figcaption').boundingBox();
     expect(shot?.height ?? 0).toBeGreaterThanOrEqual(64);
@@ -72,7 +72,7 @@ test.describe('page openings', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
-    await page.goto('/blog/store-that-ends-in-a-message/');
+    await page.goto('/blog/store-that-ends-in-a-message');
     await expect(page.getByText('In this post')).toBeInViewport();
   });
 });

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('AnangkeCMS page', () => {
   test('opens from the home page and keeps its language', async ({ page }) => {
-    await page.goto('/es/');
+    await page.goto('/es');
     await page.getByRole('link', { name: 'AnangkeCMS, en detalle' }).click();
     await expect(page).toHaveURL(/\/es\/anangkecms\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -17,7 +17,7 @@ test.describe('AnangkeCMS page', () => {
   test('says that it is in development and links to its code', async ({
     page,
   }) => {
-    await page.goto('/anangkecms/');
+    await page.goto('/anangkecms');
     await expect(
       page.locator('.alz-hero').getByText('In development'),
     ).toBeVisible();
@@ -30,7 +30,7 @@ test.describe('AnangkeCMS page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/anangkecms/');
+    await page.goto('/anangkecms');
     const published = page.locator('.published');
     const opacity = () =>
       published.evaluate((mark) => Number(getComputedStyle(mark).opacity));

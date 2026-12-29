@@ -5,10 +5,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   // A static site: Cloudflare serves the built files and runs no code of ours.
-  // An unknown address gets the closest 404.html, so /es/ has its own.
+  // An unknown address gets the closest 404.html, so /es has its own.
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // The address of a page has no trailing slash: /about/ redirects to /about, the form the sitemap and the links name.
+    "html_handling": "drop-trailing-slash"
   },
   // Branch builds publish a preview, and the command asks for this block.
   "previews": {}
