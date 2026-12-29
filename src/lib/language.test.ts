@@ -201,14 +201,20 @@ describe('redirectToSpanish', () => {
     expect(english.replace).not.toHaveBeenCalled();
   });
 
-  it('works when its source is printed into a page on its own', () => {
-    const printed = new Function(
-      `return (${redirectToSpanish.toString()})`,
-    )() as typeof redirectToSpanish;
-    const { win, replace } = visit({ languages: ['es-EC'], search: '?a=1' });
-    printed(win, LANGUAGE_STORAGE_KEY);
-    expect(replace).toHaveBeenCalledExactlyOnceWith('/es?a=1');
-  });
+  // Mutation testing adds calls to outer helpers to the source, so there is nothing to print on its own then.
+  const instrumented = redirectToSpanish.toString().includes('stryMutAct');
+
+  it.skipIf(instrumented)(
+    'works when its source is printed into a page on its own',
+    () => {
+      const printed = new Function(
+        `return (${redirectToSpanish.toString()})`,
+      )() as typeof redirectToSpanish;
+      const { win, replace } = visit({ languages: ['es-EC'], search: '?a=1' });
+      printed(win, LANGUAGE_STORAGE_KEY);
+      expect(replace).toHaveBeenCalledExactlyOnceWith('/es?a=1');
+    },
+  );
 });
 
 describe('rememberLanguageOnSwitch', () => {

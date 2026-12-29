@@ -1,30 +1,10 @@
+import { createHash } from 'node:crypto';
 import { expect, type Page, test } from '@playwright/test';
 
 /** The path and query and hash of the page now, as one string. */
 function addressOf(page: Page): string {
   const url = new URL(page.url());
   return `${url.pathname}${url.search}${url.hash}`;
-}
-
-/** Collects the content security policy violations the browser reports as console errors. */
-async function collectViolations(page: Page): Promise<string[]> {
-  const violations: string[] = [];
-  page.on('console', (message) => {
-    if (
-      message.type() === 'error' &&
-      /Content Security Policy/i.test(message.text())
-    ) {
-      violations.push(message.text());
-    }
-  });
-  await page.addInitScript(() => {
-    document.addEventListener('securitypolicyviolation', (event) => {
-      console.error(
-        `Content Security Policy violation: ${event.violatedDirective} blocked ${event.blockedURI || 'inline'}`,
-      );
-    });
-  });
-  return violations;
 }
 
 test.describe('Spanish browser', () => {
@@ -68,14 +48,6 @@ test.describe('Spanish browser', () => {
     expect(addressOf(page)).toBe('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
-
-  test('no content security policy violation is reported on the English home page', async ({
-    page,
-  }) => {
-    const violations = await collectViolations(page);
-    await page.goto('/', { waitUntil: 'networkidle' });
-    expect(violations).toEqual([]);
-  });
 });
 
 test.describe('English browser', () => {
@@ -86,12 +58,21 @@ test.describe('English browser', () => {
     expect(addressOf(page)).toBe('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
+});
 
-  test('no content security policy violation is reported on the English home page', async ({
-    page,
-  }) => {
-    const violations = await collectViolations(page);
-    await page.goto('/', { waitUntil: 'networkidle' });
-    expect(violations).toEqual([]);
-  });
+// The policy is written into the head after the script, so a browser would run it even with a wrong hash.
+test('the hash of the redirect is in the content security policy', async ({
+  request,
+}) => {
+  const html = await (await request.get('/')).text();
+  const script =
+    /<script>(\(function redirectToSpanish[\s\S]*?)<\/script>/.exec(html)?.[1];
+  expect(script).toBeDefined();
+  const hash = createHash('sha256')
+    .update(script ?? '')
+    .digest('base64');
+  const policy = /http-equiv="content-security-policy" content="([^"]*)"/.exec(
+    html,
+  )?.[1];
+  expect(policy).toContain(`'sha256-${hash}'`);
 });
