@@ -1,9 +1,7 @@
 import { type CollectionEntry, getEntry } from 'astro:content';
+import type { PageCollection } from '../content/schemas';
 import type { Locale } from './site-config';
 import { SITE_CONFIG } from './site-config';
-
-/** The collections with one file per language, each file named after its collection. */
-type PageCollection = 'home' | 'shared';
 
 /** The content of a page in one language. A missing file stops the build instead of publishing an empty page. */
 export async function getPageContent<C extends PageCollection>(

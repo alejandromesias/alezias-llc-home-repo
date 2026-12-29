@@ -7,7 +7,21 @@ import { z } from 'astro/zod';
 import { brandIds } from '../../config/brands.config';
 
 export function text(title: string, description: string) {
+  return z.string().min(1).meta({ title, description });
+}
+
+/** A text that a page can do without. */
+export function optionalText(title: string, description: string) {
   return z.string().meta({ title, description });
+}
+
+/** A list with at least one entry: an emptied list would publish a heading over nothing. */
+export function list<T extends z.ZodType>(
+  item: T,
+  title: string,
+  description: string,
+) {
+  return z.array(item).min(1).meta({ title, description });
 }
 
 /** One of the three brands. Its name, page, status and outside address stay with the site. */
@@ -24,12 +38,12 @@ export function picture(
   description: string,
 ) {
   return z
-    .object({
+    .strictObject({
       src: image().meta({
         title: 'Picture file',
         description: 'The picture to show.',
       }),
-      alt: text(
+      alt: optionalText(
         'Picture description',
         'Read aloud to people who cannot see the picture. Leave it empty if the picture is only decoration.',
       ),
