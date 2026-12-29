@@ -1,32 +1,28 @@
 ---
-import { t } from "../../../i18n/ui";
-import type { Locale } from "../../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"zirqi">["data"]["found"];
 }
 
-const { locale } = Astro.props;
-const ways = ["seo", "aeo"];
+const { title, text, ways, honest } = Astro.props.content;
 ---
 
 <section class="alz-section alz-tint">
   <div class="alz-wrap">
     <div class="alz-heading">
-      <h2 class="alz-title">{t(locale, "zirqi.found.title")}</h2>
-      <p class="alz-intro">{t(locale, "zirqi.found.text")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{text}</p>
     </div>
     <div class="alz-grid found__ways">
-      {ways.map((id) => (
+      {ways.map((way) => (
         <div class="alz-item">
-          <h3 class="alz-item-title">
-            {t(locale, `zirqi.found.${id}.title`)}
-          </h3>
-          <p>{t(locale, `zirqi.found.${id}.text`)}</p>
+          <h3 class="alz-item-title">{way.title}</h3>
+          <p>{way.text}</p>
         </div>
       ))}
     </div>
-    <p class="alz-small">{t(locale, "zirqi.found.honest")}</p>
+    <p class="alz-small">{honest}</p>
   </div>
 </section>
 

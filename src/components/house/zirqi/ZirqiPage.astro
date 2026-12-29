@@ -1,8 +1,7 @@
 ---
-/** The Zirqi page. Every language renders this one component, with its own strings. */
-import demoStore from "../../../assets/zirqi/madrugal-home.jpg";
-import { t } from "../../../i18n/ui";
+/** The Zirqi page. Every language renders this one component, with its own content file. */
 import HouseLayout from "../../../layouts/HouseLayout.astro";
+import { getPageContent } from "../../../lib/page-content";
 import type { Locale } from "../../../lib/site-config";
 import RoomLinks from "../RoomLinks.astro";
 import Compare from "./Compare.astro";
@@ -17,21 +16,26 @@ export interface Props {
 }
 
 const { locale } = Astro.props;
+const page = await getPageContent("zirqi", locale);
 ---
 
 <HouseLayout
-  title={t(locale, "zirqi.meta.title")}
-  description={t(locale, "zirqi.meta.description")}
+  title={page.meta.title}
+  description={page.meta.description}
   locale={locale}
   path="/zirqi"
   theme="zirqi"
-  shareImage={demoStore}
+  shareImage={page.hero.picture.src}
 >
-  <ZirqiHero locale={locale} />
-  <OrderSteps locale={locale} />
-  <Found locale={locale} />
-  <Compare locale={locale} />
-  <Included locale={locale} />
-  <StartBand locale={locale} />
+  <ZirqiHero
+    content={page.hero}
+    locale={locale}
+    writeLabel={page.writeLabel}
+  />
+  <OrderSteps content={page.order} />
+  <Found content={page.found} />
+  <Compare content={page.compare} />
+  <Included content={page.included} />
+  <StartBand content={page.start} writeLabel={page.writeLabel} />
   <RoomLinks locale={locale} current="zirqi" />
 </HouseLayout>

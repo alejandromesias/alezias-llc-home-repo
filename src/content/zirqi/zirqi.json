@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "Zirqi by Alezias: online stores with orders on WhatsApp",
+    "description": "Zirqi builds online stores for businesses in Ecuador that already sell by chat. Customers choose on their own, and the order arrives on WhatsApp."
+  },
+  "writeLabel": "Write to Zirqi",
+  "hero": {
+    "title": "Your store, open all night, with orders on WhatsApp",
+    "lead": "Zirqi builds online stores for businesses in Ecuador that already sell by chat. Customers browse and choose on their own. You get the order written out, and confirm stock, payment and delivery with the customer yourself.",
+    "demoLabel": "Open the demo store",
+    "picture": {
+      "src": "../../assets/zirqi/madrugal-home.jpg",
+      "alt": "Home page of the Madrugal demo coffee store, in Spanish"
+    },
+    "caption": "Madrugal is a coffee brand we made up to show what a Zirqi store can do."
+  },
+  "order": {
+    "title": "The customer does the choosing, the owner keeps the conversation",
+    "steps": [
+      {
+        "title": "Browse",
+        "text": "Every product has its photo, options, price and a link of its own to share. It opens on the phone, with no app to download.",
+        "picture": {
+          "src": "../../assets/zirqi/madrugal-products.jpg",
+          "alt": "Two coffees in the demo store, with photos, number of sizes and prices"
+        }
+      },
+      {
+        "title": "Fill the cart",
+        "text": "The total and the distance to free shipping are always in view.",
+        "picture": {
+          "src": "../../assets/zirqi/madrugal-cart.jpg",
+          "alt": "Cart in the demo store with one bag of coffee, the total and a button to send the order by WhatsApp"
+        }
+      }
+    ],
+    "send": {
+      "title": "Send it by WhatsApp",
+      "text": "The order arrives written out. Payment and delivery work the way they always have."
+    },
+    "later": "Start with orders on WhatsApp. When you want a payment button such as Payphone or Deuna, or a platform such as Shopify, we connect it and the store your customers know stays the same."
+  },
+  "found": {
+    "title": "So that new customers can find you",
+    "text": "On social media an algorithm decides who sees you. A store of your own is an address that Google, Maps and AI assistants can read, link and recommend.",
+    "ways": [
+      {
+        "title": "SEO, to appear on Google",
+        "text": "We complete your business profile with location, hours, products and a link to the store, and we prepare each page so Google understands what you sell and where."
+      },
+      {
+        "title": "AEO, to be the answer",
+        "text": "More and more people ask an assistant such as ChatGPT instead of searching. We organize the information of the store so an assistant can understand it and may recommend it."
+      }
+    ],
+    "honest": "Visibility is built little by little and depends on the competition too. Nobody can honestly guarantee a position on Google or a recommendation from an AI."
+  },
+  "compare": {
+    "title": "Why not Wix or WordPress?",
+    "text": "Both work, and for some businesses they are enough. Our stores are built with Astro and published as finished pages, with no database and no plugins to maintain.",
+    "columns": {
+      "ours": "Your store with Zirqi",
+      "wix": "Wix and similar",
+      "wordpress": "WordPress"
+    },
+    "rows": [
+      {
+        "name": "Speed on a phone",
+        "ours": "Pages are built in advance and sent ready",
+        "wix": "Average, it loads the platform’s code",
+        "wordpress": "Depends on plugins and hosting"
+      },
+      {
+        "name": "Security and upkeep",
+        "ours": "No database or plugins to update",
+        "wix": "Handled by the platform",
+        "wordpress": "Constant updates"
+      },
+      {
+        "name": "Customization",
+        "ours": "Sections made for your catalog",
+        "wix": "Within its templates",
+        "wordpress": "Wide, with plugins"
+      },
+      {
+        "name": "Ownership",
+        "ours": "Code, domain and accounts in your name",
+        "wix": "You cannot take the site with you",
+        "wordpress": "Yours, if you have the access"
+      },
+      {
+        "name": "Google, Maps and AI",
+        "ours": "Setup included, no ranking promised",
+        "wix": "On your own",
+        "wordpress": "On your own or with an agency"
+      }
+    ]
+  },
+  "included": {
+    "title": "What is included, in plain words",
+    "open": {
+      "title": "To open the store, about two weeks after we have your catalog, prices and photos",
+      "items": [
+        "A store designed around your products, your brand and the way you sell",
+        "A joint review of catalog, prices, texts and photos",
+        "Publication on your own domain, which we help you buy, or on a free zirqi.com address to start",
+        "First setup of your Google profile, Search Console, Analytics and ad pixels",
+        "Your access details and a short training"
+      ]
+    },
+    "monthly": {
+      "title": "Every month",
+      "items": [
+        "Hosting, technical care and backups",
+        "Up to 4 hours of design and function changes",
+        "A summary of visits and attempted orders",
+        "One concrete improvement to be found on Google and by AI",
+        "A post on your Google profile, and your details checked on Google, Bing and Apple Maps"
+      ]
+    },
+    "leave": "Cancel whenever you like, with no penalty. The store, the source code, the domain and the accounts stay under your control. A free zirqi.com address stays with Zirqi."
+  },
+  "start": {
+    "title": "Do you sell in Ecuador? Send us your catalog",
+    "text": "A folder of photos or an Instagram page is enough to start. In 15 minutes we can walk through the demo store and talk about yours, with no commitment.",
+    "owner": {
+      "title": "Who is behind Zirqi?",
+      "text": "I’m Alejandro Mesías, a software developer with experience at international companies. Zirqi is taking its first projects, so you deal with me directly."
+    }
+  }
+}
