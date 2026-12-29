@@ -19,7 +19,7 @@ const hero = (image: SchemaContext['image']) =>
           right: picture(
             image,
             'Right shirt',
-            'The shirt on the right. On narrow screens it overlaps the one on the left.',
+            'The shirt on the right. It overlaps the one on the left.',
           ),
         })
         .meta({
@@ -76,7 +76,10 @@ const collections = (image: SchemaContext['image']) =>
           .strictObject({
             slug: text(
               'Collection address',
-              'The end of the store address of this collection, the part after collections/.',
+              'The end of the store address of this collection, the part after collections/. Small letters, numbers and hyphens only.',
+            ).regex(
+              /^[a-z0-9]+(-[a-z0-9]+)*$/,
+              'Write only the part after collections/, such as cozy-cat-club.',
             ),
             name: text('Name', 'The name of the collection.'),
             text: text('Text', 'One line about the collection.'),
@@ -91,7 +94,7 @@ const collections = (image: SchemaContext['image']) =>
             description: 'One collection of the store.',
           }),
         'Collections',
-        'The collections in the order they show.',
+        'The collections in the order they show. The heading above and the shop details say how many there are: change them when you add or remove one.',
       ),
     })
     .meta({
@@ -121,7 +124,7 @@ const identity = (image: SchemaContext['image']) =>
       share: piece(
         image,
         'Share picture',
-        'The picture that travels with every shared link, with its caption.',
+        'The picture that shows when a link to this page is shared, with its caption.',
       ),
     })
     .meta({
@@ -170,7 +173,8 @@ const shop = z
   })
   .meta({
     title: 'Store band',
-    description: 'The last band of the page, with the button to the store.',
+    description:
+      'The band near the end of the page, with the button to the store.',
   });
 
 export const whiskerfolkSchema = ({ image }: SchemaContext) =>

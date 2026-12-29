@@ -15,7 +15,7 @@ const hero = (image: SchemaContext['image']) =>
       picture: picture(
         image,
         'Editor picture',
-        'A screenshot of the editor, shown beside the heading.',
+        'A screenshot of the editor, shown beside the heading. It is also the picture of a shared link.',
       ),
     })
     .meta({
@@ -46,7 +46,7 @@ const files = z
       'The paragraphs beside the cards, in order.',
     ),
     cards: list(
-      block('Card', 'One fact about where the files live.'),
+      block('Card', 'One thing the editor does with your files.'),
       'Cards',
       'The cards beside the paragraphs, in the order they show.',
     ),

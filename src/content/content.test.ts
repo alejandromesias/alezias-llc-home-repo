@@ -32,6 +32,8 @@ function fixed(key: string, value: string): string | undefined {
 
 /** The keys, list lengths and kinds of value of a file, without the words. */
 function shape(value: unknown, key = ''): unknown {
+  // The example chat stays in Spanish on every page.
+  if (key === 'chat') return value;
   if (Array.isArray(value)) return value.map((inner) => shape(inner));
   if (typeof value === 'string') return fixed(key, value) ?? 'string';
   if (typeof value !== 'object' || value === null) return typeof value;
@@ -98,6 +100,7 @@ describe('page content', () => {
       companyFact: 'email',
       src: '../../a.svg',
       href: '#contact',
+      chat: { reply: 'Sí' },
     };
 
     for (const [key, changed] of Object.entries({
@@ -105,6 +108,7 @@ describe('page content', () => {
       companyFact: 'phone',
       src: '../../../b.svg',
       href: '#contacto',
+      chat: { reply: 'Yes' },
     })) {
       expect(shape({ ...whole, [key]: changed }), key).not.toEqual(
         shape(whole),

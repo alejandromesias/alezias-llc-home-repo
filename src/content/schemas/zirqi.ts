@@ -15,7 +15,7 @@ const hero = (image: SchemaContext['image']) =>
       picture: picture(
         image,
         'Store picture',
-        'A screenshot of the demo store, shown in the browser frame beside the heading.',
+        'A screenshot of the demo store, shown in the browser frame beside the heading. It is also the picture of a shared link.',
       ),
       caption: text(
         'Caption',
@@ -76,7 +76,7 @@ const order = (image: SchemaContext['image']) =>
             'The step after the screenshots, when the order is sent.',
         }),
       later: text(
-        'Text',
+        'Later options',
         'What comes later, when the store needs a payment button or a platform.',
       ),
     })
@@ -171,7 +171,7 @@ const included = z
         description: 'What is included every month.',
       }),
     leave: text(
-      'Text',
+      'Cancelling',
       'How to cancel, and what stays under the customer’s control.',
     ),
   })
@@ -188,7 +188,7 @@ const start = z
   })
   .meta({
     title: 'Start band',
-    description: 'The last band of the page, with the way to write.',
+    description: 'The band near the end of the page, with the way to write.',
   });
 
 export const zirqiSchema = ({ image }: SchemaContext) =>
