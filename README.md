@@ -38,9 +38,9 @@ Open <http://localhost:4321>. The rules, commands and checks are in [docs/develo
 ## Where things are
 
 - `src/config/*.config.ts`: the site, brands, i18n, navigation and CSP settings, one source of truth each.
-- `src/content/`: the blog, the privacy policy and the analytics settings.
+- `src/content/`: the page text and pictures, one collection per page in both languages, plus the blog, the privacy policy and the analytics settings.
 - `src/components/house` → `src/layouts/HouseLayout.astro` → `src/pages`: the page components, their shell and the routes.
-- `src/i18n/`: the copy in both languages.
+- `src/i18n/`: the interface labels in both languages (navigation, buttons, consent banner, footer).
 - `src/lib/`: the logic (SEO, blog, consent, movement), tested next to each module.
 
 ## Credits
