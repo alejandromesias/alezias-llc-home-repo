@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/alezias/AnangkeCMS/main/docs/anangke.schema.json",
+  "version": 1,
+  "collections": {
+    "home": { "label": "Home page", "fixed": true },
+    "whiskerfolk": { "label": "Whiskerfolk page", "fixed": true },
+    "anangkecms": { "label": "AnangkeCMS page", "fixed": true },
+    "zirqi": { "label": "Zirqi page", "fixed": true },
+    "blogPage": { "label": "Blog page", "fixed": true },
+    "blog": {
+      "label": { "one": "Blog post", "many": "Blog posts", "new": "New post" }
+    },
+    "pages": {
+      "label": { "one": "Legal page", "many": "Legal pages" },
+      "fixed": true
+    },
+    "notFound": { "label": "Page not found", "fixed": true },
+    "shared": {
+      "label": "Shared by several pages",
+      "fixed": true,
+      "shared": true,
+      "permalink": false
+    },
+    "settings": {
+      "label": "Visitor statistics",
+      "fixed": true,
+      "shared": true,
+      "permalink": false
+    }
+  },
+  "pages": {
+    "/": "home/home",
+    "/es": "home/es/home",
+    "/whiskerfolk": "whiskerfolk/whiskerfolk",
+    "/es/whiskerfolk": "whiskerfolk/es/whiskerfolk",
+    "/anangkecms": "anangkecms/anangkecms",
+    "/es/anangkecms": "anangkecms/es/anangkecms",
+    "/zirqi": "zirqi/zirqi",
+    "/es/zirqi": "zirqi/es/zirqi",
+    "/blog": "blogPage/blogpage",
+    "/es/blog": "blogPage/es/blogpage",
+    "/blog/store-that-ends-in-a-message": "blog/store-that-ends-in-a-message",
+    "/es/blog/store-that-ends-in-a-message": "blog/es/store-that-ends-in-a-message",
+    "/privacy": "pages/privacy",
+    "/es/privacy": "pages/es/privacy",
+    "/404": "notFound/notfound",
+    "/es/404": "notFound/es/notfound"
+  }
+}

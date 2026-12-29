@@ -42,6 +42,11 @@ function shape(value: unknown, key = ''): unknown {
   );
 }
 
+// The settings of the content editor. It only warns about a name that matches nothing, so this does.
+const editor = JSON.parse(
+  readFileSync(`${root}../../anangke.json`, 'utf8'),
+) as { pages: Record<string, string> };
+
 interface FieldSchema {
   title?: string;
   description?: string;
@@ -92,6 +97,23 @@ describe('page content', () => {
 
       expect(unnamed(json, name)).toEqual([]);
     });
+  });
+
+  it('gives the editor the address of every page file', () => {
+    // An id is the collection, then the path of the file in it, in small letters.
+    const ids = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .map((file) => file.replaceAll('\\', '/'))
+      .filter((file) => /^[^/]+\/.*\.(json|md)$/.test(file))
+      .map((file) => {
+        const [collection = '', ...path] = file.split('.')[0]?.split('/') ?? [];
+        return `${collection}/${path.join('/').toLowerCase()}`;
+      });
+    // The shared texts have no page of their own. Posts come and go in the editor, so none of them must be listed.
+    const listed = (id: string) => !/^(shared|blog)\//.test(id);
+
+    expect(Object.values(editor.pages).filter(listed).toSorted()).toEqual(
+      ids.filter(listed).toSorted(),
+    );
   });
 
   it('tells a changed brand, detail, picture or section apart, but not other words', () => {
