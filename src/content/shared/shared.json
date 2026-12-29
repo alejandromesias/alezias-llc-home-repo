@@ -27,5 +27,6 @@
         }
       }
     ]
-  }
+  },
+  "sharePicture": "../../assets/house/share-en.png"
 }

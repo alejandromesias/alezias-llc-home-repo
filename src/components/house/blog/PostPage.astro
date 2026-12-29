@@ -7,6 +7,7 @@ import { resolveRoute } from "../../../i18n/routes";
 import { t } from "../../../i18n/ui";
 import HouseLayout from "../../../layouts/HouseLayout.astro";
 import { getPosts, postPath, type BlogPost } from "../../../lib/blog";
+import { getPageContent } from "../../../lib/page-content";
 import { canonicalUrl } from "../../../lib/seo";
 import type { Locale } from "../../../lib/site-config";
 import { formatDate } from "../../../lib/utils";
@@ -30,6 +31,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
 const others = (await getPosts(locale))
   .filter(({ id }) => id !== post.id)
   .slice(0, 3);
+const blogPage = await getPageContent("blogPage", locale);
 ---
 
 <HouseLayout
@@ -119,7 +121,7 @@ const others = (await getPosts(locale))
           <p>
             <strong>{author}</strong>
             <br />
-            {t(locale, "blog.author")}
+            {blogPage.post.bio}
           </p>
         </footer>
       </div>
@@ -128,9 +130,9 @@ const others = (await getPosts(locale))
   {brand === "zirqi" && (
     <section class="band">
       <div class="alz-wrap band__in">
-        <p class="alz-title">{t(locale, "blog.zirqi.title")}</p>
+        <p class="alz-title">{blogPage.post.zirqi.title}</p>
         <a class="alz-btn" href={resolveRoute(locale, brandPath)}>
-          {t(locale, "blog.zirqi.button")}
+          {blogPage.post.zirqi.button}
           <Arrow />
         </a>
       </div>
@@ -139,7 +141,7 @@ const others = (await getPosts(locale))
   {others.length > 0 && (
     <section class="alz-section alz-band">
       <div class="alz-wrap">
-        <h2 class="alz-title">{t(locale, "blog.more")}</h2>
+        <h2 class="alz-title">{blogPage.post.more}</h2>
         <div class="alz-grid">
           {others.map((other) => (
             <PostCard post={other} locale={locale} />

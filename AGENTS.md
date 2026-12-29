@@ -57,7 +57,7 @@ From the astro-cloudflare-starter this site is built on. They apply on top of th
 - No UI-framework runtime. Interactivity is a bundled `<script>` or a custom element; its logic goes in a `.ts` module under `src/` so tests reach it (see `src/lib/reveal.ts`).
 - CSP stays strict: no inline event handlers and no `is:inline` scripts. Third-party origins go in `src/config/csp.config.ts`.
 - Preserve i18n routing (English default at `/`), Cloudflare Workers, SEO, OG, RSS, sitemap and `llms.txt`.
-- Links go through `resolveRoute(locale, path)`; UI copy through `t(locale, key)`. Every route exists in both languages: `src/pages/x.astro` and `src/pages/[locale]/x.astro`.
+- Links go through `resolveRoute(locale, path)`. Page text, pictures and link lists live in `src/content/<collection>/` (both languages, one schema each). Interface labels go through `t(locale, key)` and live in `src/i18n/`. Every route exists in both languages: `src/pages/x.astro` and `src/pages/[locale]/x.astro`.
 
 **Verify before done:** `pnpm run check` (it includes `check:kpis`, the source of truth for design conventions, and the i18n validator), `pnpm run build`, and `pnpm run test:e2e` for UI changes.
 

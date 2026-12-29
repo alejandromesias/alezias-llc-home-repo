@@ -2,7 +2,6 @@
 /** The way out of a page: the other two brands, or the three from a page of the company. */
 import { BRANDS } from "../../config/brands.config";
 import { resolveRoute } from "../../i18n/routes";
-import { t } from "../../i18n/ui";
 import { getPageContent } from "../../lib/page-content";
 import type { Locale } from "../../lib/site-config";
 
@@ -15,11 +14,14 @@ export interface Props {
 const { locale, current } = Astro.props;
 const { rooms } = await getPageContent("shared", locale);
 const links = rooms.links.filter(({ brand }) => brand !== current);
+const title = current
+  ? rooms.title
+  : (await getPageContent("notFound", locale)).rooms;
 ---
 
 <section class="alz-section" data-theme="alezias">
   <div class="alz-wrap">
-    <h2 class="alz-title">{current ? rooms.title : t(locale, "notFound.rooms")}</h2>
+    <h2 class="alz-title">{title}</h2>
     <div class:list={["alz-grid rooms", { "rooms--all": !current }]}>
       {
         links.map(({ brand, text, picture }) => (

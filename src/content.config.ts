@@ -89,6 +89,16 @@ const zirqi = defineCollection({
   schema: pageSchemas.zirqi,
 });
 
+const blogPage = defineCollection({
+  loader: pageFiles('blogPage'),
+  schema: pageSchemas.blogPage,
+});
+
+const notFound = defineCollection({
+  loader: pageFiles('notFound'),
+  schema: pageSchemas.notFound,
+});
+
 const settings = defineCollection({
   loader: glob({
     pattern: 'settings.yml',
@@ -105,7 +115,9 @@ const settings = defineCollection({
 
 export const collections = {
   blog,
+  blogPage,
   home,
+  notFound,
   pages,
   settings,
   shared,

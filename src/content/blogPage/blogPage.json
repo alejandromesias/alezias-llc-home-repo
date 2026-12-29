@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Notes from the workshop",
+    "description": "What we learn while we build stores, draw cats and write an editor. Every post is published in English and in Spanish."
+  },
+  "heading": "Notes from the workshop",
+  "intro": "What we learn while we build stores, draw cats and write an editor. Every post is published in English and in Spanish.",
+  "post": {
+    "bio": "Software developer and founder of Alezias. Writes here about stores, tools and the odd cat.",
+    "zirqi": {
+      "title": "A store like this one, with your products",
+      "button": "See how Zirqi works"
+    },
+    "more": "Keep reading"
+  }
+}

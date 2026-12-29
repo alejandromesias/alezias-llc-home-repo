@@ -1,8 +1,8 @@
 ---
 /** The list of posts. Every language renders this one component, with its own strings and posts. */
-import { t } from "../../../i18n/ui";
 import HouseLayout from "../../../layouts/HouseLayout.astro";
 import { getPosts } from "../../../lib/blog";
+import { getPageContent } from "../../../lib/page-content";
 import type { Locale } from "../../../lib/site-config";
 import PostCard from "./PostCard.astro";
 
@@ -12,11 +12,12 @@ export interface Props {
 
 const { locale } = Astro.props;
 const [newest, ...others] = await getPosts(locale);
+const { meta, heading, intro } = await getPageContent("blogPage", locale);
 ---
 
 <HouseLayout
-  title={t(locale, "blog.title")}
-  description={t(locale, "blog.intro")}
+  title={meta.title}
+  description={meta.description}
   locale={locale}
   path="/blog"
 >
@@ -29,8 +30,8 @@ const [newest, ...others] = await getPosts(locale);
       <path class="l" d="M950 0L786 300"></path>
     </svg>
     <div class="alz-wrap head__in">
-      <h1 class="alz-page">{t(locale, "blog.title")}</h1>
-      <p class="alz-intro">{t(locale, "blog.intro")}</p>
+      <h1 class="alz-page">{heading}</h1>
+      <p class="alz-intro">{intro}</p>
     </div>
   </section>
   <section class="posts">
@@ -82,6 +83,11 @@ const [newest, ...others] = await getPosts(locale);
 
   .head__in p {
     max-width: 58ch;
+  }
+
+  /* Set here so the order in which the style sheets load cannot change the gap of the first card. */
+  .posts :global(.alz-postcard--first .alz-postcard__text) {
+    gap: 18px;
   }
 
   .posts__in {
