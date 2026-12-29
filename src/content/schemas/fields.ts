@@ -10,9 +10,12 @@ export function text(title: string, description: string) {
   return z.string().min(1).meta({ title, description });
 }
 
-/** A text that a page can do without. */
+/**
+ * A text that a page can do without. The default is what tells the content editor that it may be left empty: without
+ * one it asks for a value before it saves.
+ */
 export function optionalText(title: string, description: string) {
-  return z.string().meta({ title, description });
+  return z.string().default('').meta({ title, description });
 }
 
 /** A list with at least one entry: an emptied list would publish a heading over nothing. */

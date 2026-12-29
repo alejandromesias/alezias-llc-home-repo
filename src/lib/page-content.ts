@@ -8,14 +8,15 @@ export async function getPageContent<C extends PageCollection>(
   collection: C,
   locale: Locale,
 ): Promise<CollectionEntry<C>['data']> {
-  const id =
+  const file =
     locale === SITE_CONFIG.defaultLocale
       ? collection
       : `${locale}/${collection}`;
-  const entry = await getEntry(collection, id);
+  // The id the loader gives a file is its path in small letters.
+  const entry = await getEntry(collection, file.toLowerCase());
   if (!entry) {
     throw new Error(
-      `Missing content file: src/content/${collection}/${id}.json`,
+      `Missing content file: src/content/${collection}/${file}.json`,
     );
   }
   return entry.data;

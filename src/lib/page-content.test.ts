@@ -22,6 +22,14 @@ describe('getPageContent', () => {
     expect(entry).toHaveBeenCalledWith('home', id);
   });
 
+  it('asks in small letters for a file with a capital in its name', async () => {
+    entry.mockResolvedValue({ data: {} } as never);
+
+    await getPageContent('blogPage', 'es');
+
+    expect(entry).toHaveBeenCalledWith('blogPage', 'es/blogpage');
+  });
+
   it('fails, naming the file, when a language has none', async () => {
     entry.mockResolvedValue(undefined as never);
 

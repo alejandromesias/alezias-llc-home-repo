@@ -8,6 +8,7 @@ import { type PageCollection, pageSchemas } from './content/schemas';
 // Locale codes come from src/config/i18n.config.ts.
 const localeSchema = z.enum(i18nConfig.locales);
 
+// The dates of posts and pages are coerced: the content editor writes one back as text in quotes.
 const blog = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
@@ -20,8 +21,8 @@ const blog = defineCollection({
       title: z.string(),
       description: z.string(),
       locale: localeSchema,
-      publishDate: z.date(),
-      updatedAt: z.date().optional(),
+      publishDate: z.coerce.date(),
+      updatedAt: z.coerce.date().optional(),
       draft: z.boolean().default(false),
       author: z.string(),
       /** Gives the post its colors. */
@@ -37,20 +38,17 @@ const blog = defineCollection({
     }),
 });
 
+// Leave `generateId` out of a collection whose files the content editor must not create or delete: with it, the
+// editor can only show them.
 const pages = defineCollection({
-  loader: glob({
-    pattern: '**/*.md',
-    base: './src/content/pages',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     locale: localeSchema,
-    slug: z.string(),
     title: z.string(),
     description: z.string(),
     isLegal: z.boolean().default(false),
     /** The day a legal page starts to apply. Without it the page says that it is a draft. */
-    effectiveDate: z.date().optional(),
+    effectiveDate: z.coerce.date().optional(),
     order: z.number().default(0),
     translationKey: z.string().optional(),
   }),
@@ -58,11 +56,7 @@ const pages = defineCollection({
 
 // A page file and its translation have the same name: home.json and es/home.json.
 const pageFiles = (collection: PageCollection) =>
-  glob({
-    pattern: '**/*.json',
-    base: `./src/content/${collection}`,
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  });
+  glob({ pattern: '**/*.json', base: `./src/content/${collection}` });
 
 const home = defineCollection({
   loader: pageFiles('home'),
@@ -100,11 +94,7 @@ const notFound = defineCollection({
 });
 
 const settings = defineCollection({
-  loader: glob({
-    pattern: 'settings.yml',
-    base: './src/content',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
-  }),
+  loader: glob({ pattern: 'settings.yml', base: './src/content' }),
   schema: z.object({
     analyticsProvider: z.enum(['none', 'gtm', 'umami']).default('none'),
     gtmId: z.string().optional(),
