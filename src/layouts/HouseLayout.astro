@@ -5,13 +5,12 @@
  */
 import type { ImageMetadata } from "astro";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
-import shareEn from "../assets/house/share-en.png";
-import shareEs from "../assets/house/share-es.png";
 import LegalFooter from "../components/house/LegalFooter.astro";
 import TopBar from "../components/house/TopBar.astro";
 import Analytics from "../components/layout/Analytics.astro";
 import SEO, { type SEOArticle } from "../components/seo/SEO.astro";
 import { t } from "../i18n/ui";
+import { getPageContent } from "../lib/page-content";
 import type { Locale } from "../lib/site-config";
 import "../styles/global.css";
 import "../styles/house.css";
@@ -44,8 +43,8 @@ const {
   article,
   jsonLd,
 } = Astro.props;
-// Both are 1200x630, the size the tags give when there is no other.
-const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs };
+// The picture of the company, 1200x630, is the one shared links show when a page has none.
+const { sharePicture } = await getPageContent("shared", locale);
 ---
 
 <!doctype html>
@@ -68,7 +67,7 @@ const companyPicture: Record<Locale, ImageMetadata> = { en: shareEn, es: shareEs
       description={description}
       locale={locale}
       path={path}
-      ogImage={(shareImage ?? companyPicture[locale]).src}
+      ogImage={(shareImage ?? sharePicture).src}
       ogImageSize={shareImage}
       article={article}
       jsonLd={jsonLd}

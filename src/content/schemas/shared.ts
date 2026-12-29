@@ -31,4 +31,9 @@ export const sharedSchema = ({ image }: SchemaContext) =>
         title: 'Links to the brands',
         description: 'Shown near the end of the brand pages.',
       }),
+    sharePicture: image().meta({
+      title: 'Share picture',
+      description:
+        'The picture shown when a page is shared and has no picture of its own. Each language has its own file.',
+    }),
   });
