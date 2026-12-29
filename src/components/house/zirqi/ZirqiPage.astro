@@ -4,7 +4,7 @@ import HouseLayout from "../../../layouts/HouseLayout.astro";
 import { getPageContent } from "../../../lib/page-content";
 import type { Locale } from "../../../lib/site-config";
 import RoomLinks from "../RoomLinks.astro";
-import Compare from "./Compare.astro";
+import Fit from "./Fit.astro";
 import Found from "./Found.astro";
 import Included from "./Included.astro";
 import OrderSteps from "./OrderSteps.astro";
@@ -34,7 +34,7 @@ const page = await getPageContent("zirqi", locale);
   />
   <OrderSteps content={page.order} />
   <Found content={page.found} />
-  <Compare content={page.compare} />
+  <Fit content={page.fit} />
   <Included content={page.included} />
   <StartBand content={page.start} writeLabel={page.writeLabel} />
   <RoomLinks locale={locale} current="zirqi" />

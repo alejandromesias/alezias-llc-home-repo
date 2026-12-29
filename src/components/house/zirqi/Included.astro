@@ -5,13 +5,16 @@ export interface Props {
   content: CollectionEntry<"zirqi">["data"]["included"];
 }
 
-const { title, open, monthly, leave } = Astro.props.content;
+const { title, intro, open, monthly, leave } = Astro.props.content;
 const lists = [open, monthly];
 ---
 
 <section class="alz-section alz-tint included">
   <div class="alz-wrap">
-    <h2 class="alz-title">{title}</h2>
+    <div class="included__head">
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro included__intro">{intro}</p>
+    </div>
     <div class="alz-grid included__lists">
       {lists.map((list) => (
         <div>
@@ -33,6 +36,16 @@ const lists = [open, monthly];
     --line: color-mix(in srgb, var(--tint), var(--ink) 22%);
 
     color: var(--ink);
+  }
+
+  .included__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .included__intro {
+    max-width: 68ch;
   }
 
   .included__lists {

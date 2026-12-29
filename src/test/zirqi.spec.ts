@@ -26,13 +26,25 @@ test.describe('Zirqi page', () => {
     ).toBeVisible();
   });
 
-  test('the comparison names every column on a phone', async ({ page }) => {
+  test('the guide and its three cards are visible on a phone', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/zirqi/');
-    const label = await page
-      .locator('.compare tbody td.is-ours')
-      .first()
-      .evaluate((cell) => getComputedStyle(cell, '::before').content);
-    expect(label).toBe('"Your store with Zirqi"');
+    await expect(
+      page.getByRole('heading', {
+        name: 'Is this the right store for you?',
+        exact: true,
+      }),
+    ).toBeVisible();
+    for (const name of [
+      'Your catalog',
+      'Your orders',
+      'When something else is better',
+    ]) {
+      await expect(
+        page.getByRole('heading', { name, exact: true }),
+      ).toBeVisible();
+    }
   });
 });
