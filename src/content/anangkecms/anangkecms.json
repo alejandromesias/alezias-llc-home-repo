@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Edit your Astro site and watch the page change live",
-    "lead": "AnangkeCMS is a visual editor for Astro sites that keep their content in files. Edit in a form, watch the page change in a live preview, then publish your changes as one git commit. Today it serves one person on one computer.",
+    "lead": "AnangkeCMS is a visual editor for Astro sites that keep their content in files. Edit in a form, watch the page change in a live preview, then publish your changes as one git commit.",
     "githubLabel": "See it on GitHub",
     "picture": {
       "src": "../../assets/anangkecms/anangkecms-editor.png",
@@ -37,7 +37,7 @@
     "title": "Files are fine for a developer and hard for everyone else",
     "paragraphs": [
       "The content of a static Astro site lives in Markdown, MDX, JSON or YAML files, in git. That is why these sites are fast and easy to look after. It is also why changing a phone number can end up waiting for a developer.",
-      "AnangkeCMS gives editors a form built from the site’s own rules, shows the real page as they type, and leaves the result as a normal commit. There is no hosted service, and nothing changes in how the site builds.",
+      "AnangkeCMS gives editors a form built from the site’s own rules, shows the real page as they type, and leaves the result as a normal commit. Nothing changes in how the site builds.",
       "We make it because we know that wait. The plan is to hand the editor to the shop owners who work with Zirqi, so a price can change without asking us."
     ],
     "cards": [
@@ -54,8 +54,8 @@
         "text": "Everything you saved leaves together, on top of what the developers pushed."
       },
       {
-        "title": "It runs on your machine",
-        "text": "One person, no account and no monthly fee."
+        "title": "Free and open source",
+        "text": "No account and no monthly fee."
       }
     ]
   },
@@ -147,7 +147,7 @@
       },
       {
         "label": "Users",
-        "value": "One person on one computer. There is no login"
+        "value": "There is no login yet"
       },
       {
         "label": "Your own site",

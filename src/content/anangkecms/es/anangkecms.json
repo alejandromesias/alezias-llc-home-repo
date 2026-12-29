@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Edite su sitio Astro y vea cambiar la página en vivo",
-    "lead": "AnangkeCMS es un editor visual para sitios de Astro que guardan su contenido en archivos. Edite en un formulario, vea cambiar la página en una vista previa en vivo y publique sus cambios como un solo commit de git. Hoy lo usa una sola persona en una sola computadora.",
+    "lead": "AnangkeCMS es un editor visual para sitios de Astro que guardan su contenido en archivos. Edite en un formulario, vea cambiar la página en una vista previa en vivo y publique sus cambios como un solo commit de git.",
     "githubLabel": "Verlo en GitHub",
     "picture": {
       "src": "../../../assets/anangkecms/anangkecms-editor.png",
@@ -37,7 +37,7 @@
     "title": "Los archivos son cómodos para un programador y difíciles para el resto",
     "paragraphs": [
       "El contenido de un sitio estático de Astro vive en archivos Markdown, MDX, JSON o YAML, en git. Por eso estos sitios son rápidos y fáciles de cuidar. Y por eso cambiar un número de teléfono puede terminar esperando a un programador.",
-      "AnangkeCMS les da a los editores un formulario hecho con las reglas del propio sitio, muestra la página real mientras escriben y deja el resultado como un commit normal. No hay un servicio externo, y nada cambia en cómo se construye el sitio.",
+      "AnangkeCMS les da a los editores un formulario hecho con las reglas del propio sitio, muestra la página real mientras escriben y deja el resultado como un commit normal. Nada cambia en cómo se construye el sitio.",
       "Lo hacemos porque conocemos esa espera. El plan es entregar el editor a los negocios que trabajan con Zirqi, para que un precio cambie sin pedírnoslo."
     ],
     "cards": [
@@ -54,8 +54,8 @@
         "text": "Todo lo que guardó sale junto, encima de lo que subieron los programadores."
       },
       {
-        "title": "Funciona en su computadora",
-        "text": "Una persona, sin cuenta y sin mensualidad."
+        "title": "Libre y de código abierto",
+        "text": "Sin cuenta ni mensualidad."
       }
     ]
   },
@@ -147,7 +147,7 @@
       },
       {
         "label": "Usuarios",
-        "value": "Una persona en una computadora. No hay inicio de sesión"
+        "value": "Todavía no hay inicio de sesión"
       },
       {
         "label": "Su propio sitio",
