@@ -1,5 +1,6 @@
 /** The form of every collection of page files, by the name of the collection. */
 import { anangkecmsSchema } from './anangkecms';
+import { blogPageSchema } from './blogPage';
 import { homeSchema } from './home';
 import { sharedSchema } from './shared';
 import { whiskerfolkSchema } from './whiskerfolk';
@@ -10,6 +11,7 @@ export const pageSchemas = {
   shared: sharedSchema,
   whiskerfolk: whiskerfolkSchema,
   anangkecms: anangkecmsSchema,
+  blogPage: blogPageSchema,
   zirqi: zirqiSchema,
 };
 

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Notas desde el taller",
+    "description": "Lo que aprendemos mientras construimos tiendas, dibujamos gatos y escribimos un editor. Cada entrada se publica en español y en inglés."
+  },
+  "heading": "Notas desde el taller",
+  "intro": "Lo que aprendemos mientras construimos tiendas, dibujamos gatos y escribimos un editor. Cada entrada se publica en español y en inglés.",
+  "post": {
+    "bio": "Desarrollador de software y fundador de Alezias. Escribe aquí sobre tiendas, herramientas y uno que otro gato.",
+    "zirqi": {
+      "title": "Una tienda como esta, con sus productos",
+      "button": "Ver cómo funciona Zirqi"
+    },
+    "more": "Siga leyendo"
+  }
+}
