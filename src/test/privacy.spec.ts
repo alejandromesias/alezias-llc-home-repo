@@ -64,15 +64,24 @@ test.describe('privacy policy', () => {
     });
   }
 
-  // The policy rules out tracking. These pages store nothing at all: if one starts to, read the policy again.
-  test('the site stores nothing in the browser', async ({ page, context }) => {
+  // The policy rules out tracking. Reading a page stores nothing, and picking a language keeps that one choice on
+  // the device: if anything else starts to be stored, read the policy again.
+  test('the site stores nothing in the browser but the chosen language', async ({
+    page,
+    context,
+  }) => {
+    const stored = () =>
+      page.evaluate(() => [
+        ...Object.keys(localStorage),
+        ...Object.keys(sessionStorage),
+      ]);
     for (const path of ['/', '/whiskerfolk', '/anangkecms', '/zirqi']) {
       await page.goto(path);
-      const stored = await page.evaluate(
-        () => localStorage.length + sessionStorage.length,
-      );
-      expect(stored, path).toBe(0);
+      expect(await stored(), path).toEqual([]);
     }
+    await page.locator('.alz-bar__lang a[hreflang="es"]').click();
+    await expect(page).toHaveURL(/\/es\/zirqi$/);
+    expect(await stored()).toEqual(['alezias-language']);
     expect(await context.cookies()).toEqual([]);
   });
 });

@@ -1,0 +1,15 @@
+---
+/**
+ * The Spanish redirect of the English home page, as a plain inline script in the head. It must run before the page
+ * is drawn, so it cannot be deferred or bundled. Its hash is added to the content security policy, which is the one
+ * exception to the rule that the site has no inline scripts.
+ */
+import { createHash } from "node:crypto";
+import { LANGUAGE_STORAGE_KEY, redirectToSpanish } from "../../lib/language";
+
+// The printed text and the hashed text are the same string, so the policy always matches the script.
+const script = `(${redirectToSpanish.toString()})(window, ${JSON.stringify(LANGUAGE_STORAGE_KEY)})`;
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(script).digest("base64")}`);
+---
+
+<script is:inline set:html={script}></script>

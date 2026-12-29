@@ -55,7 +55,7 @@ From the astro-cloudflare-starter this site is built on. They apply on top of th
 - Colors, spacing and typography come from design tokens only. No hardcoded hex or rgb and no Tailwind palette utilities (`bg-blue-500`). Use the tokens (`var(--accent)`, `var(--muted-foreground)`). A `style` attribute may only set CSS custom properties (`style={{ "--x": value }}`).
 - One set of colors per brand and no dark mode ([docs/decisions.md](docs/decisions.md)).
 - No UI-framework runtime. Interactivity is a bundled `<script>` or a custom element; its logic goes in a `.ts` module under `src/` so tests reach it (see `src/lib/reveal.ts`).
-- CSP stays strict: no inline event handlers and no `is:inline` scripts. Third-party origins go in `src/config/csp.config.ts`.
+- CSP stays strict: no inline event handlers and no `is:inline` scripts, except the Spanish redirect in the head of the English home page, which must run before the page is drawn and whose hash is in the policy (`src/components/layout/LanguageRedirect.astro`). Third-party origins go in `src/config/csp.config.ts`.
 - Preserve i18n routing (English default at `/`), Cloudflare Workers, SEO, OG, RSS, sitemap and `llms.txt`.
 - Links go through `resolveRoute(locale, path)`. Page text, pictures and link lists live in `src/content/<collection>/` (both languages, one schema each). Interface labels go through `t(locale, key)` and live in `src/i18n/`. Every route exists in both languages: `src/pages/x.astro` and `src/pages/[locale]/x.astro`.
 

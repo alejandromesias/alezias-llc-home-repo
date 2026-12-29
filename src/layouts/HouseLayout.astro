@@ -73,6 +73,7 @@ const { sharePicture } = await getPageContent("shared", locale);
       article={article}
       jsonLd={jsonLd}
     />
+    <slot name="head" />
   </head>
   <body class="alz" data-theme={theme}>
     <a href="#main-content" class="skip-link">

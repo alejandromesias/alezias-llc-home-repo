@@ -1,6 +1,9 @@
 ---
 import HomePage from "../components/house/HomePage.astro";
+import LanguageRedirect from "../components/layout/LanguageRedirect.astro";
 import { defaultLocale } from "../config/i18n.config";
 ---
 
-<HomePage locale={defaultLocale} />
+<HomePage locale={defaultLocale}>
+  <LanguageRedirect slot="head" />
+</HomePage>

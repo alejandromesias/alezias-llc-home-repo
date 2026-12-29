@@ -75,8 +75,11 @@ const links = houseNav.map((item) => ({
 </header>
 
 <script>
+  import { rememberLanguageOnSwitch } from "../../lib/language";
   import { closeOnChoice } from "../../lib/phone-menu";
 
   const menu = document.querySelector<HTMLDetailsElement>("[data-phone-menu]");
   if (menu) closeOnChoice(menu);
+  const switcher = document.querySelector<HTMLElement>(".alz-bar__lang");
+  if (switcher) rememberLanguageOnSwitch(switcher);
 </script>
