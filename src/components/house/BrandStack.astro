@@ -1,11 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import {
-  ANANGKECMS_REPOSITORY,
-  BRANDS,
-  WHISKERFOLK_STORE,
-  ZIRQI_DEMO,
-} from "../../config/brands.config";
+import { BRAND_FACTS, BRANDS } from "../../config/brands.config";
 import { resolveRoute } from "../../i18n/routes";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
@@ -18,12 +13,6 @@ export interface Props {
 }
 
 const { locale, content } = Astro.props;
-// The same in every language. Change a status only on the day it becomes true.
-const facts = {
-  whiskerfolk: { status: "live", visit: WHISKERFOLK_STORE },
-  anangkecms: { status: "development", visit: ANANGKECMS_REPOSITORY },
-  zirqi: { status: "opening", visit: ZIRQI_DEMO },
-} as const;
 ---
 
 <section class="brands alz-band" id="brands">
@@ -46,7 +35,7 @@ const facts = {
               {BRANDS[card.brand].name}
               <StatusLabel
                 locale={locale}
-                status={facts[card.brand].status}
+                status={BRAND_FACTS[card.brand].status}
                 kind={card.kind}
               />
             </div>
@@ -68,7 +57,7 @@ const facts = {
                   </a>
                   <a
                     class="alz-btn alz-btn--ghost"
-                    href={facts[card.brand].visit}
+                    href={BRAND_FACTS[card.brand].visit}
                   >
                     {card.visitLabel}
                     <ArrowOut />

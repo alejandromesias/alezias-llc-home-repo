@@ -1,17 +1,21 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import editor from "../../../assets/anangkecms/anangkecms-editor.png";
-import { ANANGKECMS_REPOSITORY } from "../../../config/brands.config";
-import { t } from "../../../i18n/ui";
+import {
+  ANANGKECMS_REPOSITORY,
+  BRAND_FACTS,
+} from "../../../config/brands.config";
 import type { Locale } from "../../../lib/site-config";
 import ArrowOut from "../ArrowOut.astro";
 import StatusLabel from "../StatusLabel.astro";
 
 export interface Props {
+  content: CollectionEntry<"anangkecms">["data"]["hero"];
   locale: Locale;
 }
 
-const { locale } = Astro.props;
+const { content, locale } = Astro.props;
+const { title, lead, githubLabel, picture } = content;
 
 /* A construction drawing: lines with the slope of the logo, and one piece already in place. */
 const side = 72;
@@ -39,23 +43,23 @@ const rays = Array.from({ length: 17 }, (_, index) => 480 + index * side)
   </svg>
   <div class="alz-wrap alz-hero__in">
     <div class="alz-hero__text opening__text">
-      <h1 class="alz-page">{t(locale, "anangkecms.hero.title")}</h1>
-      <p class="alz-intro">{t(locale, "anangkecms.hero.lead")}</p>
+      <h1 class="alz-page">{title}</h1>
+      <p class="alz-intro">{lead}</p>
       <div class="opening__actions">
         <a class="alz-btn" href={ANANGKECMS_REPOSITORY}>
-          {t(locale, "anangkecms.hero.github")}
+          {githubLabel}
           <ArrowOut />
         </a>
-        <StatusLabel locale={locale} status="development" />
+        <StatusLabel locale={locale} status={BRAND_FACTS.anangkecms.status} />
       </div>
     </div>
     <div class="alz-hero__picture opening__picture">
       <Image
         class="opening__editor"
-        src={editor}
+        src={picture.src}
         width={1280}
         sizes="(max-width: 960px) 92vw, 640px"
-        alt={t(locale, "anangkecms.hero.editor")}
+        alt={picture.alt}
         loading="eager"
         fetchpriority="high"
       />

@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "AnangkeCMS, de Alezias: un editor visual para sitios de Astro",
+    "description": "Un editor visual gratuito y de código abierto para sitios de Astro. Edite en un formulario, vea cambiar la página real y publique todo como un solo commit de git."
+  },
+  "hero": {
+    "title": "Edite su sitio Astro y vea cambiar la página en vivo",
+    "lead": "AnangkeCMS es un editor visual para sitios de Astro que guardan su contenido en archivos. Edite en un formulario, vea cambiar la página en una vista previa en vivo y publique sus cambios como un solo commit de git. Hoy lo usa una sola persona en una sola computadora.",
+    "githubLabel": "Verlo en GitHub",
+    "picture": {
+      "src": "../../../assets/anangkecms/anangkecms-editor.png",
+      "alt": "El editor AnangkeCMS: a la izquierda, el formulario de la página de inicio con un título editado; a la derecha, la página que ya muestra ese título"
+    }
+  },
+  "goals": {
+    "title": "Hecho alrededor de cuatro metas",
+    "cards": [
+      {
+        "title": "Edición fácil y visual",
+        "text": "Haga clic en lo que quiere cambiar en la página y véalo cambiar mientras escribe. Un contorno le muestra en qué pieza está."
+      },
+      {
+        "title": "Un editor en su idioma",
+        "text": "Inglés y español por ahora, con el cambio a la mano. Otro idioma es, casi todo, un archivo por traducir."
+      },
+      {
+        "title": "Lo mejor de Astro",
+        "text": "Los esquemas de su contenido arman los formularios y sus componentes dibujan la vista previa. El editor no le agrega nada al sitio que publica."
+      },
+      {
+        "title": "Local y liviano",
+        "text": "Sin base de datos que configurar. El editor pesa menos de 150 KB comprimidos."
+      }
+    ]
+  },
+  "files": {
+    "title": "Los archivos son cómodos para un programador y difíciles para el resto",
+    "paragraphs": [
+      "El contenido de un sitio estático de Astro vive en archivos Markdown, MDX, JSON o YAML, en git. Por eso estos sitios son rápidos y fáciles de cuidar. Y por eso cambiar un número de teléfono puede terminar esperando a un programador.",
+      "AnangkeCMS les da a los editores un formulario hecho con las reglas del propio sitio, muestra la página real mientras escriben y deja el resultado como un commit normal. No hay un servicio externo, y nada cambia en cómo se construye el sitio.",
+      "Lo hacemos porque conocemos esa espera. El plan es entregar el editor a los negocios que trabajan con Zirqi, para que un precio cambie sin pedírnoslo."
+    ],
+    "cards": [
+      {
+        "title": "Sus archivos siguen siendo la fuente",
+        "text": "El editor trabaja sobre su propia copia del sitio y nunca toca su carpeta de trabajo."
+      },
+      {
+        "title": "La vista previa es la página real",
+        "text": "La dibuja el propio código de su sitio, en un proceso aparte, junto al formulario."
+      },
+      {
+        "title": "Un commit por publicación",
+        "text": "Todo lo que guardó sale junto, encima de lo que subieron los programadores."
+      },
+      {
+        "title": "Funciona en su computadora",
+        "text": "Una persona, sin cuenta y sin mensualidad."
+      }
+    ]
+  },
+  "states": {
+    "title": "Nada se hace público hasta que usted lo decida",
+    "draft": {
+      "title": "Cambios sin guardar",
+      "text": "Vive en su navegador mientras escribe. Solo usted lo ve, en la vista previa."
+    },
+    "saved": {
+      "title": "Guardado, sin publicar",
+      "text": "Se revisa con las reglas del sitio y se escribe en la copia del editor, en su computadora."
+    },
+    "published": {
+      "title": "Publicado",
+      "text": "Todo lo que guardó sale como un solo commit, y su servidor vuelve a construir el sitio."
+    }
+  },
+  "parts": {
+    "title": "Cómo encajan las partes",
+    "browser": {
+      "title": "En su navegador",
+      "text": "Lo que ve quien edita.",
+      "parts": ["El editor: un formulario", "La vista previa de la página"]
+    },
+    "machine": {
+      "title": "En su computadora",
+      "text": "Donde queda el trabajo hasta publicar.",
+      "parts": [
+        "El servidor del CMS",
+        "Su propia copia git del sitio",
+        "El servidor que dibuja la vista previa"
+      ]
+    },
+    "outside": {
+      "title": "Afuera",
+      "text": "Lo que usted ya tiene hoy.",
+      "parts": [
+        "El repositorio git del sitio",
+        "Los programadores que suben cambios",
+        "Su sitio público"
+      ]
+    }
+  },
+  "details": {
+    "title": "Detalles que ahorran una tarde",
+    "cards": [
+      {
+        "title": "Editar o navegar",
+        "text": "Un interruptor decide si un clic en la página abre un campo o sigue un enlace."
+      },
+      {
+        "title": "Qué usa esta página",
+        "text": "La lista de la izquierda tiene cada documento que la página muestra, hasta el menú."
+      },
+      {
+        "title": "Guardado, sin publicar",
+        "text": "Un contador le recuerda qué está pendiente, y cada campo cambiado se puede deshacer."
+      },
+      {
+        "title": "Todos los anchos",
+        "text": "Vea la página como en una computadora, una tableta o un teléfono."
+      },
+      {
+        "title": "Imágenes desde el formulario",
+        "text": "Elija o suba una imagen sin buscar su carpeta."
+      },
+      {
+        "title": "Claro y oscuro",
+        "text": "Para quienes editan por la mañana, y para los demás."
+      }
+    ]
+  },
+  "progress": {
+    "title": "En qué punto está hoy",
+    "text": "La última versión es v0.1.0-alpha.1, y el primer MVP está en camino. Funciona, y tiene límites que preferimos contarle antes de que los encuentre.",
+    "lines": [
+      {
+        "label": "Astro",
+        "value": "Versión 7.3.1 o más nueva. Astro 8 aún no es compatible"
+      },
+      {
+        "label": "Contenido",
+        "value": "JSON, YAML, Markdown y MDX, cada uno guardado en su formato"
+      },
+      {
+        "label": "Navegadores",
+        "value": "Chrome, Edge o Brave. Safari no muestra la vista previa"
+      },
+      {
+        "label": "Usuarios",
+        "value": "Una persona en una computadora. No hay inicio de sesión"
+      },
+      {
+        "label": "Su propio sitio",
+        "value": "Posible y experimental. El editor ejecuta el código del sitio que conecta, así que conecte solo uno de confianza"
+      },
+      {
+        "label": "Licencia",
+        "value": "Apache 2.0, libre para usar y modificar"
+      }
+    ]
+  },
+  "tryIt": {
+    "title": "Pruébelo con el sitio de ejemplo",
+    "text": "Necesita Node 26, git 2.29 o más nuevo, y Chrome, Edge o Brave. La demostración publica en un repositorio de su propia computadora, así que nada sale de ella. El primer arranque puede tomar unos minutos."
+  }
+}

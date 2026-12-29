@@ -1,8 +1,7 @@
 ---
-/** The AnangkeCMS page. Every language renders this one component, with its own strings. */
-import editor from "../../../assets/anangkecms/anangkecms-editor.png";
-import { t } from "../../../i18n/ui";
+/** The AnangkeCMS page. Every language renders this one component, with its own content file. */
 import HouseLayout from "../../../layouts/HouseLayout.astro";
+import { getPageContent } from "../../../lib/page-content";
 import type { Locale } from "../../../lib/site-config";
 import RoomLinks from "../RoomLinks.astro";
 import AnangkeCmsHero from "./AnangkeCmsHero.astro";
@@ -19,23 +18,24 @@ export interface Props {
 }
 
 const { locale } = Astro.props;
+const page = await getPageContent("anangkecms", locale);
 ---
 
 <HouseLayout
-  title={t(locale, "anangkecms.meta.title")}
-  description={t(locale, "anangkecms.meta.description")}
+  title={page.meta.title}
+  description={page.meta.description}
   locale={locale}
   path="/anangkecms"
   theme="anangkecms"
-  shareImage={editor}
+  shareImage={page.hero.picture.src}
 >
-  <AnangkeCmsHero locale={locale} />
-  <Goals locale={locale} />
-  <Files locale={locale} />
-  <States locale={locale} />
-  <Parts locale={locale} />
-  <TimeSavers locale={locale} />
-  <Progress locale={locale} />
-  <TryIt locale={locale} />
+  <AnangkeCmsHero content={page.hero} locale={locale} />
+  <Goals content={page.goals} />
+  <Files content={page.files} />
+  <States content={page.states} />
+  <Parts content={page.parts} />
+  <TimeSavers content={page.details} />
+  <Progress content={page.progress} />
+  <TryIt content={page.tryIt} />
   <RoomLinks locale={locale} current="anangkecms" />
 </HouseLayout>
