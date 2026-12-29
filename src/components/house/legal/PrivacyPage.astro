@@ -137,6 +137,9 @@ const date = effectiveDate?.toLocaleDateString(locale, {
       /* Room for the focus outline, which the scrolling box would cut */
       margin-inline: -6px;
       padding-inline: 6px;
+      padding-block-end: 6px;
+      /* Tabbing scrolls a link into view without its outline: keep that room too */
+      scroll-padding-block: 6px;
     }
   }
 
