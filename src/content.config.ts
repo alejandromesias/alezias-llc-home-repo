@@ -8,12 +8,17 @@ import { type PageCollection, pageSchemas } from './content/schemas';
 // Locale codes come from src/config/i18n.config.ts.
 const localeSchema = z.enum(i18nConfig.locales);
 
-// The dates of posts and pages are coerced: the content editor writes one back as text in quotes.
+// No collection sets `generateId`: with it the content editor can only show the files, not save, create or delete
+// them. Without it a `slug` written in a file would replace its id, language folder included, so no file has one.
+
+// The content editor writes a date back as text in quotes, so dates are read from text too. The floor refuses a
+// blank one, which would otherwise be read as 1970.
+const date = z.coerce.date().min(new Date('2000-01-01'));
+
 const blog = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
     base: './src/content/blog',
-    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
   }),
   // A post and its translation have the same file name: a-post.mdx and es/a-post.mdx.
   schema: ({ image }) =>
@@ -21,8 +26,8 @@ const blog = defineCollection({
       title: z.string(),
       description: z.string(),
       locale: localeSchema,
-      publishDate: z.coerce.date(),
-      updatedAt: z.coerce.date().optional(),
+      publishDate: date,
+      updatedAt: date.optional(),
       draft: z.boolean().default(false),
       author: z.string(),
       /** Gives the post its colors. */
@@ -38,8 +43,6 @@ const blog = defineCollection({
     }),
 });
 
-// Leave `generateId` out of a collection whose files the content editor must not create or delete: with it, the
-// editor can only show them.
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
@@ -48,7 +51,7 @@ const pages = defineCollection({
     description: z.string(),
     isLegal: z.boolean().default(false),
     /** The day a legal page starts to apply. Without it the page says that it is a draft. */
-    effectiveDate: z.coerce.date().optional(),
+    effectiveDate: date.optional(),
     order: z.number().default(0),
     translationKey: z.string().optional(),
   }),
