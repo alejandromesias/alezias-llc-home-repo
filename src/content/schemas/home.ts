@@ -36,7 +36,6 @@ const brands = (image: SchemaContext['image']) =>
   z
     .strictObject({
       title: text('Heading', 'The heading above the brand cards.'),
-      intro: text('Introduction', 'The sentence under the heading.'),
       cards: list(
         z
           .strictObject({
@@ -130,10 +129,30 @@ const about = z
       'Profile link text',
       'The words of the link to the profile of the founder.',
     ),
+    demo: z
+      .strictObject({
+        before: text(
+          'Words before the store name',
+          'The start of the sentence, before the store name.',
+        ),
+        name: text(
+          'Store name',
+          'The name of the demo store. It links to the demo store.',
+        ),
+        after: text(
+          'Words after the store name',
+          'The rest of the sentence, after the store name.',
+        ),
+      })
+      .meta({
+        title: 'Demo paragraph',
+        description:
+          'A short paragraph after the first one, with a link to the demo store.',
+      }),
     paragraphs: list(
       text('Paragraph', 'One paragraph.'),
       'More paragraphs',
-      'The paragraphs after the first one.',
+      'The paragraphs after the demo paragraph.',
     ),
     facts: list(
       fact,

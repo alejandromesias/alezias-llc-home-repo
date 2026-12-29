@@ -85,6 +85,13 @@ const { before, room, after, lead, brandsAction, contactAction } =
     }
   }
 
+  /* A phone on its side: more of the width goes to the words, so the hero ends above the next section. */
+  @media (max-height: 500px) {
+    .alz-hero__in {
+      --hero-share: 0.4fr;
+    }
+  }
+
   /* The narrowest short phones: the arrow goes so that each button keeps to one line where it can. */
   @media (max-width: 400px) and (max-height: 700px) {
     .alz-actions .alz-btn {
