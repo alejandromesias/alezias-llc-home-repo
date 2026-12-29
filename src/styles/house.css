@@ -52,6 +52,12 @@
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+/* The skip link has a navy fill, so its text must be white. The link color above would make it navy on navy. */
+/* It is a control when it shows, so it is 44px tall, as a touch target must be. */
+.alz .skip-link {
+  color: var(--white);
+  min-height: 44px;
+}
 
 /* Layout */
 .alz-wrap {
@@ -652,6 +658,12 @@
 .alz-facts dd {
   flex: 1 1 240px;
   line-height: 1.55;
+}
+/* On a touch screen the address and the number are 44px tall. Inline padding adds no height to the line. */
+@media (pointer: coarse) {
+  .alz-facts dd a {
+    padding-block: var(--space-2);
+  }
 }
 .alz-rows li {
   padding-block: 13px;
@@ -1381,6 +1393,12 @@ html:has(.alz-bar--sticky) {
   color: inherit;
   text-decoration: none;
   text-underline-offset: 6px;
+}
+/* On a touch screen the room's name is 44px tall. Inline padding adds no height to the line. */
+@media (pointer: coarse) {
+  .alz-stack__text .alz-title a {
+    padding-block: var(--space-1);
+  }
 }
 .alz-stack__text .alz-title a:hover {
   text-decoration: underline 3px;

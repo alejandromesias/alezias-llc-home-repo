@@ -69,4 +69,11 @@ const { before, room, after, text, pictureAlt, company, orders } =
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+
+  /* On a touch screen the first route, a whole line of its own, is 44px tall. Inline padding adds no height to the line. */
+  @media (pointer: coarse) {
+    .contact__routes > li:first-child > a {
+      padding-block: var(--space-2);
+    }
+  }
 </style>

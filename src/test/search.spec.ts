@@ -173,8 +173,7 @@ test('every page has its own title and description in its language', async ({
 
   for (const path of paths) {
     await page.goto(path);
-    const { lang, title, description } = await page.evaluate(() => ({
-      lang: document.documentElement.lang,
+    const { title, description } = await page.evaluate(() => ({
       title: document.title,
       description:
         document
@@ -189,7 +188,8 @@ test('every page has its own title and description in its language', async ({
         missing.push(`${path} has no ${kind}`);
         continue;
       }
-      const key = `${lang} ${kind}: ${value}`;
+      // Unique across both languages: a Spanish page may not repeat an English title either
+      const key = `${kind}: ${value}`;
       const first = owner.get(key);
       if (first) repeated.push(`${path} repeats ${first}: ${value}`);
       else owner.set(key, path);
@@ -198,4 +198,82 @@ test('every page has its own title and description in its language', async ({
 
   expect(missing).toEqual([]);
   expect(repeated).toEqual([]);
+});
+
+test('the structured data of every page parses and names its type', async ({
+  page,
+  request,
+}) => {
+  const paths = [
+    ...(await sitemapPages(request)).map((entry) => entry.path),
+    '/404',
+    '/es/404',
+  ];
+  const broken: string[] = [];
+
+  for (const path of paths) {
+    await page.goto(path);
+    const blocks = await page.evaluate(() =>
+      Array.from(
+        document.querySelectorAll('script[type="application/ld+json"]'),
+        (script) => script.textContent ?? '',
+      ),
+    );
+    expect(blocks.length, path).toBeGreaterThan(0);
+    for (const block of blocks) {
+      let data: unknown;
+      try {
+        data = JSON.parse(block);
+      } catch {
+        broken.push(`${path} does not parse`);
+        continue;
+      }
+      if (
+        typeof data !== 'object' ||
+        data === null ||
+        !('@context' in data) ||
+        !('@type' in data)
+      ) {
+        broken.push(`${path} has no @context or @type`);
+      }
+    }
+  }
+
+  expect(broken).toEqual([]);
+});
+
+/** The five entities an XML text can hold, decoded back to their characters. */
+function decodeXml(text: string): string {
+  const named: Record<string, string> = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+  };
+  return text.replace(/&(#\d+|#x[\da-f]+|\w+);/gi, (entity, name: string) => {
+    if (name.startsWith('#x'))
+      return String.fromCodePoint(Number.parseInt(name.slice(2), 16));
+    if (name.startsWith('#'))
+      return String.fromCodePoint(Number(name.slice(1)));
+    return named[name] ?? entity;
+  });
+}
+
+test('the feed and llms.txt describe the site in the words of the home page', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const description = await page
+    .locator('meta[name="description"]')
+    .getAttribute('content');
+
+  const feed = await (await request.get('/rss.xml')).text();
+  const channel =
+    /<channel>[\s\S]*?<description>([\s\S]*?)<\/description>/.exec(feed)?.[1];
+  expect(decodeXml(channel ?? '')).toBe(description);
+
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(/^> (.*)$/m.exec(llms)?.[1]).toBe(description);
 });
