@@ -662,7 +662,7 @@
 /* On a touch screen the address and the number are 44px tall. Inline padding adds no height to the line. */
 @media (pointer: coarse) {
   .alz-facts dd a {
-    padding-block: 11px;
+    padding-block: var(--space-2);
   }
 }
 .alz-rows li {
@@ -1397,7 +1397,7 @@ html:has(.alz-bar--sticky) {
 /* On a touch screen the room's name is 44px tall. Inline padding adds no height to the line. */
 @media (pointer: coarse) {
   .alz-stack__text .alz-title a {
-    padding-block: 6px;
+    padding-block: var(--space-1);
   }
 }
 .alz-stack__text .alz-title a:hover {
