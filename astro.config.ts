@@ -29,6 +29,20 @@ export default defineConfig({
         defaultLocale: i18nConfig.defaultLocale,
         locales: i18nConfig.localeTags,
       },
+      // The pages name the English page as x-default, so the sitemap does too.
+      serialize(item) {
+        const links = item.links ?? [];
+        const english = links.find(
+          (link) =>
+            link.lang === i18nConfig.localeTags[i18nConfig.defaultLocale],
+        );
+        return english
+          ? {
+              ...item,
+              links: [...links, { lang: 'x-default', url: english.url }],
+            }
+          : item;
+      },
     }),
     localizedNotFound({
       locales: i18nConfig.locales.filter(

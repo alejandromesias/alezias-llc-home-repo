@@ -6,7 +6,7 @@
  * `SITE_CONFIG` / the `Locale` type (src/lib/site-config.ts) and `siteConfig.i18n`.
  *
  * To add a language (e.g. Indonesian):
- *   1. add it to `locales`, `localeLabels` and `localeTags` below
+ *   1. add it to `locales`, `localeLabels`, `localeTags` and `ogLocales` below
  *   2. create `src/i18n/<code>.json` (key parity is enforced by `pnpm validate:i18n`)
  *   3. add localized content (`locale: <code>` frontmatter) and `src/pages/[locale]/` routes
  * See the "Internationalization" guide in the docs for the full walkthrough.
@@ -29,6 +29,8 @@ export interface I18nConfig {
   localeLabels: Record<Locale, string>;
   /** BCP-47 tags for hreflang / sitemap (e.g. "en-US", "id-ID") */
   localeTags: Record<Locale, string>;
+  /** Open Graph locales (language_TERRITORY), used by the og:locale tags */
+  ogLocales: Record<Locale, string>;
   /** Routing behavior options */
   routing: {
     /** Whether to prefix the default locale in URLs (e.g., /en/about vs /about) */
@@ -47,6 +49,10 @@ export const i18nConfig: I18nConfig = {
   localeTags: {
     en: 'en-US',
     es: 'es',
+  },
+  ogLocales: {
+    en: 'en_US',
+    es: 'es_EC',
   },
   routing: {
     prefixDefaultLocale: false,

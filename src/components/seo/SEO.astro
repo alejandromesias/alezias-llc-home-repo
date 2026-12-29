@@ -7,6 +7,7 @@ import {
   jsonLdWebSite,
 } from "../../lib/seo";
 import { siteConfig } from "../../config/site.config";
+import { getPageContent } from "../../lib/page-content";
 import JsonLd from "./JsonLd.astro";
 
 export interface SEOArticle {
@@ -18,25 +19,28 @@ export interface SEOArticle {
 
 export interface Props {
   title: string;
-  description?: string;
+  description: string;
   locale: Locale;
   path: string;
   ogImage?: string;
   /** Only for a picture that is not 1200x630. */
   ogImageSize?: { width: number; height: number };
   canonical?: string;
+  /** Off for a page that search engines leave out: it gets no canonical, language links or og:url. */
+  searchable?: boolean;
   article?: SEOArticle;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
-  description = siteConfig.description,
+  description,
   locale,
   path,
   ogImage,
   ogImageSize,
   canonical,
+  searchable = true,
   article,
   jsonLd,
 } = Astro.props as Props;
@@ -45,7 +49,7 @@ const fullTitle = title.includes(siteConfig.name)
   ? title
   : `${title} | ${siteConfig.name}`;
 const canonicalHref = canonical ?? canonicalUrl(locale, path);
-const links = hreflangLinks(path);
+const links = searchable ? hreflangLinks(path) : [];
 const og = ogMeta({
   title: fullTitle,
   description,
@@ -53,16 +57,19 @@ const og = ogMeta({
   path,
   image: ogImage,
   imageSize: ogImageSize,
+  searchable,
 });
 const verification = siteConfig.verification;
+// The home page's description is the description of the website, in the language of the page.
+const siteDescription = (await getPageContent("home", locale)).meta.description;
 const schema =
-  jsonLd ?? jsonLdWebSite({ title: fullTitle, description, locale, path });
+  jsonLd ?? jsonLdWebSite({ locale, description: siteDescription });
 const schemas = Array.isArray(schema) ? schema : [schema];
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalHref} />
+{searchable && <link rel="canonical" href={canonicalHref} />}
 
 {
   verification.google && (

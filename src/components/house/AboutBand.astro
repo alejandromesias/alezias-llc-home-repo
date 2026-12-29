@@ -14,7 +14,13 @@ const company: Record<CompanyFact, { value: string; href?: string }> = {
   founder: { value: COMPANY.founder },
   email: { value: siteConfig.email, href: `mailto:${siteConfig.email}` },
   phone: { value: COMPANY.phone, href: COMPANY.phoneHref },
-  address: { value: COMPANY.address },
+  address: {
+    value: [
+      COMPANY.address.streetAddress,
+      COMPANY.address.addressLocality,
+      `${COMPANY.address.addressRegion} ${COMPANY.address.postalCode}`,
+    ].join(", "),
+  },
 };
 const lines = facts.map(({ label, value, companyFact }) => ({
   label,

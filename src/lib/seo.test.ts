@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalUrl, hreflangLinks, jsonLdWebSite, ogMeta } from './seo';
+import {
+  canonicalUrl,
+  hreflangLinks,
+  jsonLdOrganization,
+  jsonLdWebSite,
+  ogMeta,
+} from './seo';
 
 describe('canonicalUrl', () => {
   it('joins the site URL and the path, without a trailing slash', () => {
@@ -15,38 +21,69 @@ describe('canonicalUrl', () => {
 });
 
 describe('hreflangLinks', () => {
-  it('lists every language of a translated page', () => {
+  it('lists every language of a translated page, and English as x-default', () => {
     const links = [
-      { rel: 'alternate', href: 'https://alezias.com', hreflang: 'en' },
+      { rel: 'alternate', href: 'https://alezias.com', hreflang: 'en-US' },
       { rel: 'alternate', href: 'https://alezias.com/es', hreflang: 'es' },
+      { rel: 'alternate', href: 'https://alezias.com', hreflang: 'x-default' },
     ];
     expect(hreflangLinks('/')).toEqual(links);
     expect(hreflangLinks('/es/')).toEqual(links);
   });
 
-  it('lists English alone for a page that is not translated', () => {
+  it('lists English alone, and as x-default, for a page that is not translated', () => {
     expect(hreflangLinks('/services/')).toEqual([
       {
         rel: 'alternate',
         href: 'https://alezias.com/services',
-        hreflang: 'en',
+        hreflang: 'en-US',
+      },
+      {
+        rel: 'alternate',
+        href: 'https://alezias.com/services',
+        hreflang: 'x-default',
       },
     ]);
   });
 });
 
 describe('jsonLdWebSite', () => {
-  it('describes the site in the page locale', () => {
-    expect(
-      jsonLdWebSite({ title: 'x', description: 'y', locale: 'en', path: '/' }),
-    ).toEqual({
+  it('describes the site with the given description, in the page locale', () => {
+    expect(jsonLdWebSite({ locale: 'en', description: 'Site text' })).toEqual({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'Alezias',
       url: 'https://alezias.com',
-      description:
-        'Alezias LLC, a Wyoming company operating in Ecuador, builds online stores, develops AnangkeCMS and runs the Whiskerfolk shirt brand.',
+      description: 'Site text',
       inLanguage: 'en',
+    });
+  });
+});
+
+describe('jsonLdOrganization', () => {
+  it('states the company facts the site publishes', () => {
+    expect(jsonLdOrganization('Site text')).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Alezias',
+      legalName: 'Alezias LLC',
+      url: 'https://alezias.com',
+      description: 'Site text',
+      email: 'contact@alezias.com',
+      telephone: '+1 (229) 466-2099',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '30 N Gould St Ste N',
+        addressLocality: 'Sheridan',
+        addressRegion: 'WY',
+        postalCode: '82801',
+        addressCountry: 'US',
+      },
+      founder: {
+        '@type': 'Person',
+        name: 'Alejandro Mesías',
+        sameAs: 'https://www.linkedin.com/in/alejandro-mesias-b8312757/',
+      },
     });
   });
 });
@@ -66,6 +103,29 @@ describe('ogMeta', () => {
     expect(tags['og:url']).toBe('https://alezias.com/about');
     expect(tags['og:site_name']).toBe('Alezias');
     expect(tags['twitter:card']).toBe('summary_large_image');
+  });
+
+  it('names the locale of the page and the other language of a translated page', () => {
+    const home = { ...meta, path: '/' };
+    expect(ogMeta({ ...home, locale: 'en' })['og:locale']).toBe('en_US');
+    expect(ogMeta({ ...home, locale: 'en' })['og:locale:alternate']).toBe(
+      'es_EC',
+    );
+    expect(ogMeta({ ...home, locale: 'es' })['og:locale']).toBe('es_EC');
+    expect(ogMeta({ ...home, locale: 'es' })['og:locale:alternate']).toBe(
+      'en_US',
+    );
+  });
+
+  it('names no other language for a page that is not translated', () => {
+    expect(ogMeta(meta)['og:locale:alternate']).toBeUndefined();
+  });
+
+  it('names no address and no other language for a page search engines leave out', () => {
+    const tags = ogMeta({ ...meta, path: '/', searchable: false });
+    expect(tags['og:url']).toBeUndefined();
+    expect(tags['og:locale:alternate']).toBeUndefined();
+    expect(tags['og:title']).toBe('About');
   });
 
   it('uses the given image with its size', () => {

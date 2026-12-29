@@ -1,3 +1,5 @@
+import { COMPANY } from '../config/brands.config';
+import { i18nConfig } from '../config/i18n.config';
 import { siteConfig } from '../config/site.config';
 import { localePrefix, localesFor, stripLocale } from '../i18n/routes';
 import type { Locale } from './site-config';
@@ -11,6 +13,8 @@ export interface SeoMeta {
   image?: string;
   /** Size of the picture, when it is not the 1200x630 of the generated ones. */
   imageSize?: { width: number; height: number };
+  /** Off for a page that search engines leave out: it names no address and no other language. */
+  searchable?: boolean;
 }
 
 /**
@@ -24,7 +28,8 @@ export function canonicalUrl(locale: Locale, path: string): string {
 }
 
 /**
- * Generate hreflang link elements for the current page, one per language it exists in.
+ * Generate hreflang link elements for the current page, one per language it exists in,
+ * and x-default, which names the English page for every other language.
  * Handles Astro i18n prefix routing.
  */
 export function hreflangLinks(path: string): Array<{
@@ -35,24 +40,54 @@ export function hreflangLinks(path: string): Array<{
   // Strip locale prefix to get the content path
   const contentPath = stripLocale(path);
 
-  return localesFor(contentPath).map((loc) => ({
+  const links = localesFor(contentPath).map((loc) => ({
     rel: 'alternate',
     href: canonicalUrl(loc, contentPath),
-    hreflang: loc,
+    hreflang: i18nConfig.localeTags[loc],
   }));
+  return [
+    ...links,
+    {
+      rel: 'alternate',
+      href: canonicalUrl(i18nConfig.defaultLocale, contentPath),
+      hreflang: 'x-default',
+    },
+  ];
 }
 
 /**
- * Build a minimal JSON-LD structured data object.
+ * Build the JSON-LD that describes the website. The description is the home page's, in the language of the page.
  */
-export function jsonLdWebSite(meta: SeoMeta) {
+export function jsonLdWebSite(meta: Pick<SeoMeta, 'locale' | 'description'>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteConfig.name,
     url: siteConfig.url,
-    description: siteConfig.description,
+    description: meta.description,
     inLanguage: meta.locale,
+  };
+}
+
+/**
+ * Build the JSON-LD that describes the company behind the site. It states only facts the site already publishes.
+ */
+export function jsonLdOrganization(description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.name,
+    legalName: COMPANY.legalName,
+    url: siteConfig.url,
+    description,
+    email: siteConfig.email,
+    telephone: COMPANY.phone,
+    address: { '@type': 'PostalAddress', ...COMPANY.address },
+    founder: {
+      '@type': 'Person',
+      name: COMPANY.founder,
+      sameAs: COMPANY.founderProfile,
+    },
   };
 }
 
@@ -73,14 +108,22 @@ export function ogMeta(meta: SeoMeta) {
   const base: Record<string, string> = {
     'og:title': meta.title,
     'og:description': meta.description,
-    'og:url': url,
-    'og:locale': meta.locale,
+    'og:locale': i18nConfig.ogLocales[meta.locale],
     'og:site_name': siteConfig.name,
     'og:type': 'website',
     'twitter:card': 'summary_large_image',
     'twitter:title': meta.title,
     'twitter:description': meta.description,
   };
+
+  if (meta.searchable !== false) {
+    base['og:url'] = url;
+    // The site has two languages, so a page has at most one other language to name.
+    const other = localesFor(stripLocale(meta.path)).find(
+      (loc) => loc !== meta.locale,
+    );
+    if (other) base['og:locale:alternate'] = i18nConfig.ogLocales[other];
+  }
 
   if (imageUrl) {
     // The site is served over HTTPS, so the secure URL is the image URL. The size defaults to the one of the generated pictures.

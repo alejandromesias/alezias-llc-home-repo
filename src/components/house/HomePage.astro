@@ -2,6 +2,7 @@
 /** The home page. Every language renders this one component, with its own content file. */
 import HouseLayout from "../../layouts/HouseLayout.astro";
 import { getPageContent } from "../../lib/page-content";
+import { jsonLdOrganization, jsonLdWebSite } from "../../lib/seo";
 import type { Locale } from "../../lib/site-config";
 import AboutBand from "./AboutBand.astro";
 import BrandStack from "./BrandStack.astro";
@@ -17,6 +18,11 @@ export interface Props {
 
 const { locale } = Astro.props;
 const page = await getPageContent("home", locale);
+// The home page's description is the website's description, so both use the same text.
+const jsonLd = [
+  jsonLdWebSite({ locale, description: page.meta.description }),
+  jsonLdOrganization(page.meta.description),
+];
 ---
 
 <HouseLayout
@@ -24,6 +30,7 @@ const page = await getPageContent("home", locale);
   description={page.meta.description}
   locale={locale}
   path="/"
+  jsonLd={jsonLd}
 >
   <HomeHero content={page.hero} />
   <BrandStack locale={locale} content={page.brands} />
