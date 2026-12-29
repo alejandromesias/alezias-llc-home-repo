@@ -188,6 +188,11 @@ const blogPage = await getPageContent("blogPage", locale);
     color: var(--accent);
   }
 
+  /* This brand's accent is too faint for small text on its bar. */
+  :global(:where([data-theme="anangkecms"])) .head__where a:last-child {
+    color: var(--on-bar);
+  }
+
   .head__where a:hover {
     color: var(--white);
     text-decoration-thickness: 3px;
