@@ -2,8 +2,8 @@
 /** The page of an address that does not exist. Every language renders this one component, with its own strings. */
 import { siteConfig } from "../../config/site.config";
 import { resolveRoute } from "../../i18n/routes";
-import { t } from "../../i18n/ui";
 import HouseLayout from "../../layouts/HouseLayout.astro";
+import { getPageContent } from "../../lib/page-content";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
 import RoomLinks from "./RoomLinks.astro";
@@ -13,11 +13,15 @@ export interface Props {
 }
 
 const { locale } = Astro.props;
+const { meta, label, heading, lead, home, write } = await getPageContent(
+  "notFound",
+  locale,
+);
 ---
 
 <HouseLayout
-  title={t(locale, "notFound.title")}
-  description={t(locale, "notFound.description")}
+  title={meta.title}
+  description={meta.description}
   locale={locale}
   path="/404"
   searchable={false}
@@ -25,22 +29,22 @@ const { locale } = Astro.props;
   <section class="alz-hero lost">
     <div class="alz-wrap alz-hero__in">
       <div class="alz-hero__text">
-        <p class="lost__code">404. {t(locale, "notFound.title")}</p>
+        <p class="lost__code">404. {label}</p>
         <h1 class="alz-page">
-          {t(locale, "notFound.before")}{" "}
-          <span class="alz-room">{t(locale, "notFound.room")}</span>
+          {heading.before}{" "}
+          <span class="alz-room">{heading.room}</span>
         </h1>
-        <p class="alz-lead">{t(locale, "notFound.description")}</p>
+        <p class="alz-lead">{lead}</p>
         <div class="alz-actions">
           <a class="alz-btn" href={resolveRoute(locale, "/")}>
-            {t(locale, "notFound.home")}
+            {home}
             <Arrow />
           </a>
           <a
             class="alz-btn alz-btn--outline"
             href={`mailto:${siteConfig.email}`}
           >
-            {t(locale, "notFound.write")}
+            {write}
           </a>
         </div>
       </div>

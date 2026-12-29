@@ -94,6 +94,11 @@ const blogPage = defineCollection({
   schema: pageSchemas.blogPage,
 });
 
+const notFound = defineCollection({
+  loader: pageFiles('notFound'),
+  schema: pageSchemas.notFound,
+});
+
 const settings = defineCollection({
   loader: glob({
     pattern: 'settings.yml',
@@ -112,6 +117,7 @@ export const collections = {
   blog,
   blogPage,
   home,
+  notFound,
   pages,
   settings,
   shared,
