@@ -67,7 +67,7 @@
     },
     "saved": {
       "title": "Guardado, sin publicar",
-      "text": "Se revisa con las reglas del sitio y se escribe en la copia del editor, en su computadora."
+      "text": "Se revisa con las reglas del sitio y se escribe en la copia del editor."
     },
     "published": {
       "title": "Publicado",
@@ -82,7 +82,7 @@
       "parts": ["El editor: un formulario", "La vista previa de la página"]
     },
     "machine": {
-      "title": "En su computadora",
+      "title": "Detrás del editor",
       "text": "Donde queda el trabajo hasta publicar.",
       "parts": [
         "El servidor del CMS",

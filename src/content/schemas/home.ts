@@ -149,11 +149,11 @@ const about = z
         description:
           'A short paragraph after the first one, with a link to the demo store.',
       }),
-    paragraphs: list(
-      text('Paragraph', 'One paragraph.'),
-      'More paragraphs',
-      'The paragraphs after the demo paragraph.',
-    ),
+    paragraphs: z.array(text('Paragraph', 'One paragraph.')).meta({
+      title: 'More paragraphs',
+      description:
+        'The paragraphs after the demo paragraph. There may be none.',
+    }),
     facts: list(
       fact,
       'Company details',

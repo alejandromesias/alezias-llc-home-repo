@@ -67,7 +67,7 @@
     },
     "saved": {
       "title": "Saved, not published",
-      "text": "Checked against the rules of the site and written to the editor’s own copy, on your machine."
+      "text": "Checked against the rules of the site and written to the editor’s own copy."
     },
     "published": {
       "title": "Published",
@@ -82,7 +82,7 @@
       "parts": ["The editor: a form", "The live preview of the page"]
     },
     "machine": {
-      "title": "On your machine",
+      "title": "Behind the editor",
       "text": "Where the work is kept until you publish.",
       "parts": [
         "The CMS server",
