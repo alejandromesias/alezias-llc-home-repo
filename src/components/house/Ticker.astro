@@ -3,19 +3,17 @@
  * The strip that runs between the brands and what the house does for them, saying what each brand is.
  * It loops, so it has its own pause control. The names are said around it, so screen readers skip it.
  */
+import type { CollectionEntry } from "astro:content";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 
 export interface Props {
   locale: Locale;
+  items: CollectionEntry<"home">["data"]["strip"];
 }
 
-const { locale } = Astro.props;
-const items = [
-  { label: t(locale, "home.ticker.whiskerfolk"), color: "orange" },
-  { label: t(locale, "home.ticker.anangkecms"), color: "sky" },
-  { label: t(locale, "home.ticker.zirqi"), color: "lime" },
-];
+const { locale, items } = Astro.props;
+const colors = { whiskerfolk: "orange", anangkecms: "sky", zirqi: "lime" };
 const half = Array.from({ length: 6 }, () => items).flat();
 ---
 
@@ -23,8 +21,8 @@ const half = Array.from({ length: 6 }, () => items).flat();
   <div class="alz-ticker__window" aria-hidden="true">
     <ul class="alz-ticker__track">
       {
-        [...half, ...half].map(({ label, color }) => (
-          <li style={{ "--mark": `var(--${color})` }}>{label}</li>
+        [...half, ...half].map(({ brand, text }) => (
+          <li style={{ "--mark": `var(--${colors[brand]})` }}>{text}</li>
         ))
       }
     </ul>

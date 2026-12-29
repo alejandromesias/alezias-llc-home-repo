@@ -1,14 +1,12 @@
 ---
-import anangkecms from "../../assets/house/card-anangkecms.svg";
-import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
-import zirqi from "../../assets/house/card-zirqi-shop.svg";
+import type { CollectionEntry } from "astro:content";
 import {
   ANANGKECMS_REPOSITORY,
+  BRANDS,
   WHISKERFOLK_STORE,
   ZIRQI_DEMO,
 } from "../../config/brands.config";
 import { resolveRoute } from "../../i18n/routes";
-import { t } from "../../i18n/ui";
 import type { Locale } from "../../lib/site-config";
 import Arrow from "./Arrow.astro";
 import ArrowOut from "./ArrowOut.astro";
@@ -16,79 +14,63 @@ import StatusLabel from "./StatusLabel.astro";
 
 export interface Props {
   locale: Locale;
+  content: CollectionEntry<"home">["data"]["brands"];
 }
 
-const { locale } = Astro.props;
-const brands = [
-  {
-    id: "whiskerfolk",
-    name: "Whiskerfolk",
-    status: "live",
-    drawing: whiskerfolk,
-    visit: WHISKERFOLK_STORE,
-    visitLabel: "whiskerfolk.hero.shop",
-  },
-  {
-    id: "anangkecms",
-    name: "AnangkeCMS",
-    status: "development",
-    drawing: anangkecms,
-    visit: ANANGKECMS_REPOSITORY,
-    visitLabel: "anangkecms.hero.github",
-  },
-  {
-    id: "zirqi",
-    name: "Zirqi",
-    status: "opening",
-    drawing: zirqi,
-    visit: ZIRQI_DEMO,
-    visitLabel: "zirqi.hero.demo",
-  },
-] as const;
+const { locale, content } = Astro.props;
+// The same in every language. Change a status only on the day it becomes true.
+const facts = {
+  whiskerfolk: { status: "live", visit: WHISKERFOLK_STORE },
+  anangkecms: { status: "development", visit: ANANGKECMS_REPOSITORY },
+  zirqi: { status: "opening", visit: ZIRQI_DEMO },
+} as const;
 ---
 
 <section class="brands alz-band" id="brands">
   <div class="alz-wrap brands__heading">
     <div class="alz-heading">
-      <h2 class="alz-title">{t(locale, "home.brands.title")}</h2>
-      <p class="alz-intro">{t(locale, "home.brands.intro")}</p>
+      <h2 class="alz-title">{content.title}</h2>
+      <p class="alz-intro">{content.intro}</p>
     </div>
   </div>
   <div class="alz-stack">
     {
-      brands.map(({ id, name, status, drawing, visit, visitLabel }, index) => (
+      content.cards.map((card, index) => (
         <article
           class="alz-stack__room"
-          data-theme={id}
+          data-theme={card.brand}
           style={{ "--i": index }}
         >
           <div class="alz-wrap">
             <div class="alz-stack__strip">
-              {name}
+              {BRANDS[card.brand].name}
               <StatusLabel
                 locale={locale}
-                status={status}
-                kind={t(locale, `home.${id}.kind`)}
+                status={facts[card.brand].status}
+                kind={card.kind}
               />
             </div>
             <div class="alz-stack__body">
               <div class="alz-stack__text">
                 <h3 class="alz-title">
-                  <a href={resolveRoute(locale, `/${id}`)}>
-                    {t(locale, `home.${id}.title`)}
+                  <a href={resolveRoute(locale, BRANDS[card.brand].path)}>
+                    {card.title}
                   </a>
                 </h3>
-                <p class="alz-intro">{t(locale, `home.${id}.text`)}</p>
+                <p class="alz-intro">{card.text}</p>
                 <div class="alz-actions alz-stack__actions">
                   <a
                     class="alz-btn alz-btn--accent"
-                    href={resolveRoute(locale, `/${id}`)}
+                    href={resolveRoute(locale, BRANDS[card.brand].path)}
                   >
-                    {t(locale, `home.${id}.more`)}
+                    {card.moreLabel}
                     <Arrow />
                   </a>
-                  <a class="alz-btn alz-btn--ghost" href={visit}>
-                    {t(locale, visitLabel)}
+                  <a
+                    class="alz-btn alz-btn--ghost"
+                    href={facts[card.brand].visit}
+                  >
+                    {card.visitLabel}
                     <ArrowOut />
                   </a>
                 </div>
@@ -96,11 +78,16 @@ const brands = [
               {/* The same way in as the title, so it stays out of the tab order and unannounced. */}
               <a
                 class="alz-stack__picture"
-                href={resolveRoute(locale, `/${id}`)}
+                href={resolveRoute(locale, BRANDS[card.brand].path)}
                 tabindex="-1"
                 aria-hidden="true"
               >
-                <img src={drawing.src} width="288" height="200" alt="" />
+                <img
+                  src={card.picture.src.src}
+                  width="288"
+                  height="200"
+                  alt={card.picture.alt}
+                />
               </a>
             </div>
           </div>

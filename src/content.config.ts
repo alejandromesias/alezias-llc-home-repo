@@ -3,6 +3,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { brandIds } from './config/brands.config';
 import { i18nConfig } from './config/i18n.config';
+import { homeSchema } from './content/schemas/home';
+import { sharedSchema } from './content/schemas/shared';
 
 // Locale codes come from src/config/i18n.config.ts.
 const localeSchema = z.enum(i18nConfig.locales);
@@ -55,6 +57,24 @@ const pages = defineCollection({
   }),
 });
 
+// A page file and its translation have the same name: home.json and es/home.json.
+const pageFiles = (collection: string) =>
+  glob({
+    pattern: '**/*.json',
+    base: `./src/content/${collection}`,
+    generateId: ({ entry }) => entry.replace(/\.[^/.]+$/, ''),
+  });
+
+const home = defineCollection({
+  loader: pageFiles('home'),
+  schema: homeSchema,
+});
+
+const shared = defineCollection({
+  loader: pageFiles('shared'),
+  schema: sharedSchema,
+});
+
 const settings = defineCollection({
   loader: glob({
     pattern: 'settings.yml',
@@ -71,6 +91,8 @@ const settings = defineCollection({
 
 export const collections = {
   blog,
+  home,
   pages,
   settings,
+  shared,
 };

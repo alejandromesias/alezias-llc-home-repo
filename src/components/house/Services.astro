@@ -1,41 +1,37 @@
 ---
-import build from "../../assets/house/home-build.svg";
-import house from "../../assets/house/home-house.svg";
-import scale from "../../assets/house/home-scale.svg";
-import { t } from "../../i18n/ui";
-import type { Locale } from "../../lib/site-config";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  locale: Locale;
+  content: CollectionEntry<"home">["data"]["services"];
 }
 
-const { locale } = Astro.props;
-const services = [
-  { id: "build", drawing: build, points: [1, 2, 3, 4] },
-  { id: "house", drawing: house, points: [1, 2, 3, 4] },
-  { id: "scale", drawing: scale, points: [1, 2, 3] },
-];
+const { title, intro, cards } = Astro.props.content;
 ---
 
 <section class="alz-section" id="what-we-do">
   <div class="alz-wrap">
     <div class="alz-heading">
-      <h2 class="alz-title">{t(locale, "home.do.title")}</h2>
-      <p class="alz-intro">{t(locale, "home.do.intro")}</p>
+      <h2 class="alz-title">{title}</h2>
+      <p class="alz-intro">{intro}</p>
     </div>
     <div class="alz-grid">
       {
-        services.map(({ id, drawing, points }) => (
+        cards.map(({ title, text, points, picture }) => (
           <div class="alz-card">
             <div class="alz-card__drawing">
-              <img src={drawing.src} width="360" height="230" alt="" />
+              <img
+                src={picture.src.src}
+                width="360"
+                height="230"
+                alt={picture.alt}
+              />
             </div>
             <div class="alz-card__body">
-              <h3 class="alz-card-title">{t(locale, `home.${id}.title`)}</h3>
-              <p>{t(locale, `home.${id}.text`)}</p>
+              <h3 class="alz-card-title">{title}</h3>
+              <p>{text}</p>
               <ul class="alz-marks">
-                {points.map((n) => (
-                  <li>{t(locale, `home.${id}.point${n}`)}</li>
+                {points.map((point) => (
+                  <li>{point}</li>
                 ))}
               </ul>
             </div>

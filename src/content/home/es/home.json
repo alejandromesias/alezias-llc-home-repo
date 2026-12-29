@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "Alezias: construimos tiendas en línea y las herramientas que hay detrás",
+    "description": "Alezias LLC, empresa de Wyoming con operaciones en Ecuador, construye tiendas en línea, desarrolla AnangkeCMS y maneja la marca de camisetas Whiskerfolk."
+  },
+  "hero": {
+    "before": "Construimos",
+    "room": "tiendas en línea",
+    "after": "y las herramientas que hay detrás",
+    "lead": "es una empresa registrada en Wyoming, EE. UU., con operaciones en Ecuador. Hacemos tiendas para negocios, un editor de sitios web de código abierto y Whiskerfolk, nuestra marca de camisetas ilustradas.",
+    "brandsAction": {
+      "label": "Ver nuestro trabajo",
+      "href": "#brands"
+    },
+    "contactAction": {
+      "label": "Hablemos de su tienda",
+      "href": "#contact"
+    }
+  },
+  "brands": {
+    "title": "Tres marcas bajo un mismo techo",
+    "intro": "Una tienda de camisetas ya abierta, un editor de sitios web que construimos a la vista de todos y tiendas en línea para negocios del Ecuador.",
+    "cards": [
+      {
+        "brand": "whiskerfolk",
+        "kind": "Ropa",
+        "title": "Gente de gatos, vestida como corresponde",
+        "text": "Camisetas ilustradas para gente con gato al mando. Cada diseño parte del punto de vista del gato y se imprime bajo pedido en Estados Unidos.",
+        "moreLabel": "Whiskerfolk, en detalle",
+        "visitLabel": "Ir a la tienda",
+        "picture": {
+          "src": "../../../assets/house/card-whiskerfolk-cat.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "anangkecms",
+        "kind": "Software de código abierto",
+        "title": "Edite su sitio y véalo cambiar en vivo",
+        "text": "Un editor visual para sitios hechos con Astro. Se escribe en un formulario, la página real cambia al lado, y se publica. Gratis y de código abierto.",
+        "moreLabel": "AnangkeCMS, en detalle",
+        "visitLabel": "Verlo en GitHub",
+        "picture": {
+          "src": "../../../assets/house/card-anangkecms.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "zirqi",
+        "kind": "Tiendas en línea",
+        "title": "Su tienda, abierta toda la noche",
+        "text": "Tiendas en línea a medida para negocios del Ecuador. El cliente explora y arma su carrito, y el pedido llega ya escrito por WhatsApp.",
+        "moreLabel": "Zirqi, en detalle",
+        "visitLabel": "Abrir la tienda de ejemplo",
+        "picture": {
+          "src": "../../../assets/house/card-zirqi-shop.svg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "strip": [
+    {
+      "brand": "whiskerfolk",
+      "text": "Whiskerfolk, camisetas ilustradas"
+    },
+    {
+      "brand": "anangkecms",
+      "text": "AnangkeCMS, editor de sitios web"
+    },
+    {
+      "brand": "zirqi",
+      "text": "Zirqi, tiendas en línea"
+    }
+  ],
+  "services": {
+    "title": "Lo que hace falta para abrir una tienda y mantenerla abierta",
+    "intro": "Normalmente son tres proveedores, tres contraseñas y usted en el medio llevando recados. Aquí es una sola conversación, desde el primer boceto hasta el pedido número cien.",
+    "cards": [
+      {
+        "title": "Construir la tienda",
+        "text": "Diseñamos la marca, la tienda y las herramientas que su dueño usará todos los días.",
+        "points": [
+          "Nombre, logo, colores y voz",
+          "Una tienda a medida, pensada para sus productos",
+          "Fotos, textos y catálogo en orden",
+          "Una capacitación corta para que la maneje usted"
+        ],
+        "picture": {
+          "src": "../../../assets/house/home-build.svg",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Alojarla y cuidarla",
+        "text": "La alojamos, la cuidamos y hacemos que cada página sea fácil de editar.",
+        "points": [
+          "Alojamiento, respaldos y cuidado técnico",
+          "Páginas ya listas, que abren rápido",
+          "Código, dominio y cuentas a nombre del dueño",
+          "Hasta 4 horas de cambios al mes (tiendas Zirqi)"
+        ],
+        "picture": {
+          "src": "../../../assets/house/home-house.svg",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Lograr que la encuentren",
+        "text": "Ayudamos a que la encuentren, y sumamos productos, canales y formas de pago a medida que crece.",
+        "points": [
+          "Google, Maps y asistentes de IA",
+          "Medición para redes y anuncios",
+          "Nuevas formas de pago sin rehacer la tienda"
+        ],
+        "picture": {
+          "src": "../../../assets/house/home-scale.svg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "about": {
+    "title": "Quién va a ser su aliado",
+    "intro": "Alejandro Mesías, desarrollador de software con experiencia en empresas internacionales, fundó Alezias para ayudar a negocios pequeños a manejar sus tiendas en línea.",
+    "profileLabel": "LinkedIn",
+    "paragraphs": [
+      "Puede revisar el trabajo usted mismo. El código de AnangkeCMS es público y Whiskerfolk es una tienda abierta a cualquiera, que manejamos nosotros.",
+      "Lo que aprendemos con lo nuestro sirve para lo suyo."
+    ],
+    "facts": [
+      {
+        "label": "Empresa",
+        "value": "Alezias LLC, registrada en Wyoming, EE. UU."
+      },
+      {
+        "label": "Operaciones",
+        "value": "Ecuador"
+      },
+      {
+        "label": "Fundador",
+        "companyFact": "founder"
+      },
+      {
+        "label": "Consultas",
+        "companyFact": "email"
+      },
+      {
+        "label": "Teléfono",
+        "companyFact": "phone"
+      },
+      {
+        "label": "Dirección postal",
+        "companyFact": "address"
+      },
+      {
+        "label": "Idiomas",
+        "value": "Español e inglés"
+      }
+    ],
+    "reasons": [
+      {
+        "title": "También tenemos una tienda",
+        "text": "Whiskerfolk es una tienda real, abierta al público. Lo que estorba ahí nos enseña qué cuidar en la suya."
+      },
+      {
+        "title": "Lo que construimos es suyo",
+        "text": "El código, el dominio y las cuentas son del negocio. Si un día se van, ayudamos a trasladar el alojamiento y no hay que rehacer nada."
+      },
+      {
+        "title": "Decimos qué está terminado",
+        "text": "En línea, recibiendo sus primeros proyectos o en desarrollo: cada marca lleva su etiqueta, y la cambiamos solo cuando es cierta."
+      }
+    ]
+  },
+  "posts": {
+    "title": "Desde el taller"
+  },
+  "contact": {
+    "before": "¿Quiere una",
+    "room": "tienda en línea?",
+    "after": "",
+    "text": "Cuéntenos qué vende y dónde lo vende hoy. Bastan un enlace y dos líneas, en español o en inglés.",
+    "pictureAlt": "El logo en los colores de las tres marcas, y uno vacío dibujado con línea discontinua",
+    "company": {
+      "label": "¿Consulta sobre la empresa o una alianza? Escriba al mismo correo con el asunto «Empresa».",
+      "subject": "Empresa"
+    },
+    "orders": {
+      "question": "¿Espera un pedido de Whiskerfolk?",
+      "linkLabel": "Su página de envíos y ayuda lo resuelve."
+    }
+  }
+}

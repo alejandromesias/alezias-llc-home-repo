@@ -1,0 +1,31 @@
+{
+  "rooms": {
+    "title": "Las otras habitaciones de la casa",
+    "links": [
+      {
+        "brand": "whiskerfolk",
+        "text": "Camisetas para gente con gato al mando",
+        "picture": {
+          "src": "../../../assets/house/card-whiskerfolk-cat.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "anangkecms",
+        "text": "Un editor visual para sitios hechos con Astro",
+        "picture": {
+          "src": "../../../assets/house/card-anangkecms.svg",
+          "alt": ""
+        }
+      },
+      {
+        "brand": "zirqi",
+        "text": "Tiendas en línea para negocios del Ecuador",
+        "picture": {
+          "src": "../../../assets/house/card-zirqi-shop.svg",
+          "alt": ""
+        }
+      }
+    ]
+  }
+}

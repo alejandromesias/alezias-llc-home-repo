@@ -1,10 +1,9 @@
 ---
 /** The way out of a page: the other two brands, or the three from a page of the company. */
-import anangkecms from "../../assets/house/card-anangkecms.svg";
-import whiskerfolk from "../../assets/house/card-whiskerfolk-cat.svg";
-import zirqi from "../../assets/house/card-zirqi-shop.svg";
+import { BRANDS } from "../../config/brands.config";
 import { resolveRoute } from "../../i18n/routes";
 import { t } from "../../i18n/ui";
+import { getPageContent } from "../../lib/page-content";
 import type { Locale } from "../../lib/site-config";
 
 export interface Props {
@@ -14,24 +13,29 @@ export interface Props {
 }
 
 const { locale, current } = Astro.props;
-const rooms = [
-  { id: "whiskerfolk", name: "Whiskerfolk", drawing: whiskerfolk },
-  { id: "anangkecms", name: "AnangkeCMS", drawing: anangkecms },
-  { id: "zirqi", name: "Zirqi", drawing: zirqi },
-].filter(({ id }) => id !== current);
+const { rooms } = await getPageContent("shared", locale);
+const links = rooms.links.filter(({ brand }) => brand !== current);
 ---
 
 <section class="alz-section" data-theme="alezias">
   <div class="alz-wrap">
-    <h2 class="alz-title">{t(locale, current ? "rooms.title" : "notFound.rooms")}</h2>
+    <h2 class="alz-title">{current ? rooms.title : t(locale, "notFound.rooms")}</h2>
     <div class:list={["alz-grid rooms", { "rooms--all": !current }]}>
       {
-        rooms.map(({ id, name, drawing }) => (
-          <a class="alz-roomlink" href={resolveRoute(locale, `/${id}`)}>
-            <img src={drawing.src} width="288" height="200" alt="" />
+        links.map(({ brand, text, picture }) => (
+          <a
+            class="alz-roomlink"
+            href={resolveRoute(locale, BRANDS[brand].path)}
+          >
+            <img
+              src={picture.src.src}
+              width="288"
+              height="200"
+              alt={picture.alt}
+            />
             <span>
-              <strong>{name}</strong>
-              {t(locale, `rooms.${id}`)}
+              <strong>{BRANDS[brand].name}</strong>
+              {text}
             </span>
           </a>
         ))
