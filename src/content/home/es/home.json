@@ -7,7 +7,7 @@
     "before": "Construimos",
     "room": "tiendas en línea",
     "after": "y las herramientas que hay detrás",
-    "lead": "es una empresa registrada en Wyoming, EE. UU., con operaciones en Ecuador. Hacemos tiendas para negocios, un editor de sitios web de código abierto y Whiskerfolk, nuestra marca de camisetas ilustradas.",
+    "lead": "está registrada en Wyoming, EE. UU., y opera en Ecuador. Construimos tiendas en línea para negocios, desarrollamos un editor de sitios web de código abierto y manejamos Whiskerfolk, nuestra marca de camisetas ilustradas.",
     "brandsAction": {
       "label": "Ver nuestro trabajo",
       "href": "#brands"
@@ -19,7 +19,6 @@
   },
   "brands": {
     "title": "Tres marcas bajo un mismo techo",
-    "intro": "Una tienda de camisetas ya abierta, un editor de sitios web que construimos a la vista de todos y tiendas en línea para negocios del Ecuador.",
     "cards": [
       {
         "brand": "whiskerfolk",
@@ -124,10 +123,12 @@
     "title": "Quién va a ser su aliado",
     "intro": "Alejandro Mesías, desarrollador de software con experiencia en empresas internacionales, fundó Alezias para ayudar a negocios pequeños a manejar sus tiendas en línea.",
     "profileLabel": "LinkedIn",
-    "paragraphs": [
-      "Puede revisar el trabajo usted mismo. El código de AnangkeCMS es público y Whiskerfolk es una tienda abierta a cualquiera, que manejamos nosotros.",
-      "Lo que aprendemos con lo nuestro sirve para lo suyo."
-    ],
+    "demo": {
+      "before": "Él construyó",
+      "name": "Madrugal",
+      "after": ", una tienda de demostración que convierte el carrito en un pedido por WhatsApp."
+    },
+    "paragraphs": ["Lo que aprendemos con lo nuestro sirve para lo suyo."],
     "facts": [
       {
         "label": "Empresa",
@@ -161,15 +162,11 @@
     "reasons": [
       {
         "title": "También tenemos una tienda",
-        "text": "Whiskerfolk es una tienda real, abierta al público. Lo que estorba ahí nos enseña qué cuidar en la suya."
+        "text": "Manejar Whiskerfolk nos muestra qué estorba a quien compra y qué cuidar en su tienda."
       },
       {
         "title": "Lo que construimos es suyo",
-        "text": "El código, el dominio y las cuentas son del negocio. Si un día se van, ayudamos a trasladar el alojamiento y no hay que rehacer nada."
-      },
-      {
-        "title": "Decimos qué está terminado",
-        "text": "En línea, recibiendo sus primeros proyectos o en desarrollo: cada marca lleva su etiqueta, y la cambiamos solo cuando es cierta."
+        "text": "El código fuente, las cuentas y el dominio que registre son suyos. Si cambia de alojamiento, le ayudamos a trasladarlo. Las direcciones gratuitas de zirqi.com se quedan con Zirqi."
       }
     ]
   },

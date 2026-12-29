@@ -62,49 +62,26 @@
     ],
     "honest": "La visibilidad se construye poco a poco y también depende de la competencia. Nadie puede garantizar con honestidad una posición en Google ni la recomendación de una IA."
   },
-  "compare": {
-    "title": "¿Por qué no Wix o WordPress?",
-    "text": "Los dos funcionan, y para algunos negocios bastan. Nuestras tiendas se construyen con Astro y se publican como páginas ya listas, sin base de datos ni plugins que mantener.",
-    "columns": {
-      "ours": "Su tienda con Zirqi",
-      "wix": "Wix y similares",
-      "wordpress": "WordPress"
-    },
-    "rows": [
+  "fit": {
+    "title": "¿Es esta la tienda que necesita?",
+    "cards": [
       {
-        "name": "Velocidad en celular",
-        "ours": "Páginas preparadas de antemano",
-        "wix": "Media, carga código de la plataforma",
-        "wordpress": "Depende de plugins y hosting"
+        "title": "Su catálogo",
+        "text": "Zirqi va bien con un catálogo que se pueda recorrer por categorías en el celular."
       },
       {
-        "name": "Seguridad y mantenimiento",
-        "ours": "Sin base de datos ni plugins que actualizar",
-        "wix": "Lo maneja la plataforma",
-        "wordpress": "Actualizaciones constantes"
+        "title": "Sus pedidos",
+        "text": "Si confirma stock, pago y entrega por chat, encaja con su forma de trabajar."
       },
       {
-        "name": "Personalización",
-        "ours": "Secciones hechas para su catálogo",
-        "wix": "Limitada a sus plantillas",
-        "wordpress": "Amplia, con plugins"
-      },
-      {
-        "name": "Propiedad",
-        "ours": "Código, dominio y cuentas a su nombre",
-        "wix": "No se puede llevar el sitio",
-        "wordpress": "Suya, si tiene los accesos"
-      },
-      {
-        "name": "Google, Maps e IA",
-        "ours": "Configuración incluida, sin prometer posiciones",
-        "wix": "Por su cuenta",
-        "wordpress": "Por su cuenta o con agencia"
+        "title": "Cuándo conviene otra cosa",
+        "text": "Si sus clientes deben pagar sin hablar con usted, o el inventario debe actualizarse solo, necesita una plataforma de pago o un sistema de inventario."
       }
     ]
   },
   "included": {
     "title": "Qué incluye, sin letra pequeña",
+    "intro": "Zirqi es un servicio de Alezias LLC. Le cobramos por crear la tienda y, cada mes, por cuidarla. Sus clientes le pagan directamente a usted.",
     "open": {
       "title": "Para abrir la tienda, unas dos semanas desde que tengamos su catálogo, precios y fotos",
       "items": [
@@ -132,7 +109,7 @@
     "text": "Una carpeta de fotos o una página de Instagram bastan para empezar. En 15 minutos podemos recorrer la tienda de ejemplo y conversar sobre la suya, sin compromiso.",
     "owner": {
       "title": "¿Quién está detrás de Zirqi?",
-      "text": "Soy Alejandro Mesías, desarrollador de software con experiencia en empresas internacionales. Zirqi está recibiendo sus primeros proyectos, así que usted trata directamente conmigo."
+      "text": "Soy Alejandro Mesías, desarrollador de software con experiencia en empresas internacionales. Zirqi está aceptando sus primeros proyectos, así que usted trata directamente conmigo."
     }
   }
 }

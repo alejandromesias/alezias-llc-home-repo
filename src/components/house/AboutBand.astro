@@ -1,13 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { COMPANY } from "../../config/brands.config";
+import { COMPANY, ZIRQI_DEMO } from "../../config/brands.config";
 import { siteConfig } from "../../config/site.config";
 
 export interface Props {
   content: CollectionEntry<"home">["data"]["about"];
 }
 
-const { title, intro, profileLabel, paragraphs, facts, reasons } =
+const { title, intro, profileLabel, demo, paragraphs, facts, reasons } =
   Astro.props.content;
 type CompanyFact = NonNullable<(typeof facts)[number]["companyFact"]>;
 const company: Record<CompanyFact, { value: string; href?: string }> = {
@@ -30,6 +30,9 @@ const lines = facts.map(({ label, value, companyFact }) => ({
         <p class="alz-intro">
           {intro}{" "}
           <a href={COMPANY.founderProfile}>{profileLabel}</a>
+        </p>
+        <p>
+          {demo.before} <a href={ZIRQI_DEMO}>{demo.name}</a>{demo.after}
         </p>
         {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>

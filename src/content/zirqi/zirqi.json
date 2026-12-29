@@ -62,49 +62,26 @@
     ],
     "honest": "Visibility is built little by little and depends on the competition too. Nobody can honestly guarantee a position on Google or a recommendation from an AI."
   },
-  "compare": {
-    "title": "Why not Wix or WordPress?",
-    "text": "Both work, and for some businesses they are enough. Our stores are built with Astro and published as finished pages, with no database and no plugins to maintain.",
-    "columns": {
-      "ours": "Your store with Zirqi",
-      "wix": "Wix and similar",
-      "wordpress": "WordPress"
-    },
-    "rows": [
+  "fit": {
+    "title": "Is this the right store for you?",
+    "cards": [
       {
-        "name": "Speed on a phone",
-        "ours": "Pages are built in advance and sent ready",
-        "wix": "Average, it loads the platform’s code",
-        "wordpress": "Depends on plugins and hosting"
+        "title": "Your catalog",
+        "text": "Zirqi suits a catalog people can browse by category on a phone."
       },
       {
-        "name": "Security and upkeep",
-        "ours": "No database or plugins to update",
-        "wix": "Handled by the platform",
-        "wordpress": "Constant updates"
+        "title": "Your orders",
+        "text": "If you confirm stock, payment and delivery by chat, it fits the way you work."
       },
       {
-        "name": "Customization",
-        "ours": "Sections made for your catalog",
-        "wix": "Within its templates",
-        "wordpress": "Wide, with plugins"
-      },
-      {
-        "name": "Ownership",
-        "ours": "Code, domain and accounts in your name",
-        "wix": "You cannot take the site with you",
-        "wordpress": "Yours, if you have the access"
-      },
-      {
-        "name": "Google, Maps and AI",
-        "ours": "Setup included, no ranking promised",
-        "wix": "On your own",
-        "wordpress": "On your own or with an agency"
+        "title": "When something else is better",
+        "text": "If shoppers must pay without talking to you, or stock must update by itself, you need a hosted checkout or an inventory system."
       }
     ]
   },
   "included": {
     "title": "What is included, in plain words",
+    "intro": "Zirqi is a service of Alezias LLC. We charge you to set up the store and, each month, to look after it. Your shoppers pay you directly.",
     "open": {
       "title": "To open the store, about two weeks after we have your catalog, prices and photos",
       "items": [
@@ -112,7 +89,7 @@
         "A joint review of catalog, prices, texts and photos",
         "Publication on your own domain, which we help you buy, or on a free zirqi.com address to start",
         "First setup of your Google profile, Search Console, Analytics and ad pixels",
-        "Your access details and a short training"
+        "Your access details and a short training session"
       ]
     },
     "monthly": {

@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+export interface Props {
+  content: CollectionEntry<"zirqi">["data"]["fit"];
+}
+
+const { title, cards } = Astro.props.content;
+---
+
+<section class="alz-section">
+  <div class="alz-wrap">
+    <h2 class="alz-title">{title}</h2>
+    <div class="alz-grid fit__cards">
+      {
+        cards.map((card) => (
+          <div class="alz-item">
+            <h3 class="alz-item-title">{card.title}</h3>
+            <p>{card.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .fit__cards {
+    gap: var(--space-5) var(--space-8);
+  }
+</style>

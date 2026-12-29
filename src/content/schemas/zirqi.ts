@@ -104,46 +104,30 @@ const found = z
     description: 'How new customers find the store.',
   });
 
-const row = z
+const fit = z
   .strictObject({
-    name: text('Name', 'What is compared, such as Speed on a phone.'),
-    ours: text('Zirqi', 'What the Zirqi store does.'),
-    wix: text('Wix', 'What Wix and similar platforms do.'),
-    wordpress: text('WordPress', 'What WordPress does.'),
-  })
-  .meta({ title: 'Row', description: 'One point of the comparison.' });
-
-const compare = z
-  .strictObject({
-    title: text('Heading', 'The heading of the section.'),
-    text: text('Introduction', 'The text under the heading.'),
-    columns: z
-      .strictObject({
-        ours: text('Zirqi column', 'The heading of the column for Zirqi.'),
-        wix: text('Wix column', 'The heading of the column for Wix.'),
-        wordpress: text(
-          'WordPress column',
-          'The heading of the column for WordPress.',
-        ),
-      })
-      .meta({
-        title: 'Column headings',
-        description: 'The headings of the three columns.',
-      }),
-    rows: list(
-      row,
-      'Rows',
-      'The points of the comparison, in the order they show.',
+    title: text(
+      'Heading',
+      'The question the guide answers, shown above the cards.',
+    ),
+    cards: list(
+      block('Card', 'One case of the guide, with its heading and its text.'),
+      'Cards',
+      'The cards in the order they show.',
     ),
   })
   .meta({
-    title: 'Comparison',
-    description: 'Zirqi next to Wix and WordPress.',
+    title: 'Right store',
+    description: 'A short guide to whether Zirqi suits the visitor.',
   });
 
 const included = z
   .strictObject({
     title: text('Heading', 'The heading of the section.'),
+    intro: text(
+      'Introduction',
+      'The text under the heading. It says who runs Zirqi and how it is paid.',
+    ),
     open: z
       .strictObject({
         title: text('Heading', 'The heading of the list.'),
@@ -201,7 +185,7 @@ export const zirqiSchema = ({ image }: SchemaContext) =>
     hero: hero(image),
     order: order(image),
     found,
-    compare,
+    fit,
     included,
     start,
   });

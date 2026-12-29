@@ -7,7 +7,7 @@
     "before": "We build",
     "room": "online stores",
     "after": "and the tools behind them",
-    "lead": "is a Wyoming company with operations in Ecuador. We make stores for businesses, an open-source website editor, and Whiskerfolk, our own illustrated shirt brand.",
+    "lead": "is registered in Wyoming and operates in Ecuador. We build online stores for businesses, develop an open-source website editor and run Whiskerfolk, our illustrated T-shirt brand.",
     "brandsAction": {
       "label": "See our work",
       "href": "#brands"
@@ -19,7 +19,6 @@
   },
   "brands": {
     "title": "Three brands under one roof",
-    "intro": "A shirt store that is open, a website editor we are building in public, and online stores for businesses in Ecuador.",
     "cards": [
       {
         "brand": "whiskerfolk",
@@ -84,7 +83,7 @@
           "Name, logo, colors and voice",
           "A custom store, drawn for its products",
           "Photos, texts and catalog in order",
-          "A short training so you can run it"
+          "A short training session so you can run it"
         ],
         "picture": {
           "src": "../../assets/house/home-build.svg",
@@ -106,7 +105,7 @@
         }
       },
       {
-        "title": "Get it found",
+        "title": "Help customers find it",
         "text": "We help people find it, then add products, channels and payments as it grows.",
         "points": [
           "Google, Maps and AI assistants",
@@ -124,10 +123,12 @@
     "title": "Who you will be working with",
     "intro": "Alejandro Mesías, a software developer with experience at international companies, founded Alezias to help small businesses run their online stores.",
     "profileLabel": "LinkedIn",
-    "paragraphs": [
-      "You can check the work yourself. The code of AnangkeCMS is public, and Whiskerfolk is a store open to anyone, run by us.",
-      "What we learn running our own goes into yours."
-    ],
+    "demo": {
+      "before": "He built",
+      "name": "Madrugal",
+      "after": ", a demonstration store that turns a shopping cart into a WhatsApp order."
+    },
+    "paragraphs": ["What we learn running our own goes into yours."],
     "facts": [
       {
         "label": "Company",
@@ -161,15 +162,11 @@
     "reasons": [
       {
         "title": "We keep a shop too",
-        "text": "Whiskerfolk is a real shop, open to the public. What gets in the way there teaches us what to look for in yours."
+        "text": "Running Whiskerfolk shows us what gets in a shopper’s way, and what to look for in your store."
       },
       {
         "title": "What we build is yours",
-        "text": "The code, the domain and the accounts belong to the shop. If they ever leave, we help move the hosting and nothing has to be rebuilt."
-      },
-      {
-        "title": "We say what is finished",
-        "text": "Live, accepting first projects or in development: every brand carries its label, and we change it only when it is true."
+        "text": "You keep your source code, your accounts and any domain you register. If you change hosts, we help with the move. Free zirqi.com addresses stay with Zirqi."
       }
     ]
   },
