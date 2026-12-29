@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Zirqi page', () => {
   test('opens from the home page and keeps its language', async ({ page }) => {
-    await page.goto('/es/');
+    await page.goto('/es');
     await page.getByRole('link', { name: 'Zirqi, en detalle' }).click();
     await expect(page).toHaveURL(/\/es\/zirqi\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -17,7 +17,7 @@ test.describe('Zirqi page', () => {
   test('links to the demo store and says that its brand is made up', async ({
     page,
   }) => {
-    await page.goto('/zirqi/');
+    await page.goto('/zirqi');
     await expect(
       page.getByRole('link', { name: 'Open the demo store' }),
     ).toHaveAttribute('href', 'https://madrugal.zirqi.com/');
@@ -30,7 +30,7 @@ test.describe('Zirqi page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/zirqi/');
+    await page.goto('/zirqi');
     await expect(
       page.getByRole('heading', {
         name: 'Is this the right store for you?',

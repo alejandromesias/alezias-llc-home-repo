@@ -10,6 +10,8 @@ export async function GET() {
     title: siteConfig.name,
     description: siteConfig.description,
     site: siteConfig.url,
+    // Entries have no trailing slash, the form the sitemap and the Worker use.
+    trailingSlash: false,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

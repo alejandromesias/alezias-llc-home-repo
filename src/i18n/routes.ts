@@ -15,11 +15,16 @@ export function localePrefix(locale: Locale): string {
  * Resolve a full localized route path.
  * Example: resolveRoute("en", "/services") → "/services"
  *          resolveRoute("id", "/services") → "/id/services"
+ * The root of a language has no trailing slash: resolveRoute("id", "/") → "/id", and "/#brands" → "/id#brands".
  */
 export function resolveRoute(locale: Locale, path: string): string {
   const prefix = localePrefix(locale);
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${prefix}${normalized}`;
+  const isRoot = normalized === '/' || normalized.startsWith('/#');
+  // The root of the default locale stays "/", because its prefix is empty.
+  return prefix && isRoot
+    ? `${prefix}${normalized.slice(1)}`
+    : `${prefix}${normalized}`;
 }
 
 /** Pages that exist in every language, by content path. The other pages are in the default language only. */

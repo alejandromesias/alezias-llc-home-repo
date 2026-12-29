@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Whiskerfolk page', () => {
   test('opens from the home page and keeps its language', async ({ page }) => {
-    await page.goto('/es/');
+    await page.goto('/es');
     await page.getByRole('link', { name: 'Whiskerfolk, en detalle' }).click();
     await expect(page).toHaveURL(/\/es\/whiskerfolk\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -16,7 +16,7 @@ test.describe('Whiskerfolk page', () => {
   });
 
   test('every collection links to its page in the store', async ({ page }) => {
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     const links = page.locator('main a[href*="/collections/"]');
     await expect(links).toHaveCount(8);
     await expect(
@@ -31,14 +31,14 @@ test.describe('Whiskerfolk page', () => {
   });
 
   test('ends with the other two brands', async ({ page }) => {
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     const rooms = page.locator('.alz-roomlink strong');
     await expect(rooms).toHaveText(['AnangkeCMS', 'Zirqi']);
   });
 
   test('nothing stays hidden when movement is off', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
 
@@ -46,7 +46,7 @@ test.describe('Whiskerfolk page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     const first = page.locator('.alz-grid.collections > *').first();
     await expect(first).toHaveAttribute('data-reveal-state', 'waiting');
     await expect(first).toHaveCSS('opacity', '0.1');
@@ -58,7 +58,7 @@ test.describe('Whiskerfolk page', () => {
   });
 
   test('every movement is over at the end of the page', async ({ page }) => {
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect
       .poll(() =>

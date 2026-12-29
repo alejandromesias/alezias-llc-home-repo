@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-const POST = '/blog/store-that-ends-in-a-message/';
+const POST = '/blog/store-that-ends-in-a-message';
 
 test.describe('blog', () => {
   test('a card opens its post, and the post links back to the list and its brand', async ({
     page,
   }) => {
-    await page.goto('/blog/');
+    await page.goto('/blog');
     await page.locator('.alz-postcard').first().click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'The store that ends in a message',

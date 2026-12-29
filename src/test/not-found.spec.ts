@@ -4,7 +4,7 @@ test.describe('404 page', () => {
   test('an address that does not exist gets the page and a way out', async ({
     page,
   }) => {
-    const response = await page.goto('/no-such-page/');
+    const response = await page.goto('/no-such-page');
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'There is nothing in this room',
@@ -27,7 +27,7 @@ test.describe('404 page', () => {
       'noindex',
     );
     await page.getByRole('link', { name: 'Ir a la página de inicio' }).click();
-    await expect(page).toHaveURL(/\/es\/$/);
+    await expect(page).toHaveURL(/\/es$/);
   });
 
   for (const width of [320, 390, 820]) {

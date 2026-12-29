@@ -7,7 +7,7 @@ test.describe('home page', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.getByRole('link', { name: 'Español' }).click();
-    await expect(page).toHaveURL(/\/es\/$/);
+    await expect(page).toHaveURL(/\/es$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Construimos tiendas en línea y las herramientas que hay detrás',
@@ -22,7 +22,7 @@ test.describe('home page', () => {
   }) => {
     for (const [path, name] of [
       ['/', 'share-en'],
-      ['/es/', 'share-es'],
+      ['/es', 'share-es'],
     ]) {
       await page.goto(path);
       const address = await page
@@ -48,7 +48,7 @@ test.describe('home page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 3840, height: 1600 });
-    for (const path of ['/', '/es/']) {
+    for (const path of ['/', '/es']) {
       await page.goto(path);
       const half = await page
         .locator('.alz-ticker__track')
@@ -99,7 +99,7 @@ test.describe('home page', () => {
 
   test('a whole brand card fits on a phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto('/es/');
+    await page.goto('/es');
     for (const card of await page.locator('.alz-stack__room').all()) {
       const box = await card.boundingBox();
       expect(box?.height).toBeLessThanOrEqual(640 - 70);
@@ -108,19 +108,19 @@ test.describe('home page', () => {
 
   for (const path of [
     '/',
-    '/es/',
-    '/whiskerfolk/',
-    '/es/whiskerfolk/',
-    '/anangkecms/',
-    '/es/anangkecms/',
-    '/zirqi/',
-    '/es/zirqi/',
-    '/blog/',
-    '/es/blog/',
-    '/blog/store-that-ends-in-a-message/',
-    '/es/blog/store-that-ends-in-a-message/',
-    '/privacy/',
-    '/es/privacy/',
+    '/es',
+    '/whiskerfolk',
+    '/es/whiskerfolk',
+    '/anangkecms',
+    '/es/anangkecms',
+    '/zirqi',
+    '/es/zirqi',
+    '/blog',
+    '/es/blog',
+    '/blog/store-that-ends-in-a-message',
+    '/es/blog/store-that-ends-in-a-message',
+    '/privacy',
+    '/es/privacy',
   ]) {
     for (const width of [320, 390, 820]) {
       test(`nothing is wider than a ${width}px screen on ${path}`, async ({
@@ -136,7 +136,7 @@ test.describe('home page', () => {
   }
 
   test('the newest posts of the blog open from the page', async ({ page }) => {
-    await page.goto('/es/');
+    await page.goto('/es');
     await expect(
       page.getByRole('heading', { name: 'Desde el taller' }),
     ).toBeVisible();
@@ -148,7 +148,7 @@ test.describe('home page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/whiskerfolk/');
+    await page.goto('/whiskerfolk');
     const links = page.locator(
       '.alz-footer a, .alz-bar__lang a, .alz-product a',
     );
@@ -172,7 +172,7 @@ test.describe('home page', () => {
   test('a link shows that the pointer is over it on every brand', async ({
     page,
   }) => {
-    for (const path of ['/', '/whiskerfolk/', '/anangkecms/', '/zirqi/']) {
+    for (const path of ['/', '/whiskerfolk', '/anangkecms', '/zirqi']) {
       await page.goto(path);
       const link = page.locator('.alz-footer a').last();
       await expect(link, path).toHaveCSS('text-decoration-line', 'underline');

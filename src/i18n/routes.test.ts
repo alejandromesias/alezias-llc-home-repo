@@ -15,11 +15,21 @@ describe('localePrefix', () => {
 describe('resolveRoute', () => {
   it('keeps a path that starts with a slash', () => {
     expect(resolveRoute('en', '/services')).toBe('/services');
-    expect(resolveRoute('es', '/#brands')).toBe('/es/#brands');
+    expect(resolveRoute('es', '/services')).toBe('/es/services');
   });
 
   it('adds the leading slash when it is missing', () => {
     expect(resolveRoute('en', 'blog/a-post')).toBe('/blog/a-post');
+  });
+
+  it('keeps the root of the default language at "/"', () => {
+    expect(resolveRoute('en', '/')).toBe('/');
+    expect(resolveRoute('en', '/#brands')).toBe('/#brands');
+  });
+
+  it('gives the root of another language without a trailing slash', () => {
+    expect(resolveRoute('es', '/')).toBe('/es');
+    expect(resolveRoute('es', '/#brands')).toBe('/es#brands');
   });
 });
 

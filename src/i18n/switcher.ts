@@ -1,5 +1,5 @@
 import type { Locale } from '../lib/site-config';
-import { localePrefix, stripLocale } from './routes';
+import { resolveRoute, stripLocale } from './routes';
 
 /**
  * The same page in another language: every route exists in every language, so only the prefix changes.
@@ -10,5 +10,5 @@ export function getEquivalentPath(
   currentPath: string,
   targetLocale: Locale,
 ): string {
-  return `${localePrefix(targetLocale)}${stripLocale(currentPath)}`;
+  return resolveRoute(targetLocale, stripLocale(currentPath));
 }
