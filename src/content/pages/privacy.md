@@ -3,7 +3,7 @@ locale: en
 title: Privacy Policy
 description: What alezias.com collects, why, and how to ask about it. No forms, no advertising and no tracking.
 isLegal: true
-effectiveDate: 2026-12-28
+effectiveDate: 2026-12-29
 order: 5
 translationKey: privacy
 ---
@@ -47,6 +47,8 @@ Some laws ask us to state the legal reason for each use:
 ## Cookies and tracking
 
 We do not use cookies to follow you, to measure visits or to advertise. Our hosting provider may set a cookie that is strictly necessary to protect the site from attacks and automated traffic.
+
+If you choose a language with the EN/ES links, your browser remembers it on your device. We don't receive it.
 
 We do not track you across other websites, and we do not let others do it here. For that reason, the site works the same way whether or not your browser sends a "Do Not Track" or Global Privacy Control signal.
 

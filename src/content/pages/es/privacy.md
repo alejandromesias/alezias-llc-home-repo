@@ -3,7 +3,7 @@ locale: es
 title: Política de privacidad
 description: Qué recopila alezias.com, para qué y cómo consultarlo. Sin formularios, sin publicidad y sin rastreo.
 isLegal: true
-effectiveDate: 2026-12-28
+effectiveDate: 2026-12-29
 order: 5
 translationKey: privacy
 ---
@@ -47,6 +47,8 @@ Algunas leyes nos piden indicar la base legal de cada uso:
 ## Cookies y rastreo
 
 No usamos cookies para seguirlo, medir visitas ni mostrar publicidad. Nuestro proveedor de alojamiento puede instalar una cookie estrictamente necesaria para proteger el sitio de ataques y tráfico automatizado.
+
+Si elige un idioma con los enlaces EN/ES, su navegador lo recuerda en su dispositivo. Nosotros no lo recibimos.
 
 No lo rastreamos en otros sitios web ni permitimos que otros lo hagan aquí. Por eso, el sitio funciona igual si su navegador envía o no una señal «Do Not Track» o Global Privacy Control.
 
